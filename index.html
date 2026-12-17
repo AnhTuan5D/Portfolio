@@ -1,233 +1,173 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rec — Minimalist Personal Portfolio</title>
-  <meta name="description" content="Sophie Laurent — Photographer & Visual Director based in Paris. Fashion, portraits, architecture, and commercial campaigns." />
+  <title>ATD — Anh-Tuan Doan Portfolio</title>
+  <meta name="description" content="Anh-Tuan Doan — Webdesign, Art Direction, Videoproduktion und Projektmanagement aus der Region Köln/Bonn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Header -->
-  <header class="site-header" id="top">
-    <div class="header-inner">
-      <a href="#hero" class="brand" aria-label="Rec Home">
-        <span class="rec-dot" aria-hidden="true"></span>
-        <span class="brand-name">REC</span>
-      </a>
+<body data-page="home">
+  <!-- Exact REC Header -->
+  <header class="site-header" id="hero">
+    <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">ATD</a>
 
-      <nav class="nav-desktop" aria-label="Primary Navigation">
-        <a href="#works" class="nav-link">WORKS</a>
-        <a href="#about" class="nav-link">ABOUT</a>
-        <a href="#services" class="nav-link">SERVICES</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
+    <nav class="nav-center" aria-label="Primary Navigation">
+      <a href="#works" class="nav-link" data-nav-filter="all">WORKS</a>
+      <a href="#works" class="nav-link" data-nav-filter="Web Design">WEB DESIGN</a>
+      <a href="#about" class="nav-link">ABOUT</a>
+      <a href="#services" class="nav-link">SERVICES</a>
+    </nav>
 
-      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <div class="header-right">
+      <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
         <span></span>
         <span></span>
       </button>
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Drawer -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <nav class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="#works" class="mobile-link">WORKS</a>
+      <a href="#works" class="mobile-link" data-nav-filter="all">WORKS</a>
+      <a href="#works" class="mobile-link" data-nav-filter="Web Design">WEB DESIGN</a>
       <a href="#about" class="mobile-link">ABOUT</a>
       <a href="#services" class="mobile-link">SERVICES</a>
-      <a href="#contact" class="mobile-link mobile-link--accent">Contact</a>
     </nav>
     <div class="mobile-meta">
-      <p>14 RUE DE TURENNE APT. 3B, PARIS</p>
-      <p>CONTACT@REC.COM</p>
+      <p>PORTFOLIO 2026</p>
     </div>
   </div>
 
-  <main id="main">
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="container">
-        <div class="hero-top">
-          <p class="eyebrow">PARIS — EUROPE</p>
-          <h1 class="hero-title">Light chases.<br />Moments stay.</h1>
+  <main class="page-wrap">
+    <!-- 50% Right-Aligned Hero Statement (Exact REC Format) -->
+    <section class="statement-band">
+      <h1 class="statement-text">Design. Film.<br />Moments stay.</h1>
+    </section>
+
+    <!-- Works Filter Bar & Asymmetric Swiss Grid -->
+    <section id="works">
+      <div class="works-bar">
+        <div class="filter-group" role="tablist" aria-label="Projekte filtern">
+          <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>
+          <button class="filter-btn" type="button" data-filter="Web Design" role="tab" aria-selected="false">WEB DESIGN</button>
+          <button class="filter-btn" type="button" data-filter="Video & Marketing" role="tab" aria-selected="false">VIDEO &amp; MARKETING</button>
+          <button class="filter-btn" type="button" data-filter="Fashion & Art Direction" role="tab" aria-selected="false">FASHION &amp; ART DIRECTION</button>
         </div>
+        <span class="works-count" id="works-count">09 WORKS</span>
+      </div>
 
-        <div class="works-toolbar" id="works">
-          <div class="filter-group" role="tablist" aria-label="Filter works by category">
-            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>
-            <button class="filter-btn" type="button" data-filter="Portrait" role="tab" aria-selected="false">PORTRAIT</button>
-            <button class="filter-btn" type="button" data-filter="Architecture" role="tab" aria-selected="false">ARCHITECTURE</button>
-            <button class="filter-btn" type="button" data-filter="Commercial" role="tab" aria-selected="false">COMMERCIAL</button>
-            <button class="filter-btn" type="button" data-filter="Fashion" role="tab" aria-selected="false">FASHION</button>
-          </div>
-          <span class="works-count" id="works-count">06 SERIES</span>
+      <!-- Populated dynamically in exact REC asymmetric rows (3-col + 2-col) -->
+      <div class="works-rows" id="works-container"></div>
+
+      <!-- Archive / Weitere Stationen (clickable -> project.html) -->
+      <div class="archive-section" data-reveal>
+        <div class="archive-header">
+          <span class="mono-label">WEITERE STATIONEN &amp; PROJEKTE</span>
+          <span class="mono-label">2021–2026</span>
         </div>
-
-        <!-- Works Grid -->
-        <div class="works-grid" id="works-grid">
-          <article class="project-card" data-category="Portrait" data-project="peau-nue" tabindex="0">
-            <div class="project-media ratio-landscape">
-              <img src="assets/images/peau-nue-1.jpg" alt="Peau Nue — Portrait series frame 1" class="img-primary" loading="eager" />
-              <img src="assets/images/peau-nue-2.jpg" alt="Peau Nue — Portrait series frame 2" class="img-secondary" loading="lazy" />
-            </div>
-            <div class="project-meta">
-              <h2 class="project-title">Peau Nue</h2>
-              <span class="project-category">Portrait</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="Architecture" data-project="masse-blanche" tabindex="0">
-            <div class="project-media ratio-landscape">
-              <img src="assets/images/masse-blanche-1.jpg" alt="Masse Blanche — Architecture series frame 1" class="img-primary" loading="eager" />
-              <img src="assets/images/masse-blanche-2.jpg" alt="Masse Blanche — Architecture series frame 2" class="img-secondary" loading="lazy" />
-            </div>
-            <div class="project-meta">
-              <h2 class="project-title">Masse Blanche</h2>
-              <span class="project-category">Architecture</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="Commercial" data-project="bleu-sature" tabindex="0">
-            <div class="project-media ratio-portrait">
-              <img src="assets/images/bleu-sature-1.jpg" alt="Bleu Saturé — Commercial series frame 1" class="img-primary" loading="lazy" />
-              <img src="assets/images/bleu-sature-2.jpg" alt="Bleu Saturé — Commercial series frame 2" class="img-secondary" loading="lazy" />
-            </div>
-            <div class="project-meta">
-              <h2 class="project-title">Bleu Saturé</h2>
-              <span class="project-category">Commercial</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="Fashion" data-project="noir-saison" tabindex="0">
-            <div class="project-media ratio-portrait">
-              <img src="assets/images/noir-saison-1.jpg" alt="Noir Saison — Fashion series frame 1" class="img-primary" loading="lazy" />
-              <img src="assets/images/noir-saison-2.jpg" alt="Noir Saison — Fashion series frame 2" class="img-secondary" loading="lazy" />
-            </div>
-            <div class="project-meta">
-              <h2 class="project-title">Noir Saison</h2>
-              <span class="project-category">Fashion</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="Fashion" data-project="rouge-absolu" tabindex="0">
-            <div class="project-media ratio-landscape">
-              <img src="assets/images/rouge-absolu-1.jpg" alt="Rouge Absolu — Fashion series frame 1" class="img-primary" loading="lazy" />
-              <img src="assets/images/rouge-absolu-2.jpg" alt="Rouge Absolu — Fashion series frame 2" class="img-secondary" loading="lazy" />
-            </div>
-            <div class="project-meta">
-              <h2 class="project-title">Rouge Absolu</h2>
-              <span class="project-category">Fashion</span>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="Fashion" data-project="terrain-neutre" tabindex="0">
-            <div class="project-media ratio-landscape">
-              <img src="assets/images/terrain-neutre-1.jpg" alt="Terrain Neutre — Fashion series frame 1" class="img-primary" loading="lazy" />
-              <img src="assets/images/terrain-neutre-2.jpg" alt="Terrain Neutre — Fashion series frame 2" class="img-secondary" loading="lazy" />
-            </div>
-            <div class="project-meta">
-              <h2 class="project-title">Terrain Neutre</h2>
-              <span class="project-category">Fashion</span>
-            </div>
-          </article>
-        </div>
+        <div class="archive-list" id="archive-list"></div>
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- 50% Right-Aligned About Section (Exact REC Format) -->
     <section class="about" id="about">
-      <div class="container">
-        <div class="about-statement">
-          <h2 class="display-statement">
-            Photographer.<br />
-            Visual storyteller.<br />
-            Based in Paris.
-          </h2>
+      <div class="about-statement-wrap" data-reveal>
+        <h2 class="about-statement-text">
+          Designer.<br />
+          Videograf.<br />
+          Based in Köln/Bonn.
+        </h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-portrait" data-reveal>
+          <img src="assets/images/about-sophie.jpg" alt="Anh-Tuan Doan Portrait" loading="lazy" />
         </div>
 
-        <div class="about-grid">
-          <div class="about-portrait">
-            <img src="assets/images/about-sophie.jpg" alt="Sophie Laurent — Photographer & Visual Director" loading="lazy" />
+        <div class="about-content" data-reveal>
+          <div class="about-identity">
+            <h3>Anh-Tuan Doan</h3>
+            <p class="about-role">Videograf, UI/UX-Designer &amp; Projektmanager</p>
           </div>
 
-          <div class="about-content">
-            <div class="about-identity">
-              <h3>Sophie Laurent</h3>
-              <p class="about-role">Photographer &amp; Visual Director</p>
-            </div>
+          <p class="about-bio">
+            Ich verbinde visuelles Design mit strukturierter Projektsteuerung: Kundenbetreuung, Konzept, Logo-Entwicklung, Webdesign und Videoproduktion aus einer Hand.
+          </p>
 
-            <p class="about-bio">
-              I shoot fashion, portraits, and campaigns. Based in Paris, working across Europe. Available for editorial, brand, and exhibition work.
+          <p class="about-bio">
+            VWL-Studium an der Universität Bonn (zuvor Elektrotechnik RWTH Aachen), Mitgründer von Pandaloop &amp; Gridshift sowie Marketing &amp; Content Lead bei Enactus Köln (3× Gewinner des Enactus Germany National Cups).
+          </p>
+
+          <div class="about-extra" id="about-extra" hidden>
+            <p>
+              <strong>Tools &amp; Kamera:</strong> Sony Alpha 7 IV, DaVinci Resolve Studio, Adobe Premiere Pro, Photoshop, InDesign, Lightroom, Figma, HTML/CSS/JS, Tailwind CSS, Webflow, Python &amp; n8n.
             </p>
-
-            <div class="about-extra" id="about-extra" hidden>
-              <p>
-                Working primarily with medium format film and natural light, my practice focuses on quiet tension, tactile surfaces, and unhurried presence. Selected clients and publications include independent fashion houses, cultural institutions, and European design studios.
-              </p>
-            </div>
-
-            <button class="pill-btn" type="button" id="more-infos-btn" aria-expanded="false" aria-controls="about-extra">
-              MORE INFOS
-            </button>
+            <p style="margin-top: 8px;">
+              <strong>Sprachen:</strong> Deutsch, Englisch, Vietnamesisch.
+            </p>
           </div>
+
+          <button class="rect-btn" type="button" id="more-infos-btn" aria-expanded="false" aria-controls="about-extra">
+            MORE INFOS
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- 2-Column Services Section (Exact REC Format) -->
     <section class="services" id="services">
-      <div class="container">
-        <div class="services-header">
+      <div class="services-layout">
+        <div class="services-left" data-reveal>
           <h2 class="services-title">What I offer.</h2>
-          <a href="#contact" class="pill-btn pill-btn--dark">CONTACT ME</a>
         </div>
 
         <div class="services-list">
-          <div class="service-item is-open">
+          <div class="service-item is-open" data-reveal>
             <button class="service-trigger" type="button" aria-expanded="true">
               <span class="service-index">01</span>
-              <h3 class="service-name">Fashion &amp; Editorial</h3>
+              <h3 class="service-name">Webdesign &amp; UI/UX</h3>
               <span class="service-icon" aria-hidden="true"></span>
             </button>
             <div class="service-body">
-              <p>Studio or location, controlled or found — I shoot fashion that has something to say. Collections, lookbooks, editorials for independent labels and international publications.</p>
+              <p>Maßgeschneiderte Websites und digitale Produkte – von der Konzeption über Figma-Screendesign bis zum Launch (u. a. Lars Köppl, Rivopump, Céline &amp; Justin).</p>
             </div>
           </div>
 
-          <div class="service-item">
+          <div class="service-item" data-reveal>
             <button class="service-trigger" type="button" aria-expanded="false">
               <span class="service-index">02</span>
-              <h3 class="service-name">Portrait</h3>
+              <h3 class="service-name">Branding &amp; Art Direction</h3>
               <span class="service-icon" aria-hidden="true"></span>
             </button>
             <div class="service-body">
-              <p>Faces, bodies, presence. I work with artists, creatives, and private clients on portrait sessions that feel like a conversation rather than a sitting.</p>
+              <p>Entwicklung kompletter Markenidentitäten, Wort-/Bildmarken, Editorial-Shootings, Cover-Artworks, Plakate und Geschäftsausstattung.</p>
             </div>
           </div>
 
-          <div class="service-item">
+          <div class="service-item" data-reveal>
             <button class="service-trigger" type="button" aria-expanded="false">
               <span class="service-index">03</span>
-              <h3 class="service-name">Commercial &amp; Brand</h3>
+              <h3 class="service-name">Video &amp; Postproduktion</h3>
               <span class="service-icon" aria-hidden="true"></span>
             </button>
             <div class="service-body">
-              <p>Campaigns, lookbooks, and product shoots for brands that want imagery with a point of view. Shot with intention, delivered ready to publish.</p>
+              <p>Kameraführung (Sony Alpha 7 IV), Tour-Dokumentationen, Festival-Recaps, Imagefilme sowie Schnitt &amp; Grading in DaVinci Resolve Studio und Premiere Pro.</p>
             </div>
           </div>
 
-          <div class="service-item">
+          <div class="service-item" data-reveal>
             <button class="service-trigger" type="button" aria-expanded="false">
               <span class="service-index">04</span>
-              <h3 class="service-name">Art Direction</h3>
+              <h3 class="service-name">Projektmanagement</h3>
               <span class="service-icon" aria-hidden="true"></span>
             </button>
             <div class="service-body">
-              <p>Beyond the shutter — I concept and direct shoots from mood board to final frame. Set design, casting direction, styling guidance, and post-production supervision.</p>
+              <p>Direkte Kundenbetreuung vom Erstgespräch über Konzept-Abstimmungen bis zur Koordination mit Entwicklern und finaler Übergabe.</p>
             </div>
           </div>
         </div>
@@ -235,70 +175,39 @@
     </section>
   </main>
 
-  <!-- Footer / Contact -->
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="#hero" class="brand brand--light">
-            <span class="rec-dot" aria-hidden="true"></span>
-            <span class="brand-name">REC</span>
-          </a>
-          <p class="footer-tagline">Minimalist Personal Portfolio</p>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="#works">WORKS</a></li>
-            <li><a href="#about">ABOUT</a></li>
-            <li><a href="#services">SERVICES</a></li>
-            <li><a href="#contact">CONTACT</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Social</h4>
-          <ul class="footer-links">
-            <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer">INSTAGRAM</a></li>
-            <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LINKEDIN</a></li>
-            <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">TWITTER/X</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4 class="footer-heading">Studio</h4>
-          <address class="footer-address">
-            <p>14 RUE DE TURENNE APT. 3B,<br />PARIS, FR, 75003</p>
-            <p><a href="tel:+33614285376">+33 6 14 28 53 76</a></p>
-            <p><a href="mailto:contact@rec.com">CONTACT@REC.COM</a></p>
-          </address>
-        </div>
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-wordmark">ATD</div>
+        <p class="footer-tagline">Design · Film · Projektmanagement</p>
       </div>
 
-      <div class="footer-bottom">
-        <span>© 2026 Rec. All rights reserved.</span>
-        <span>Paris — Europe</span>
+      <div>
+        <h4 class="footer-heading">Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#works" data-nav-filter="all">WORKS</a></li>
+          <li><a href="#works" data-nav-filter="Web Design">WEB DESIGN</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#services">SERVICES</a></li>
+        </ul>
       </div>
+
+      <div>
+        <h4 class="footer-heading">Projects &amp; Links</h4>
+        <ul class="footer-links">
+          <li><a href="https://www.larskoeppl.de/" target="_blank" rel="noopener noreferrer">LARSKOEPPL.DE</a></li>
+          <li><a href="https://www.rivopump.de/" target="_blank" rel="noopener noreferrer">RIVOPUMP.DE</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Anh-Tuan Doan. All rights reserved.</span>
     </div>
   </footer>
 
-  <!-- Project Lightbox Modal -->
-  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <span class="modal-category" id="modal-category"></span>
-          <h2 class="modal-title" id="modal-title"></h2>
-        </div>
-        <button class="modal-close" type="button" aria-label="Close project" data-close-modal>CLOSE ✕</button>
-      </div>
-      <div class="modal-gallery" id="modal-gallery"></div>
-      <p class="modal-description" id="modal-description"></p>
-    </div>
-  </div>
-
+  <script src="projects-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
