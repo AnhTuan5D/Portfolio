@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ATD Logo">
+  <rect width="64" height="64" fill="#000000" />
+  <!-- Signature Swiss Brackets [ ] -->
+  <path d="M11 13 H6 V51 H11" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+  <path d="M53 13 H58 V51 H53" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" />
+  <!-- Geometric ATD Monogram (centered mathematically) -->
+  <g transform="translate(-1.35 0)" fill="#ffffff">
+    <!-- A -->
+    <path d="M14.5 41.5 L19.6 22.5 H22.4 L27.5 41.5 H24.4 L23.2 36.8 H18.8 L17.6 41.5 Z M19.5 34.1 H22.5 L21 27.6 Z" />
+    <!-- T -->
+    <path d="M27.8 22.5 H38.8 V25.3 H34.8 V41.5 H31.8 V25.3 H27.8 Z" />
+    <!-- D -->
+    <path d="M40.6 22.5 H45.8 C49.9 22.5 52.2 25.5 52.2 32 C52.2 38.5 49.9 41.5 45.8 41.5 H40.6 Z M43.6 25.3 V38.7 H45.6 C48.0 38.7 49.2 36.7 49.2 32 C49.2 27.3 48.0 25.3 45.6 25.3 Z" />
+  </g>
+</svg>

@@ -1,8 +1,28 @@
 (function () {
+  const site = window.PORTFOLIO_SITE || null;
   const projects = window.PORTFOLIO_PROJECTS || [];
   const archive = window.PORTFOLIO_ARCHIVE || [];
   const page = document.body.dataset.page;
   let revealObserver = null;
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Hydrate shared branding & footer from CMS site config
+  if (site) {
+    document.querySelectorAll(".wordmark, .footer-wordmark").forEach((el) => {
+      if (site.wordmark) el.textContent = site.wordmark;
+    });
+    const footerTag = document.querySelector(".footer-tagline");
+    if (footerTag && site.footerTagline) footerTag.textContent = site.footerTagline;
+    const footerCopy = document.querySelector(".footer-bottom span");
+    if (footerCopy && site.footerCopyright) footerCopy.textContent = site.footerCopyright;
+  }
 
   function observeReveals() {
     if (revealObserver) revealObserver.disconnect();
@@ -22,8 +42,9 @@
 
   function renderCard(p, ratioClass) {
     const posStyle = p.objectPosition ? `style="object-position: ${p.objectPosition};"` : "";
-    const mediaHtml = p.localVideo
-      ? `
+    let mediaHtml = "";
+    if (p.localVideo) {
+      mediaHtml = `
         <video
           src="${p.localVideo}"
           poster="${p.heroImage}"
@@ -34,15 +55,27 @@
           preload="metadata"
         ></video>
         ${p.badge ? `<span class="media-badge">${p.badge}</span>` : ""}
-      `
-      : `
+      `;
+    } else if (p.heroImage) {
+      mediaHtml = `
         <img src="${p.heroImage}" alt="${p.title}" class="img-primary" loading="lazy" ${posStyle} />
         ${p.hoverImage && p.hoverImage !== p.heroImage ? `<img src="${p.hoverImage}" alt="${p.title} hover" class="img-secondary" loading="lazy" ${posStyle} />` : ""}
       `;
+    } else {
+      mediaHtml = `
+        <div class="typo-tile">
+          <span class="typo-tile-year">${p.year || "2026"}</span>
+          <span class="typo-tile-title">${p.title}</span>
+          <span class="typo-tile-desc">${p.summary || p.intro || ""}</span>
+        </div>
+      `;
+    }
+
+    const cardRatio = p.heroRatio ? `ratio-${p.heroRatio}` : ratioClass;
 
     return `
       <a href="project.html?id=${encodeURIComponent(p.id)}" class="project-card" data-reveal>
-        <div class="project-media ${ratioClass}">
+        <div class="project-media ${cardRatio}">
           ${mediaHtml}
         </div>
         <div class="project-meta">
@@ -54,23 +87,205 @@
   }
 
   // =========================================
+  // FULLSCREEN PASSWORD GATE (Empty password = Enter opens immediately)
+  // =========================================
+  function initPasswordGate() {
+    const gate = document.getElementById("password-gate");
+    if (!gate) return;
+
+    const requiredPassword = (site && typeof site.gatePassword === "string") ? site.gatePassword.trim() : "";
+    const storageKey = "atd_portfolio_unlocked";
+    const bgVideo = document.getElementById("gate-bg-video");
+    const form = document.getElementById("gate-form");
+    const input = document.getElementById("gate-input");
+    const errorEl = document.getElementById("gate-error");
+
+    function unlock(immediate = false) {
+      sessionStorage.setItem(storageKey, "1");
+      if (immediate) {
+        gate.style.display = "none";
+      } else {
+        gate.classList.add("is-unlocked");
+        setTimeout(() => {
+          gate.style.display = "none";
+        }, 560);
+      }
+      document.body.style.overflow = "";
+      if (bgVideo) bgVideo.pause();
+    }
+
+    if (sessionStorage.getItem(storageKey) === "1") {
+      unlock(true);
+      return;
+    }
+
+    document.body.style.overflow = "hidden";
+    if (input) {
+      input.placeholder = requiredPassword
+        ? "Passwort eingeben"
+        : "Passwort (aktuell offen — Enter)";
+      setTimeout(() => input.focus(), 50);
+    }
+
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (input?.value || "").trim();
+      if (!requiredPassword || val === requiredPassword) {
+        if (errorEl) errorEl.hidden = true;
+        unlock(false);
+      } else {
+        if (errorEl) errorEl.hidden = false;
+        input?.select();
+      }
+    });
+  }
+
+  initPasswordGate();
+
+  // =========================================
   // HOME PAGE LOGIC
   // =========================================
   if (page === "home") {
+    // Hydrate Home sections dynamically from CMS config when present
+    if (site) {
+      const heroEl = document.querySelector(".statement-text");
+      if (heroEl && Array.isArray(site.heroLines) && site.heroLines.length) {
+        heroEl.innerHTML = site.heroLines.map(escapeHtml).join("<br />");
+      }
+
+      const filterGroup = document.querySelector(".filter-group");
+      if (filterGroup && Array.isArray(site.filters) && site.filters.length) {
+        filterGroup.innerHTML = [
+          `<button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>`,
+          ...site.filters.map(
+            (f) =>
+              `<button class="filter-btn" type="button" data-filter="${escapeHtml(f)}" role="tab" aria-selected="false">${escapeHtml(f).toUpperCase()}</button>`
+          )
+        ].join("");
+      }
+
+      const aboutStmt = document.querySelector(".about-statement-text");
+      if (aboutStmt && Array.isArray(site.aboutStatementLines) && site.aboutStatementLines.length) {
+        aboutStmt.innerHTML = site.aboutStatementLines.map(escapeHtml).join("<br />");
+      }
+
+      const aboutImg = document.querySelector(".about-portrait img");
+      if (aboutImg && site.aboutPortrait) aboutImg.src = site.aboutPortrait;
+
+      const aboutName = document.querySelector(".about-identity h3");
+      if (aboutName && site.aboutName) aboutName.textContent = site.aboutName;
+
+      const aboutRole = document.querySelector(".about-role");
+      if (aboutRole && site.aboutRole) aboutRole.textContent = site.aboutRole;
+
+      const aboutContent = document.querySelector(".about-content");
+      if (aboutContent && Array.isArray(site.aboutBio)) {
+        aboutContent.querySelectorAll(".about-bio").forEach((n) => n.remove());
+        const extraEl = document.getElementById("about-extra");
+        site.aboutBio.forEach((txt) => {
+          const p = document.createElement("p");
+          p.className = "about-bio";
+          p.textContent = txt;
+          aboutContent.insertBefore(p, extraEl);
+        });
+      }
+
+      const aboutExtraEl = document.getElementById("about-extra");
+      if (aboutExtraEl && (site.aboutTools || site.aboutLanguages)) {
+        aboutExtraEl.innerHTML = `
+          ${site.aboutTools ? `<p><strong>Tools &amp; Kamera:</strong> ${escapeHtml(site.aboutTools)}</p>` : ""}
+          ${site.aboutLanguages ? `<p style="margin-top: 8px;"><strong>Sprachen:</strong> ${escapeHtml(site.aboutLanguages)}</p>` : ""}
+        `;
+      }
+
+      const servicesTitle = document.querySelector(".services-title");
+      if (servicesTitle && site.servicesHeading) servicesTitle.textContent = site.servicesHeading;
+
+      const servicesList = document.querySelector(".services-list");
+      if (servicesList && Array.isArray(site.services) && site.services.length) {
+        servicesList.innerHTML = site.services
+          .map(
+            (s, idx) => `
+            <div class="service-item${idx === 0 ? " is-open" : ""}" data-reveal>
+              <button class="service-trigger" type="button" aria-expanded="${idx === 0 ? "true" : "false"}">
+                <span class="service-index">${String(idx + 1).padStart(2, "0")}</span>
+                <h3 class="service-name">${escapeHtml(s.title)}</h3>
+                <span class="service-icon" aria-hidden="true"></span>
+              </button>
+              <div class="service-body">
+                <p>${escapeHtml(s.description)}</p>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
     const container = document.getElementById("works-container");
     const countEl = document.getElementById("works-count");
     const filterBtns = document.querySelectorAll(".filter-btn");
+    const desktopMQ = window.matchMedia("(min-width: 1200px)");
+    let currentFilter = "all";
+
+    function matchesFilter(item, filter) {
+      if (filter === "all") return true;
+      if (Array.isArray(item.filters)) return item.filters.includes(filter);
+      return item.filter === filter;
+    }
 
     function renderWorks(filter) {
-      const list = filter === "all" ? projects : projects.filter((p) => p.filter === filter);
+      currentFilter = filter;
+      if (!container) return;
+
+      if (filter === "all") {
+        if (desktopMQ.matches) {
+          // Desktop (>= 1200px): exact 5-project REC hero (Row 1: 1 large + 2 smaller, Row 2: 2 tiles)
+          const heroFive = projects.slice(0, 5);
+          if (countEl) {
+            countEl.textContent = `${String(heroFive.length).padStart(2, "0")} WORKS`;
+          }
+          let html = "";
+          if (heroFive.length >= 3) {
+            html += `<div class="works-row-3">
+              ${renderCard(heroFive[0], "ratio-tall")}
+              ${renderCard(heroFive[1], "ratio-med")}
+              ${renderCard(heroFive[2], "ratio-med")}
+            </div>`;
+          } else {
+            html += `<div class="works-grid-filtered">
+              ${heroFive.map((p) => renderCard(p, "ratio-square")).join("")}
+            </div>`;
+          }
+          if (heroFive.length > 3) {
+            html += `<div class="works-row-2">
+              ${heroFive.slice(3, 5).map((p) => renderCard(p, "ratio-hero-pair")).join("")}
+            </div>`;
+          }
+          container.innerHTML = html;
+        } else {
+          // Tablet (810-1199px) & Mobile (<= 809px): dynamically expands to the first 6 projects
+          const responsiveSix = projects.slice(0, 6);
+          if (countEl) {
+            countEl.textContent = `${String(responsiveSix.length).padStart(2, "0")} WORKS`;
+          }
+          container.innerHTML = `<div class="works-grid-filtered">
+            ${responsiveSix.map((p) => renderCard(p, "ratio-square")).join("")}
+          </div>`;
+        }
+        observeReveals();
+        return;
+      }
+
+      // Filtered category view: show all matching projects + archive items
+      const projectMatches = projects.filter((p) => matchesFilter(p, filter));
+      const archiveMatches = archive.filter((a) => matchesFilter(a, filter));
+      const list = [...projectMatches, ...archiveMatches];
 
       if (countEl) {
         countEl.textContent = `${String(list.length).padStart(2, "0")} WORKS`;
       }
 
-      if (!container) return;
-
-      // Always 2 square tiles per row (1:1)
       container.innerHTML = `<div class="works-grid-filtered">
         ${list.map((p) => renderCard(p, "ratio-square")).join("")}
       </div>`;
@@ -86,6 +301,10 @@
       });
       renderWorks(filter);
     }
+
+    desktopMQ.addEventListener("change", () => {
+      if (currentFilter === "all") renderWorks("all");
+    });
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
@@ -170,34 +389,45 @@
       if (yearEl) yearEl.textContent = current.year || "2026";
       if (clientEl) clientEl.textContent = current.client || "Personal Project";
 
-      // Full-bleed hero media
+      const paras = (current.about || []).map((t) => `<p>${t}</p>`).join("");
+      const cta = current.url
+        ? `<div style="margin-top: 8px;"><a href="${current.url}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${current.urlLabel || "Open Live Link ↗"}</a></div>`
+        : "";
+      const aboutHtml = `<span class="mono-label">About</span>${paras}${cta}`;
+
+      // Full-bleed hero media (or 9:16 vertical video left + About right)
       if (heroEl) {
         const detailSrc = current.detailHeroImage || current.heroImage;
         const detailPos = current.detailObjectPosition || current.objectPosition || "center center";
-        if (current.localVideo) {
+        if (current.localVideo && current.isVerticalVideo) {
+          heroEl.classList.add("project-hero-media--vertical");
           heroEl.innerHTML = `
-            <div class="project-hero-video">
-              <video src="${current.localVideo}" poster="${detailSrc || ""}" controls autoplay playsinline></video>
+            <div class="project-vertical-split">
+              <div class="project-vertical-player">
+                <video src="${current.localVideo}" poster="${detailSrc || ""}" autoplay muted loop playsinline controls></video>
+              </div>
+              <div class="project-vertical-about">
+                ${aboutHtml}
+              </div>
             </div>
           `;
+          const aboutBand = document.querySelector(".project-about-band");
+          if (aboutBand) aboutBand.style.display = "none";
+        } else if (current.localVideo) {
+          heroEl.innerHTML = `
+            <div class="project-hero-video">
+              <video src="${current.localVideo}" poster="${detailSrc || ""}" autoplay muted loop playsinline controls></video>
+            </div>
+          `;
+          if (aboutCol) aboutCol.innerHTML = aboutHtml;
         } else if (detailSrc) {
+          if (current.detailRatio) heroEl.classList.add(`ratio-${current.detailRatio}`);
           heroEl.innerHTML = `<img src="${detailSrc}" alt="${current.title}" style="object-position: ${detailPos};" />`;
+          if (aboutCol) aboutCol.innerHTML = aboutHtml;
         } else {
           heroEl.style.display = "none";
+          if (aboutCol) aboutCol.innerHTML = aboutHtml;
         }
-      }
-
-      // 50%-offset About paragraphs + optional Live CTA
-      if (aboutCol) {
-        const paras = (current.about || []).map((t) => `<p>${t}</p>`).join("");
-        const cta = current.url
-          ? `<div style="margin-top: 8px;"><a href="${current.url}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${current.urlLabel || "Open Live Link ↗"}</a></div>`
-          : "";
-        aboutCol.innerHTML = `
-          <span class="mono-label">About</span>
-          ${paras}
-          ${cta}
-        `;
       }
 
       // Editorial Gallery (supports string or {src, format: "portrait"|"wide"})
@@ -212,7 +442,13 @@
             .map((item, i) => {
               const src = typeof item === "string" ? item : item.src;
               const fmt = typeof item === "string" ? "" : item.format || "";
-              const cls = fmt === "wide" ? "gallery-wide" : fmt === "portrait" ? "gallery-portrait" : "";
+              const clsMap = {
+                wide: "gallery-wide",
+                portrait: "gallery-portrait",
+                landscape: "gallery-landscape",
+                square: "gallery-square"
+              };
+              const cls = clsMap[fmt] || "";
               return `<img src="${src}" alt="${current.title} Bild ${i + 1}" class="${cls}" loading="lazy" />`;
             })
             .join("");

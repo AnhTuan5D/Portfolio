@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ATD — Anh-Tuan Doan Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
   <meta name="description" content="Anh-Tuan Doan — Webdesign, Art Direction, Videoproduktion und Projektmanagement aus der Region Köln/Bonn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,13 +13,63 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-page="home">
+  <!-- Fullscreen Video Password Gate -->
+  <div class="password-gate" id="password-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <video
+      class="gate-bg-video"
+      id="gate-bg-video"
+      src="assets/videos/wildive-showreel.mp4"
+      poster="assets/images/wildive-1.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+    <div class="gate-vignette" aria-hidden="true"></div>
+
+    <div class="gate-top-bar">
+      <span class="gate-wordmark">ATD</span>
+      <span class="gate-meta-tag">[ PRIVATE ACCESS · 2026 ]</span>
+    </div>
+
+    <div class="gate-center">
+      <form class="gate-card" id="gate-form" autocomplete="off">
+        <div class="gate-head">
+          <span class="gate-eyebrow">Zugang geschützt</span>
+          <img class="gate-icon" src="assets/images/favicon.svg" alt="ATD" width="28" height="28" />
+        </div>
+        <h2 class="gate-title" id="gate-title">Portfolio ansehen</h2>
+        <div class="gate-fields">
+          <input
+            class="gate-input"
+            id="gate-input"
+            type="password"
+            placeholder="Passwort (aktuell offen — Enter)"
+            aria-label="Passwort"
+            autofocus
+          />
+          <button type="submit" class="gate-submit" id="gate-submit">[ ENTER ]</button>
+          <p class="gate-error" id="gate-error" hidden>Falsches Passwort.</p>
+        </div>
+        <div class="gate-foot">
+          <span>Anh-Tuan Doan</span>
+          <span>Invitation Only</span>
+        </div>
+      </form>
+    </div>
+
+    <div class="gate-bottom-bar">
+      <span>WILDIVE ASIA TOUR SHOWREEL</span>
+      <span>ENTER ZUM EINTRETEN</span>
+    </div>
+  </div>
+
   <!-- Exact REC Header -->
   <header class="site-header" id="hero">
     <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">ATD</a>
 
     <nav class="nav-center" aria-label="Primary Navigation">
       <a href="#works" class="nav-link" data-nav-filter="all">WORKS</a>
-      <a href="#works" class="nav-link" data-nav-filter="Web Design">WEB DESIGN</a>
       <a href="#about" class="nav-link">ABOUT</a>
       <a href="#services" class="nav-link">SERVICES</a>
     </nav>
@@ -34,7 +86,6 @@
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <nav class="mobile-nav" aria-label="Mobile Navigation">
       <a href="#works" class="mobile-link" data-nav-filter="all">WORKS</a>
-      <a href="#works" class="mobile-link" data-nav-filter="Web Design">WEB DESIGN</a>
       <a href="#about" class="mobile-link">ABOUT</a>
       <a href="#services" class="mobile-link">SERVICES</a>
     </nav>
@@ -54,11 +105,13 @@
       <div class="works-bar">
         <div class="filter-group" role="tablist" aria-label="Projekte filtern">
           <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>
-          <button class="filter-btn" type="button" data-filter="Web Design" role="tab" aria-selected="false">WEB DESIGN</button>
-          <button class="filter-btn" type="button" data-filter="Video & Marketing" role="tab" aria-selected="false">VIDEO &amp; MARKETING</button>
-          <button class="filter-btn" type="button" data-filter="Fashion & Art Direction" role="tab" aria-selected="false">FASHION &amp; ART DIRECTION</button>
+          <button class="filter-btn" type="button" data-filter="Art Direction" role="tab" aria-selected="false">ART DIRECTION</button>
+          <button class="filter-btn" type="button" data-filter="Videoproduktion" role="tab" aria-selected="false">VIDEOPRODUKTION</button>
+          <button class="filter-btn" type="button" data-filter="Foto" role="tab" aria-selected="false">FOTO</button>
+          <button class="filter-btn" type="button" data-filter="Marketing" role="tab" aria-selected="false">MARKETING</button>
+          <button class="filter-btn" type="button" data-filter="AI Automatisierung" role="tab" aria-selected="false">AI AUTOMATISIERUNG</button>
         </div>
-        <span class="works-count" id="works-count">09 WORKS</span>
+        <span class="works-count" id="works-count">06 WORKS</span>
       </div>
 
       <!-- Populated dynamically in exact REC asymmetric rows (3-col + 2-col) -->
@@ -134,7 +187,7 @@
               <span class="service-icon" aria-hidden="true"></span>
             </button>
             <div class="service-body">
-              <p>Maßgeschneiderte Websites und digitale Produkte – von der Konzeption über Figma-Screendesign bis zum Launch (u. a. Lars Köppl, Rivopump, Céline &amp; Justin).</p>
+              <p>Maßgeschneiderte Websites und digitale Produkte – von der Konzeption über Screendesign in Figma bis zum responsiven Launch.</p>
             </div>
           </div>
 
@@ -187,17 +240,16 @@
         <h4 class="footer-heading">Navigation</h4>
         <ul class="footer-links">
           <li><a href="#works" data-nav-filter="all">WORKS</a></li>
-          <li><a href="#works" data-nav-filter="Web Design">WEB DESIGN</a></li>
           <li><a href="#about">ABOUT</a></li>
           <li><a href="#services">SERVICES</a></li>
         </ul>
       </div>
 
       <div>
-        <h4 class="footer-heading">Projects &amp; Links</h4>
+        <h4 class="footer-heading">Rechtliches</h4>
         <ul class="footer-links">
-          <li><a href="https://www.larskoeppl.de/" target="_blank" rel="noopener noreferrer">LARSKOEPPL.DE</a></li>
-          <li><a href="https://www.rivopump.de/" target="_blank" rel="noopener noreferrer">RIVOPUMP.DE</a></li>
+          <li><a href="impressum.html">IMPRESSUM</a></li>
+          <li><a href="datenschutz.html">DATENSCHUTZ</a></li>
         </ul>
       </div>
     </div>
