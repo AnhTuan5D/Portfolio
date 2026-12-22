@@ -682,6 +682,16 @@ button {
   aspect-ratio: 3 / 2;
 }
 
+.ratio-original {
+  aspect-ratio: auto;
+}
+
+.project-media.ratio-original img,
+.project-media.ratio-original video {
+  height: auto;
+  object-fit: contain;
+}
+
 .project-media img,
 .project-media video {
   width: 100%;
@@ -1090,13 +1100,101 @@ button {
   margin-bottom: clamp(56px, 8vw, 110px);
 }
 
-.project-hero-media img {
+.project-hero-media img,
+.project-hero-media img-auto-parallax {
+  display: block;
   width: 100%;
   max-height: 92vh;
   object-fit: cover;
 }
 
-.project-hero-media.ratio-square img {
+.project-hero-media img-auto-parallax,
+.project-gallery-band img-auto-parallax {
+  overflow: hidden;
+}
+
+/* Hide static fallback <img> once live WebGPU/WebGL canvas is active so no edge can peek through */
+img-auto-parallax[data-state="ready"]::part(img) {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.project-hero-media--parallax {
+  background: transparent;
+}
+
+.parallax-hero-stage {
+  width: 100%;
+  background: var(--surface);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Default (volle Breite): definite height so shadow-DOM <img> never peeks below canvas */
+.parallax-hero-stage img-auto-parallax {
+  width: 100%;
+  height: min(82vh, 860px);
+  max-height: none;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.project-hero-media.ratio-original .parallax-hero-stage img-auto-parallax {
+  width: auto;
+  max-width: 100%;
+  height: min(82vh, 840px);
+  aspect-ratio: 4 / 5;
+}
+
+.project-hero-media.ratio-original .parallax-hero-stage img-auto-parallax.is-landscape {
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+}
+
+.project-hero-media.ratio-portrait .parallax-hero-stage {
+  background: var(--surface);
+}
+
+.project-hero-media.ratio-portrait .parallax-hero-stage img-auto-parallax {
+  width: auto;
+  max-width: 100%;
+  height: min(82vh, 840px);
+  aspect-ratio: 4 / 5;
+}
+
+.project-hero-media.ratio-square .parallax-hero-stage img-auto-parallax {
+  width: auto;
+  max-width: 100%;
+  height: min(82vh, 840px);
+  aspect-ratio: 1 / 1;
+}
+
+.project-hero-media.ratio-landscape .parallax-hero-stage img-auto-parallax {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  max-height: 84vh;
+}
+
+@media (max-width: 809.98px) {
+  .parallax-hero-stage img-auto-parallax,
+  .project-hero-media.ratio-original .parallax-hero-stage img-auto-parallax,
+  .project-hero-media.ratio-portrait .parallax-hero-stage img-auto-parallax,
+  .project-hero-media.ratio-square .parallax-hero-stage img-auto-parallax {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+  .project-hero-media.ratio-square .parallax-hero-stage img-auto-parallax {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.project-hero-media.ratio-square img,
+.project-hero-media.ratio-square img-auto-parallax {
   aspect-ratio: 1 / 1;
   max-height: 88vh;
 }
@@ -1105,14 +1203,29 @@ button {
   background: transparent;
 }
 
-.project-hero-media.ratio-portrait img {
+.project-hero-media.ratio-portrait img,
+.project-hero-media.ratio-portrait img-auto-parallax {
   aspect-ratio: 4 / 5;
   max-width: 560px;
   max-height: 88vh;
 }
 
-.project-hero-media.ratio-landscape img {
+.project-hero-media.ratio-landscape img,
+.project-hero-media.ratio-landscape img-auto-parallax {
   aspect-ratio: 3 / 2;
+}
+
+.project-hero-media.ratio-original {
+  background: transparent;
+}
+
+.project-hero-media.ratio-original img,
+.project-hero-media.ratio-original img-auto-parallax {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 92vh;
+  object-fit: contain;
 }
 
 .project-hero-video {
@@ -1132,7 +1245,20 @@ button {
 }
 
 /* Pure 9:16 Vertical Video + About Text Side-by-Side */
-.project-hero-media--vertical {
+.project-hero-media--vertical,
+.project-hero-media--stacked {
+  background: transparent;
+}
+
+.project-hero-image-wrap {
+  width: 100%;
+  background: var(--surface);
+  overflow: hidden;
+  margin-bottom: clamp(40px, 6vw, 76px);
+}
+
+.project-hero-media.ratio-portrait .project-hero-image-wrap,
+.project-hero-media.ratio-original .project-hero-image-wrap {
   background: transparent;
 }
 
@@ -1209,33 +1335,123 @@ button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--grid-gap);
+  align-items: start;
   padding-bottom: clamp(72px, 10vw, 140px);
 }
 
-.project-gallery-band img {
+.project-gallery-band img,
+.project-gallery-band img-auto-parallax {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: center 22%;
 }
 
-.project-gallery-band img.gallery-square {
+.project-gallery-band img.gallery-square,
+.project-gallery-band img-auto-parallax.gallery-square {
   aspect-ratio: 1 / 1;
 }
 
-.project-gallery-band img.gallery-portrait {
+.project-gallery-band img.gallery-portrait,
+.project-gallery-band img-auto-parallax.gallery-portrait {
   aspect-ratio: 4 / 5;
 }
 
-.project-gallery-band img.gallery-landscape {
+.project-gallery-band img.gallery-original,
+.project-gallery-band img-auto-parallax.gallery-original {
+  aspect-ratio: auto;
+  height: auto;
+  width: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.project-gallery-band img.gallery-landscape,
+.project-gallery-band img-auto-parallax.gallery-landscape {
   aspect-ratio: 3 / 2;
   object-position: center center;
 }
 
-.project-gallery-band img.gallery-wide {
+.project-gallery-band img.gallery-wide,
+.project-gallery-band img-auto-parallax.gallery-wide {
   grid-column: 1 / -1;
   aspect-ratio: 3 / 2;
   object-position: center center;
+}
+
+/* =========================================
+   INSTAGRAM EMBED SECTION (DSGVO 2-Click + Zero Download)
+   ========================================= */
+.project-embeds-band {
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+
+.embeds-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.embeds-consent-box {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.embeds-consent-text {
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-mid);
+}
+
+.embeds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.embed-card {
+  width: 100%;
+  min-width: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.embed-card .instagram-media,
+.embed-card iframe.instagram-media-rendered {
+  margin: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .embeds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 809.98px) {
+  .embeds-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }
 
 .next-project-band {

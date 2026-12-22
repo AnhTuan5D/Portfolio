@@ -395,13 +395,88 @@
         : "";
       const aboutHtml = `<span class="mono-label">About</span>${paras}${cta}`;
 
-      // Full-bleed hero media (or 9:16 vertical video left + About right)
+      const useAutoParallax =
+        current.autoParallax === true ||
+        (current.id === "music-cover" && current.autoParallax !== false);
+
+      const parallaxCfg = Object.assign(
+        {
+          renderer: "auto",
+          model: "depth-anything",
+          resolution: 518,
+          strength: 0.02,
+          smoothing: 650,
+          trigger: "auto",
+          triggerTarget: "self",
+          idle: "sway",
+          multiplierX: 0.7,
+          multiplierY: 0.7,
+          focusDepth: 0.5,
+          zoom: "auto",
+          focusBlur: 0.15,
+          focusBlurOn: "hover"
+        },
+        current.parallax || {}
+      );
+
+      const depthMaps =
+        current.parallaxDepthMaps && typeof current.parallaxDepthMaps === "object"
+          ? current.parallaxDepthMaps
+          : {};
+
+      let mountedLocalParallax = false;
+
+      function renderParallaxImg(src, alt, extraClass = "", extraStyle = "") {
+        const depthSrc = depthMaps[src];
+        const clsAttr = extraClass ? ` class="${extraClass}"` : "";
+        const styleAttr = extraStyle ? ` style="${extraStyle}"` : "";
+        // Only activate 3D parallax when a local precompiled depth PNG exists (0 MB AI download, 100% DSGVO)
+        if (!depthSrc) {
+          return `<img src="${src}" alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" />`;
+        }
+        mountedLocalParallax = true;
+        const mult = `${parallaxCfg.multiplierX} ${parallaxCfg.multiplierY}`;
+        return `<img-auto-parallax src="${src}" src-depth="${escapeHtml(depthSrc)}" alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} renderer="${escapeHtml(parallaxCfg.renderer)}" strength="${escapeHtml(parallaxCfg.strength)}" smoothing="${escapeHtml(parallaxCfg.smoothing)}" trigger="${escapeHtml(parallaxCfg.trigger)}" trigger-target="${escapeHtml(parallaxCfg.triggerTarget)}" idle="${escapeHtml(parallaxCfg.idle)}" multiplier="${escapeHtml(mult)}" focus-depth="${escapeHtml(parallaxCfg.focusDepth)}" zoom="${escapeHtml(parallaxCfg.zoom)}" focus-blur="${escapeHtml(parallaxCfg.focusBlur)}" focus-blur-on="${escapeHtml(parallaxCfg.focusBlurOn)}"></img-auto-parallax>`;
+      }
+
+      // Helper to render the hero image (supports detailRatio + local 3D Auto-Parallax)
+      function renderHeroImageHtml(src, pos) {
+        if (useAutoParallax && depthMaps[src]) {
+          return `
+            <div class="parallax-hero-stage">
+              ${renderParallaxImg(src, current.title, "", `object-position: ${pos};`)}
+            </div>
+          `;
+        }
+        return `<img src="${src}" alt="${escapeHtml(current.title)}" style="object-position: ${pos};" />`;
+      }
+
+      function applyOriginalHeroAspect(src) {
+        if (!useAutoParallax || !depthMaps[src] || current.detailRatio !== "original") return;
+        const probe = new Image();
+        probe.onload = () => {
+          const hp = heroEl?.querySelector("img-auto-parallax");
+          if (!hp || !probe.naturalWidth || !probe.naturalHeight) return;
+          hp.style.aspectRatio = `${probe.naturalWidth} / ${probe.naturalHeight}`;
+          hp.classList.toggle("is-landscape", probe.naturalWidth >= probe.naturalHeight);
+        };
+        probe.src = src;
+      }
+
+      // Full-bleed hero media (if both detailHeroImage + localVideo exist, show hero image ABOVE video & About)
       if (heroEl) {
-        const detailSrc = current.detailHeroImage || current.heroImage;
+        const explicitDetailSrc = (current.detailHeroImage || "").trim();
+        const detailSrc = explicitDetailSrc || current.heroImage;
         const detailPos = current.detailObjectPosition || current.objectPosition || "center center";
+
         if (current.localVideo && current.isVerticalVideo) {
           heroEl.classList.add("project-hero-media--vertical");
+          if (current.detailRatio) heroEl.classList.add(`ratio-${current.detailRatio}`);
+          const topImgBlock = explicitDetailSrc
+            ? `<div class="project-hero-image-wrap">${renderHeroImageHtml(explicitDetailSrc, detailPos)}</div>`
+            : "";
           heroEl.innerHTML = `
+            ${topImgBlock}
             <div class="project-vertical-split">
               <div class="project-vertical-player">
                 <video src="${current.localVideo}" poster="${detailSrc || ""}" autoplay muted loop playsinline controls></video>
@@ -411,18 +486,32 @@
               </div>
             </div>
           `;
+          if (explicitDetailSrc) applyOriginalHeroAspect(explicitDetailSrc);
           const aboutBand = document.querySelector(".project-about-band");
           if (aboutBand) aboutBand.style.display = "none";
         } else if (current.localVideo) {
+          if (current.detailRatio) heroEl.classList.add(`ratio-${current.detailRatio}`);
+          const topImgBlock = explicitDetailSrc
+            ? `<div class="project-hero-image-wrap">${renderHeroImageHtml(explicitDetailSrc, detailPos)}</div>`
+            : "";
           heroEl.innerHTML = `
+            ${topImgBlock}
             <div class="project-hero-video">
               <video src="${current.localVideo}" poster="${detailSrc || ""}" autoplay muted loop playsinline controls></video>
             </div>
           `;
+          if (explicitDetailSrc) {
+            heroEl.classList.add("project-hero-media--stacked");
+            applyOriginalHeroAspect(explicitDetailSrc);
+          }
           if (aboutCol) aboutCol.innerHTML = aboutHtml;
         } else if (detailSrc) {
           if (current.detailRatio) heroEl.classList.add(`ratio-${current.detailRatio}`);
-          heroEl.innerHTML = `<img src="${detailSrc}" alt="${current.title}" style="object-position: ${detailPos};" />`;
+          if (useAutoParallax && depthMaps[detailSrc]) {
+            heroEl.classList.add("project-hero-media--parallax");
+          }
+          heroEl.innerHTML = renderHeroImageHtml(detailSrc, detailPos);
+          applyOriginalHeroAspect(detailSrc);
           if (aboutCol) aboutCol.innerHTML = aboutHtml;
         } else {
           heroEl.style.display = "none";
@@ -445,15 +534,96 @@
               const clsMap = {
                 wide: "gallery-wide",
                 portrait: "gallery-portrait",
+                original: "gallery-original",
                 landscape: "gallery-landscape",
                 square: "gallery-square"
               };
               const cls = clsMap[fmt] || "";
+              if (useAutoParallax) {
+                return renderParallaxImg(src, `${current.title} Bild ${i + 1}`, cls);
+              }
               return `<img src="${src}" alt="${current.title} Bild ${i + 1}" class="${cls}" loading="lazy" />`;
             })
             .join("");
         } else {
           galleryEl.style.display = "none";
+        }
+      }
+
+      // Load self-hosted img-auto-parallax runtime ONLY if precompiled local depth maps were mounted (0 external requests)
+      if (mountedLocalParallax && window.location.protocol !== "file:") {
+        const loader = document.createElement("script");
+        loader.type = "module";
+        loader.src = "./assets/vendor/parallax/define.mjs";
+        document.head.appendChild(loader);
+      }
+
+      // Embedded Instagram Posts (Zero Download, 2-Click DSGVO Consent)
+      const embedsEl = document.getElementById("project-embeds-band");
+      const rawEmbeds = Array.isArray(current.instagramEmbeds)
+        ? current.instagramEmbeds.map((u) => String(u || "").trim()).filter(Boolean)
+        : [];
+
+      if (embedsEl && rawEmbeds.length) {
+        function toInstagramPermalink(rawUrl) {
+          const m = rawUrl.match(/instagram\.com\/(?:[^/]+\/)?(p|reel|tv)\/([A-Za-z0-9_-]+)/i);
+          if (!m) return null;
+          return `https://www.instagram.com/${m[1].toLowerCase()}/${m[2]}/`;
+        }
+
+        const embedPermalinks = rawEmbeds.map(toInstagramPermalink).filter(Boolean);
+        if (embedPermalinks.length) {
+          embedsEl.hidden = false;
+          embedsEl.innerHTML = `
+            <div class="embeds-header">
+              <span class="mono-label">INSTAGRAM ARCHIVE · ${String(embedPermalinks.length).padStart(2, "0")} BEITRÄGE</span>
+              <span class="mono-label">${escapeHtml(current.embedsCredit || "EXTERNER INHALT (INSTAGRAM)")}</span>
+            </div>
+            <div class="embeds-consent-box" id="embeds-consent-box">
+              <p class="embeds-consent-text">
+                Hier sind ${embedPermalinks.length} Original-Beiträge von Instagram eingebettet. Beim Laden wird eine Verbindung zu Instagram (Meta) hergestellt.
+              </p>
+              <button type="button" class="rect-btn rect-btn--dark" id="btn-load-embeds">Instagram-Beiträge laden</button>
+            </div>
+            <div class="embeds-grid" id="embeds-grid" hidden></div>
+          `;
+
+          document.getElementById("btn-load-embeds")?.addEventListener("click", () => {
+            const box = document.getElementById("embeds-consent-box");
+            const grid = document.getElementById("embeds-grid");
+            if (!grid) return;
+            grid.innerHTML = embedPermalinks
+              .map(
+                (permalink) => `
+                <div class="embed-card">
+                  <blockquote
+                    class="instagram-media"
+                    data-instgrm-permalink="${permalink}"
+                    data-instgrm-version="14"
+                  >
+                    <a href="${permalink}" target="_blank" rel="noopener noreferrer">Auf Instagram ansehen ↗</a>
+                  </blockquote>
+                </div>
+              `
+              )
+              .join("");
+            if (box) box.hidden = true;
+            grid.hidden = false;
+
+            if (window.instgrm && window.instgrm.Embeds) {
+              window.instgrm.Embeds.process();
+            } else {
+              const s = document.createElement("script");
+              s.async = true;
+              s.src = "https://www.instagram.com/embed.js";
+              s.onload = () => {
+                if (window.instgrm && window.instgrm.Embeds) {
+                  window.instgrm.Embeds.process();
+                }
+              };
+              document.body.appendChild(s);
+            }
+          });
         }
       }
 

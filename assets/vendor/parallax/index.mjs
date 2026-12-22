@@ -1,0 +1,1 @@
+export{r as DEFAULTS,l as DEFAULT_MODEL,t as DEFAULT_TAG,i as ImgAutoParallaxElement,u as MODEL_PRESETS,v as clearCache,a as configure,n as defineImgAutoParallax,m as getGyroPermission,o as hasWebGpu,s as isSupported,d as listModels,h as onGyroPermissionChange,g as prefersGyro,c as preload,f as registerModel,_ as requestGyroPermission}from"./src-CllLZgu5.mjs";

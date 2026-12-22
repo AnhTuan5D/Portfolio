@@ -2,8 +2,8 @@
 window.PORTFOLIO_SITE = {
   "wordmark": "ATD",
   "heroLines": [
-    "Design. Film.",
-    "Moments stay."
+    "Konzept, Kamera",
+    "und Design."
   ],
   "filters": [
     "Art Direction",
@@ -15,14 +15,14 @@ window.PORTFOLIO_SITE = {
   "aboutStatementLines": [
     "Designer.",
     "Videograf.",
-    "Based in Köln/Bonn."
+    "Köln / Bonn."
   ],
   "aboutPortrait": "assets/images/about-sophie.jpg",
   "aboutName": "Anh-Tuan Doan",
   "aboutRole": "Videograf, UI/UX-Designer & Projektmanager",
   "aboutBio": [
-    "Ich verbinde visuelles Design mit strukturierter Projektsteuerung: Kundenbetreuung, Konzept, Logo-Entwicklung, Webdesign und Videoproduktion aus einer Hand.",
-    "VWL-Studium an der Universität Bonn (zuvor Elektrotechnik RWTH Aachen), Mitgründer von Pandaloop & Gridshift sowie Marketing & Content Lead bei Enactus Köln (3× Gewinner des Enactus Germany National Cups)."
+    "Ich betreue Projekte vom ersten Gespräch bis zum fertigen Film oder Launch: Konzept, Gestaltung, Kamera und Umsetzung in einer Hand.",
+    "Parallel studiere ich VWL an der Universität Bonn, nach Stationen in der Elektrotechnik an der RWTH Aachen. Ich habe Pandaloop und Gridshift mitgegründet und leite bei Enactus Köln Marketing und Videoproduktion. Gemeinsam mit dem Team gewannen wir dreimal den Enactus Germany National Cup."
   ],
   "aboutTools": "Sony Alpha 7 IV, DaVinci Resolve Studio, Adobe Premiere Pro, Photoshop, InDesign, Lightroom, Figma, HTML/CSS/JS, Tailwind CSS, Webflow, Python & n8n.",
   "aboutLanguages": "Deutsch, Englisch, Vietnamesisch.",
@@ -30,19 +30,19 @@ window.PORTFOLIO_SITE = {
   "services": [
     {
       "title": "Webdesign & UI/UX",
-      "description": "Maßgeschneiderte Websites und digitale Produkte – von der Konzeption über Screendesign in Figma bis zum responsiven Launch."
+      "description": "Websites und digitale Oberflächen, durchdacht vom Wireframe in Figma bis zum fertigen Launch auf Desktop und Mobil."
     },
     {
       "title": "Branding & Art Direction",
-      "description": "Entwicklung kompletter Markenidentitäten, Wort-/Bildmarken, Editorial-Shootings, Cover-Artworks, Plakate und Geschäftsausstattung."
+      "description": "Logos, Typografie, Editorial-Shootings, Cover-Artworks und Print vom Plakat bis zur Geschäftsausstattung, konsistent aus einem Guss."
     },
     {
       "title": "Video & Postproduktion",
-      "description": "Kameraführung (Sony Alpha 7 IV), Tour-Dokumentationen, Festival-Recaps, Imagefilme sowie Schnitt & Grading in DaVinci Resolve Studio und Premiere Pro."
+      "description": "Kameraführung mit der Sony Alpha 7 IV, Tour-Dokumentationen, Festival-Recaps und Unternehmensfilme. Schnitt und Grading in DaVinci Resolve Studio und Premiere Pro."
     },
     {
       "title": "Projektmanagement",
-      "description": "Direkte Kundenbetreuung vom Erstgespräch über Konzept-Abstimmungen bis zur Koordination mit Entwicklern und finaler Übergabe."
+      "description": "Klare Abläufe vom ersten Briefing bis zur Übergabe. Ich moderiere Abstimmungen, halte den Zeitplan und koordiniere bei Bedarf direkt mit Entwicklern."
     }
   ],
   "footerTagline": "Design · Film · Projektmanagement",
@@ -61,7 +61,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "client": "Studienkollektion",
     "role": "Art Direction, Location & Shooting",
-    "intro": "Inspiriert von Franz Kafkas „Der Prozess“ — übersetzt in Mode, Raumarchitektur und den filmischen Dutch Angle.",
+    "intro": "Franz Kafkas „Der Prozess“, übersetzt in Mode und Bildr.",
     "heroImage": "assets/images/fashion-editorial-1.jpg",
     "detailHeroImage": "assets/images/kafkaesk-04.jpg",
     "detailObjectPosition": "center center",
@@ -77,31 +77,62 @@ window.PORTFOLIO_PROJECTS = [
         "format": "portrait"
       },
       {
-        "src": "assets/images/kafkaesk-03.jpg",
+        "src": "assets/images/kafkaesk-05.jpg",
         "format": "portrait"
       },
       {
-        "src": "assets/images/kafkaesk-05.jpg",
+        "src": "assets/images/fashion-editorial-2.jpg",
         "format": "portrait"
+      },
+      {
+        "src": "assets/images/fashion-editorial-1.jpg",
+        "format": "original"
       },
       {
         "src": "assets/images/kafkaesk-07.jpg",
         "format": "wide"
       },
       {
-        "src": "assets/images/kafkaesk-06.jpg",
+        "src": "assets/images/kafkaesk-03.jpg",
         "format": "portrait"
       },
       {
-        "src": "assets/images/fashion-editorial-2.jpg",
+        "src": "assets/images/kafkaesk-06.jpg",
         "format": "portrait"
       }
     ],
     "about": [
-      "Für die Studienkollektion einer Modedesignerin diente Franz Kafkas Roman „Der Prozess“ als gestalterische Grundlage und wurde unmittelbar in die Silhouetten und Materialien der Kleidung übersetzt.",
-      "Auf dieser Basis habe ich die passende Location ausgewählt sowie das gesamte Shooting konzipiert, geleitet und fotografisch umgesetzt. Der historische Holz-Hörsaal verstärkt dabei das Gefühl von Tribunal, Beobachtung und Hierarchie.",
-      "Visuell orientiert sich die Serie am filmischen Dutch Angle, harten Licht-Schatten-Kontrasten und strenger räumlicher Staffelung."
-    ]
+      "Eine Modedesignerin übersetzte Franz Kafkas Roman „Der Prozess“ in ihre Studienkollektion. Auf dieser Vorlage habe ich Location, Konzept und Shooting geplant, geleitet und fotografiert.",
+      "Der hölzerne Hörsaal bringt die Anspannung eines Tribunals in jedes Bild. Gekippte Kamerawinkel im Stil des Dutch Angle, hartes Fensterlicht und tiefe Schatten greifen die Enge der Kollektion auf."
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.042,
+      "smoothing": 950,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.35,
+      "zoom": "auto",
+      "focusBlur": 0,
+      "focusBlurOn": "hover"
+    },
+    "autoParallax": true,
+    "parallaxDepthMaps": {
+      "assets/images/kafkaesk-04.jpg": "assets/images/kafkaesk-04.depth.png",
+      "assets/images/fashion-editorial-1.jpg": "assets/images/fashion-editorial-1.depth.png",
+      "assets/images/kafkaesk-01.jpg": "assets/images/kafkaesk-01.depth.png",
+      "assets/images/kafkaesk-02.jpg": "assets/images/kafkaesk-02.depth.png",
+      "assets/images/kafkaesk-03.jpg": "assets/images/kafkaesk-03.depth.png",
+      "assets/images/kafkaesk-05.jpg": "assets/images/kafkaesk-05.depth.png",
+      "assets/images/kafkaesk-07.jpg": "assets/images/kafkaesk-07.depth.png",
+      "assets/images/kafkaesk-06.jpg": "assets/images/kafkaesk-06.depth.png",
+      "assets/images/fashion-editorial-2.jpg": "assets/images/fashion-editorial-2.depth.png"
+    }
   },
   {
     "id": "wildive",
@@ -114,8 +145,8 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "year": "2026",
     "client": "Band WILDIVE",
-    "role": "Kamera & Showreel-Schnitt",
-    "intro": "Eight shows across Malaysia, Singapore and Indonesia — 31-second showreel cut from the 23-minute DIY tour documentary.",
+    "role": "Foto, Kamera & Showreel-Schnitt",
+    "intro": "8 Shows durch Malaysia, Singapur und Indonesien. Begleitung in Foto und Video Produktion und Social-Media Output on Tour",
     "heroImage": "assets/images/wildive-1.jpg",
     "hoverImage": "assets/images/wildive-1.jpg",
     "localVideo": "assets/videos/wildive-showreel.mp4",
@@ -129,12 +160,36 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Dokumentarische Begleitung der Südostasien-Tournee der Band WILDIVE über acht Shows in Malaysia, Singapur und Indonesien (2026).",
-      "Kameraführung vor Ort (Anh-Tuan Doan) zwischen Live-Bühne, Backstage und Tour-Alltag. Das 31-Sekunden-Showreel oben wurde direkt in DaVinci Resolve Studio geschnitten.",
-      "Edit & Colors der 23-minütigen Langfassung auf YouTube: Lars Köppl."
+      "Anfang 2026 habe ich die Kölner Band WILDIVE mit Foto- und Videokamera auf ihrer DIY-Tour durch Malaysia, Singapur und Indonesien begleitet. Entstanden sind Foto-Serien und Bewegtbild aus acht Clubs, Backstage-Räumen und Nächten zwischen den Spielorten.",
+      "Sowohl die eingebetteten Foto- und Video-Beiträge der Tour als auch das 31-Sekunden-Showreel stammen von mir (Schnitt des Showreels in DaVinci Resolve Studio). Die 23-minütige Langfassung auf YouTube schnitt und gradete Lars Köppl."
     ],
     "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
-    "urlLabel": "Watch 23m Documentary on YouTube ↗"
+    "urlLabel": "Komplette Doku ↗",
+    "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
+    "instagramEmbeds": [
+      "https://www.instagram.com/p/DUF8UNtiSJp/",
+      "https://www.instagram.com/p/DT2dby4CbAy/",
+      "https://www.instagram.com/p/DT5A62aCbre/",
+      "https://www.instagram.com/p/DT7qbxyCQ82/",
+      "https://www.instagram.com/p/DUAu2QTCfKH/",
+      "https://www.instagram.com/p/DUSyBwBCfeI/"
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    }
   },
   {
     "id": "music-cover",
@@ -147,7 +202,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "client": "Artist Editorial",
     "role": "Fotografie & Art Direction",
-    "intro": "Brutalist concrete, white horizon — high-contrast monochrome cover artwork and direct artist portraiture.",
+    "intro": "Hartes Gegenlicht auf dem Parkdeck, komplett in Schwarz-Weiß. Serie für Release-Cover und Presskit.",
     "heroImage": "assets/images/music-cover-1.jpg",
     "hoverImage": "assets/images/music-cover-2.jpg",
     "objectPosition": "center 40%",
@@ -162,40 +217,33 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Kontrastreiches Schwarz-Weiß-Editorial für Release-Cover, Spotify-Canvas und Artist-Presskit.",
-      "Starke Zentralperspektive über die Bodenlinie des Parkdecks hinweg, eingerahmt von roher Betondecke und hartem Weißraum – kombiniert mit einem direkten, ungeschönten Porträt im urbanen Umfeld.",
-      "Bewusster Verzicht auf Farbe für zeitlose, musikalische Ernsthaftigkeit."
-    ]
-  },
-  {
-    "id": "rivopump-crowdfunding ",
-    "title": "Rivopump Crowdfunding",
-    "category": "Marketing",
-    "filters": [
-      "Foto",
-      "Marketing"
+      "Fotografie und Art Direction für ein Schwarz-Weiß-Editorial rund um Release-Cover, Spotify-Canvas und Artist-Presskit.",
+      "Auf dem Parkdeck führt die Bodenlinie geradewegs in die Silhouette gegen den überbelichteten Horizont. Dazu steht ein nahes Porträt im harten Kontrast, ganz ohne Farbe, damit Haltung und Fläche wirken."
     ],
-    "year": "2025",
-    "client": "Rivopump",
-    "role": "Projektleitung",
-    "intro": "1000 Plakate mit Impact",
-    "heroImage": "assets/images/rivopump-wave-gro--plakat-2.png",
-    "objectPosition": "center center",
-    "gallery": [
-      {
-        "src": "assets/images/rivopump-wave-gro--plakat-2.png",
-        "format": "portrait"
-      },
-      {
-        "src": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com.png",
-        "format": "portrait"
-      }
-    ],
-    "about": [
-      "1000 Plakate im Raum Köln für ein Monat in Kooperation mit Ströer.\nÜber 10k€ in einem Monat für das Social Start-Up Rivopump"
-    ],
-    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
-    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png"
+    "detailHeroImage": "assets/images/music-cover-1.jpg",
+    "heroRatio": "",
+    "detailRatio": "landscape",
+    "autoParallax": true,
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.018,
+      "smoothing": 550,
+      "trigger": "hover scroll",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.45,
+      "zoom": "fixed",
+      "focusBlur": 0.25,
+      "focusBlurOn": "hover"
+    },
+    "parallaxDepthMaps": {
+      "assets/images/music-cover-1.jpg": "assets/images/music-cover-1.depth.png",
+      "assets/images/music-cover-2.jpg": "assets/images/music-cover-2.depth.png"
+    }
   },
   {
     "id": "feel-festival-2026",
@@ -207,7 +255,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "client": "va:gn (Bonn)",
     "role": "Kamera, Schnitt & Grading",
-    "intro": "Motel54 Stage, Artists und Crowd-Energie — das Recap für das Bonner Kollektiv va:gn beim Feel Festival 2026.",
+    "intro": "Die Motel54-Stage auf dem Feel Festival 2026, festgehalten für das Bonner Kollektiv va:gn.",
     "heroImage": "assets/images/feel-festival-1.jpg",
     "hoverImage": "assets/images/feel-festival-1.jpg",
     "localVideo": "assets/videos/feel-festival-2026.mp4",
@@ -221,10 +269,25 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Recap-Produktion für das Bonner DIY-Kollektiv va:gn (Kulturkraft Bonn e.V.) auf dem Feel Festival 2026 am Bergheider See.",
-      "Primäres Ziel war es, die eigenständig gestaltete Motel54-Stage mit ihrer besonderen Atmosphäre sowie die Energie der dort auftretenden Artists – darunter u. a. Sachsentrance – komprimiert einzufangen.",
-      "Umsetzung vor Ort an der Stage sowie finaler Schnitt, Pacing und Color Grading in DaVinci Resolve."
-    ]
+      "Für das Bonner Kollektiv va:gn (Kulturkraft Bonn e.V.) habe ich am Bergheider See das Recap zur selbst gebauten Motel54-Stage gedreht.",
+      "Im Fokus standen die Bühne selbst und die Artists an den Decks, darunter Sachsentrance. Kamera, Schnitt und Color Grading entstanden komplett in DaVinci Resolve."
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    }
   },
   {
     "id": "darina-tfp",
@@ -236,8 +299,8 @@ window.PORTFOLIO_PROJECTS = [
     ],
     "year": "2024",
     "client": "Darina",
-    "role": "",
-    "intro": "Shooting auf der Deutzer Kirmes ",
+    "role": "Fotografie & Video",
+    "intro": "Abendlicht und Bewegung zwischen den Fahrgeschäften der Deutzer Kirmes.",
     "heroImage": "assets/images/123--darina-kirmes-x-atd.jpg",
     "hoverImage": "assets/images/119--darina-kirmes-x-atd.jpg",
     "objectPosition": "center center",
@@ -264,11 +327,66 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "TFP Shooting"
+      "Freies TFP-Shooting mit Darina auf der Deutzer Kirmes in Köln. Zwischen Neonlicht und Menschenmenge entstanden Porträts und ein kurzes Hochformat-Reel."
     ],
     "detailHeroImage": "assets/images/178--darina-kirmes-x-atd.jpg",
     "localVideo": "assets/videos/1---darina-x-atd.mp4",
-    "isVerticalVideo": true
+    "isVerticalVideo": true,
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 1022,
+      "strength": 0.024,
+      "smoothing": 225,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    },
+    "autoParallax": true,
+    "parallaxDepthMaps": {
+      "assets/images/178--darina-kirmes-x-atd.jpg": "assets/images/178--darina-kirmes-x-atd.depth.png",
+      "assets/images/123--darina-kirmes-x-atd.jpg": "assets/images/123--darina-kirmes-x-atd.depth.png",
+      "assets/images/3--darina-x-atd.jpg": "assets/images/3--darina-x-atd.depth.png",
+      "assets/images/119--darina-kirmes-x-atd.jpg": "assets/images/119--darina-kirmes-x-atd.depth.png",
+      "assets/images/2--darina-x-atd.jpg": "assets/images/2--darina-x-atd.depth.png"
+    },
+    "heroRatio": "portrait"
+  },
+  {
+    "id": "rivopump-crowdfunding ",
+    "title": "Rivopump Crowdfunding",
+    "category": "Marketing",
+    "filters": [
+      "Marketing"
+    ],
+    "year": "2025",
+    "client": "Rivopump",
+    "role": "Projektleitung",
+    "intro": "1.000 Plakate im Raum Köln für das Social Start-up Rivopump.",
+    "heroImage": "assets/images/rivopump-wave-gro--plakat-2.png",
+    "objectPosition": "center center",
+    "gallery": [
+      {
+        "src": "assets/images/rivopump-wave-gro--plakat-2.png",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/crowedfunding-2026-final.svg",
+        "format": "original"
+      }
+    ],
+    "about": [
+      "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
+      "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
+    ],
+    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
+    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png"
   },
   {
     "id": "ai-davinci-plugin",
@@ -280,7 +398,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "client": "Privat",
     "role": "Entwickler",
-    "intro": "",
+    "intro": "Ein eigenes DaVinci-Resolve-Plugin, das Rohmaterial lokal transkribiert und Rohschnitte framegenau vorbereitet.",
     "heroImage": "assets/images/paper_edit_active-2.png",
     "hoverImage": "assets/images/whatsapp-image-2026-10-15-at-17-34-09-2.jpeg",
     "objectPosition": "center center",
@@ -295,7 +413,9 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Transkribieren: Exportiert die Master-Audiospur der Source Timeline und transkribiert sie lokal mit Wort-Zeitstempeln (Moondream Parakeet Redux, Whisper oder Resolve intern).\nSprecher & Pegel erkennen: Ordnet jedes Wort per Mikrofon-Pegel-Fingerabdruck (k-Means + Viterbi) dem richtigen Sprecher zu, erkennt Off-Stimmen automatisch und setzt Schnittpunkte nur an natürlichen Pausen im leisesten 50-ms-Moment.\nKI-Paper-Edit: Claude erstellt über das lokale Claude-Code-Abo (ohne API-Key) einen strukturierten Paper Edit mit Kapiteln, Cutouts und Dramaturgie-Hinweisen — deterministisch abgesichert über Segment-IDs statt KI-Timecodes.\nReview & Apply: Du prüfst und sortierst Clips per Drag & Drop (inkl. Refine Edit, Ask Claude und PDF-Export); per Klick auf Apply schneidet das Plugin framegenau eine neue Auto-Cut-Timeline in Resolve, gleicht Clip-Pegel auf −24 dBFS RMS an und setzt blaue Kapitel-Marker."
+      "Das Plugin exportiert die Master-Audiospur der Source-Timeline und transkribiert sie lokal mit Wort-Zeitstempeln über Moondream Parakeet Redux, Whisper oder Resolve intern. Per Mikrofon-Pegel-Fingerabdruck (k-Means und Viterbi) ordnet es jedes Wort dem richtigen Sprecher zu, erkennt Off-Stimmen und setzt Schnitte an natürlichen Pausen im leisesten 50-ms-Moment.",
+      "Anschließend entwirft Claude über das lokale Claude-Code-Abo (ohne API-Key) einen strukturierten Paper Edit mit Kapiteln, Cutouts und Dramaturgie-Hinweisen, abgesichert über Segment-IDs statt geschätzter Timecodes.",
+      "Im Interface lassen sich Clips per Drag & Drop sortieren, mit Refine Edit oder Ask Claude nachschärfen und als PDF exportieren. Ein Klick auf Apply baut die neue Auto-Cut-Timeline framegenau in Resolve, pegelt Clips auf −24 dBFS RMS ein und setzt blaue Kapitel-Marker."
     ],
     "detailHeroImage": "assets/images/paper_edit_active.png"
   },
@@ -310,7 +430,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2024–2026",
     "client": "Enactus Bonn & Köln",
     "role": "Marketing & Content Lead",
-    "intro": "Recruiting films, campus screens and ARMEDANGELS × KVB merchandise for a three-time National Cup winning team.",
+    "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
     "heroImage": "assets/images/enactus-1.jpg",
     "hoverImage": "assets/images/enactus-2.jpg",
     "objectPosition": "center center",
@@ -325,9 +445,8 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Ehrenamtliche Leitung von Marketing und Videoproduktion bei Enactus Köln (seit 2021 in Bonn, seit 2024 in Köln; 3× Gewinner des Enactus Germany National Cups).",
-      "Konzeption und Produktion von Recruiting-Videos, Infoscreens für die WiSo-Fakultät, Pitch-Videos sowie Messe- und Öffentlichkeitsarbeit.",
-      "Zusätzlich Merchandise-Design inkl. der ARMEDANGELS × Enactus Kollektion mit abstraktem KVB-Netzplan."
+      "Seit 2021 engagiere ich mich bei Enactus in Bonn und seit 2024 als Marketing und Content Lead in Köln. Mit dem Team gewannen wir dreimal den Enactus Germany National Cup.",
+      "Ich plane und produziere Recruiting-Videos, Pitch-Filme und Infoscreens für die WiSo-Fakultät, begleite Messeauftritte und gestalte Team-Merchandise, darunter die ARMEDANGELS × Enactus Kollektion mit abstraktem KVB-Netzplan."
     ]
   },
   {
@@ -341,7 +460,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2025",
     "client": "Flowmium",
     "role": "Videoproduktion & Postproduktion",
-    "intro": "Four sector films — clean editing, pacing and visual clarity for corporate communication.",
+    "intro": "Vier Branchenfilme für Flowmium, geschnitten für den Einsatz im Web.",
     "heroImage": "assets/images/flowmium-1.png",
     "hoverImage": "assets/images/flowmium-2.png",
     "objectPosition": "center center",
@@ -356,8 +475,8 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Produktion und Postproduktion einer Serie von Themen- und Unternehmensfilmen für die Bereiche Dienstleistungen, Gesundheit, Produktion und Wohlfahrt.",
-      "Schnitt, Audio-Abmischung, Titel-Integration und Finishing in Adobe Premiere Pro."
+      "Für Flowmium habe ich vier Themenfilme aus den Bereichen Dienstleistungen, Gesundheit, Produktion und Wohlfahrt produziert und geschnitten.",
+      "Schnitt, Tonmischung, Titel und finales Finishing entstanden in Adobe Premiere Pro."
     ]
   }
 ];
@@ -366,14 +485,14 @@ window.PORTFOLIO_ARCHIVE = [
   {
     "id": "station-3",
     "year": "2025",
-    "title": "UI/UX Designer und Projectmanagment",
+    "title": "UI/UX Design & Projektmanagement",
     "category": "Branding",
     "filters": [],
     "client": "Pandaloop GmbH",
-    "intro": "",
-    "summary": "",
+    "intro": "Markenaufbau, Marketingstrategie und Web-App-Konzeption bei der Pandaloop GmbH.",
+    "summary": "Brand Identity, Marketingstrategie und Zusammenarbeit mit Entwicklern bei der Web-App-Konzeption",
     "about": [
-      ""
+      "Bei der Pandaloop GmbH verantwortete ich die Entwicklung der Brand Identity und die Marketingstrategie und arbeitete direkt mit den Entwicklern an der Konzeption der Web-App."
     ]
   },
   {
@@ -385,11 +504,10 @@ window.PORTFOLIO_ARCHIVE = [
       "AI Automatisierung"
     ],
     "client": "Personal R&D",
-    "intro": "Experimental tools at the intersection of filmmaking, music and agentic automation.",
-    "summary": "AI Multicam Cut Assistant (DaVinci Resolve Plugin), Klavier-Lern-App & Insta Reel Automation",
+    "intro": "Eigene Software-Prototypen für Filmschnitt, Musik und wiederkehrende Social-Media-Abläufe.",
+    "summary": "AI Multicam Cut Assistant (DaVinci Resolve), Klavier-Lern-App und Insta Reel Automation",
     "about": [
-      "AI Multicam Cut Assistant: DaVinci-Resolve-Plugin-Prototyp für automatisierten Multicam-Schnitt mittels Python API, Claude und MCP.",
-      "Insta Reel Auto & Klavier-Lern-App: Eigene Workflow- und Produkt-Prototypen mit Python, Web-Technologien und KI-Automatisierung."
+      "Neben Kundenprojekten baue ich eigene Werkzeuge, die wiederkehrende Arbeitsschritte abkürzen: ein DaVinci-Resolve-Plugin für automatisierten Multicam-Schnitt (Python API, Claude und MCP), eine Pipeline für Instagram-Reels und den Prototyp einer Klavier-Lern-App."
     ]
   },
   {
@@ -402,11 +520,10 @@ window.PORTFOLIO_ARCHIVE = [
       "Marketing"
     ],
     "client": "OpenAdvo",
-    "intro": "Structured corporate identity grid and exhibition roll-ups designed for clarity at distance.",
-    "summary": "Corporate Identity, Gestaltungsraster & Roll-up-Design (projektbasiert)",
+    "intro": "Gestaltungsraster, Corporate Identity und Messe-Roll-ups für OpenAdvo.",
+    "summary": "Corporate Identity, Gestaltungsraster und Roll-up-Design (projektbasiert)",
     "about": [
-      "Projektbasierte Entwicklung der visuellen Corporate Identity und von Messe-/Präsentationsmaterialien für OpenAdvo (2025–2026).",
-      "Fokus auf klare Lesbarkeit auf Distanz, konsistente Typografie und sofort wiedererkennbares Gestaltungsraster."
+      "Für OpenAdvo habe ich projektbasiert das visuelle Gestaltungsraster der Corporate Identity entwickelt und darauf aufbauend Roll-ups für Messe- und Veranstaltungsauftritte gestaltet."
     ]
   }
 ];
