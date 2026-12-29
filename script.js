@@ -2,8 +2,16 @@
   const site = window.PORTFOLIO_SITE || null;
   const projects = window.PORTFOLIO_PROJECTS || [];
   const archive = window.PORTFOLIO_ARCHIVE || [];
+  const mediaVariants = window.PORTFOLIO_MEDIA_VARIANTS || {};
   const page = document.body.dataset.page;
   let revealObserver = null;
+
+  function srcsetAttrs(src, sizes) {
+    const list = mediaVariants[src];
+    if (!Array.isArray(list) || !list.length) return "";
+    const set = list.map((v) => `${v.src} ${v.w}w`).join(", ");
+    return ` srcset="${set}" sizes="${sizes}"`;
+  }
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
@@ -57,9 +65,10 @@
         ${p.badge ? `<span class="media-badge">${p.badge}</span>` : ""}
       `;
     } else if (p.heroImage) {
+      const cardSizes = "(max-width: 809px) 100vw, (max-width: 1439px) 50vw, 33vw";
       mediaHtml = `
-        <img src="${p.heroImage}" alt="${p.title}" class="img-primary" loading="lazy" ${posStyle} />
-        ${p.hoverImage && p.hoverImage !== p.heroImage ? `<img src="${p.hoverImage}" alt="${p.title} hover" class="img-secondary" loading="lazy" ${posStyle} />` : ""}
+        <img src="${p.heroImage}"${srcsetAttrs(p.heroImage, cardSizes)} alt="${p.title}" class="img-primary" loading="lazy" decoding="async" ${posStyle} />
+        ${p.hoverImage && p.hoverImage !== p.heroImage ? `<img src="${p.hoverImage}"${srcsetAttrs(p.hoverImage, cardSizes)} alt="${p.title} hover" class="img-secondary" loading="lazy" decoding="async" ${posStyle} />` : ""}
       `;
     } else {
       mediaHtml = `
@@ -195,7 +204,7 @@
         );
         const mediaHtml = useAboutParallax
           ? `<img-auto-parallax src="${escapeHtml(site.aboutPortrait)}" src-depth="${escapeHtml(depthSrc)}" alt="${escapeHtml(site.aboutName || "Portrait")}" style="object-position: ${escapeHtml(pos)};" renderer="${escapeHtml(apCfg.renderer)}" strength="${escapeHtml(apCfg.strength)}" smoothing="${escapeHtml(apCfg.smoothing)}" trigger="${escapeHtml(apCfg.trigger)}" trigger-target="${escapeHtml(apCfg.triggerTarget)}" idle="${escapeHtml(apCfg.idle)}" multiplier="${escapeHtml(apCfg.multiplierX)} ${escapeHtml(apCfg.multiplierY)}" focus-depth="${escapeHtml(apCfg.focusDepth)}" zoom="${escapeHtml(apCfg.zoom)}" focus-blur="${escapeHtml(apCfg.focusBlur)}" focus-blur-on="${escapeHtml(apCfg.focusBlurOn)}"></img-auto-parallax>`
-          : `<img src="${escapeHtml(site.aboutPortrait)}" alt="${escapeHtml(site.aboutName || "Portrait")}" loading="lazy" style="object-position: ${escapeHtml(pos)};" />`;
+          : `<img src="${escapeHtml(site.aboutPortrait)}"${srcsetAttrs(site.aboutPortrait, "(max-width: 809px) 100vw, 46vw")} alt="${escapeHtml(site.aboutName || "Portrait")}" loading="lazy" decoding="async" style="object-position: ${escapeHtml(pos)};" />`;
 
         const trackBuffer = scrollShift > 0 ? scrollShift + 8 : 0;
         aboutPortraitWrap.innerHTML = `<div class="about-parallax-track" style="top:-${trackBuffer}px;bottom:-${trackBuffer}px;">${mediaHtml}</div>`;
@@ -562,7 +571,7 @@
         const styleAttr = extraStyle ? ` style="${extraStyle}"` : "";
         // Only activate 3D parallax when a local precompiled depth PNG exists (0 MB AI download, 100% DSGVO)
         if (!depthSrc) {
-          return `<img src="${src}" alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" />`;
+          return `<img src="${src}"${srcsetAttrs(src, "(max-width: 809px) 100vw, (max-width: 1439px) 50vw, 33vw")} alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" decoding="async" />`;
         }
         mountedLocalParallax = true;
         const mult = `${parallaxCfg.multiplierX} ${parallaxCfg.multiplierY}`;
@@ -578,7 +587,7 @@
             </div>
           `;
         }
-        return `<img src="${src}" alt="${escapeHtml(current.title)}" style="object-position: ${pos};" />`;
+        return `<img src="${src}"${srcsetAttrs(src, "100vw")} alt="${escapeHtml(current.title)}" decoding="async" style="object-position: ${pos};" />`;
       }
 
       function applyOriginalHeroAspect(src) {
@@ -672,7 +681,7 @@
               if (useAutoParallax) {
                 return renderParallaxImg(src, `${current.title} Bild ${i + 1}`, cls);
               }
-              return `<img src="${src}" alt="${current.title} Bild ${i + 1}" class="${cls}" loading="lazy" />`;
+              return `<img src="${src}"${srcsetAttrs(src, "(max-width: 809px) 100vw, (max-width: 1439px) 50vw, 33vw")} alt="${current.title} Bild ${i + 1}" class="${cls}" loading="lazy" decoding="async" />`;
             })
             .join("");
         } else {
