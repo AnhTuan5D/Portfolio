@@ -379,7 +379,20 @@
         "focusBlurOn": "hover"
       },
       "detailHeroImage": "assets/images/dsc09440.jpg",
-      "detailObjectPosition": "50% 18%"
+      "detailObjectPosition": "50% 18%",
+      "parallaxDepthMaps": {
+        "assets/images/dsc08776.jpg": "assets/images/dsc08776.depth.png",
+        "assets/images/dsc09440.jpg": "assets/images/dsc09440.depth.png",
+        "assets/images/dsc09443.jpg": "assets/images/dsc09443.depth.png",
+        "assets/images/dsc09313.jpg": "assets/images/dsc09313.depth.png",
+        "assets/images/dsc08776-2.jpg": "assets/images/dsc08776-2.depth.png",
+        "assets/images/dsc09109.jpg": "assets/images/dsc09109.depth.png",
+        "assets/images/dsc09136.jpg": "assets/images/dsc09136.depth.png",
+        "assets/images/dsc09023.jpg": "assets/images/dsc09023.depth.png",
+        "assets/images/dsc09069.jpg": "assets/images/dsc09069.depth.png",
+        "assets/images/dsc09078.jpg": "assets/images/dsc09078.depth.png",
+        "assets/images/dsc08895.jpg": "assets/images/dsc08895.depth.png"
+      }
     },
     {
       "id": "darina-tfp",
