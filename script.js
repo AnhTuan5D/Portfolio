@@ -40,7 +40,7 @@
     document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
   }
 
-  function renderCard(p, ratioClass) {
+  function renderCard(p, ratioClass, forceRatio = false) {
     const posStyle = p.objectPosition ? `style="object-position: ${p.objectPosition};"` : "";
     let mediaHtml = "";
     if (p.localVideo) {
@@ -71,7 +71,7 @@
       `;
     }
 
-    const cardRatio = p.heroRatio ? `ratio-${p.heroRatio}` : ratioClass;
+    const cardRatio = forceRatio ? ratioClass : (p.heroRatio ? `ratio-${p.heroRatio}` : ratioClass);
 
     return `
       <a href="project.html?id=${encodeURIComponent(p.id)}" class="project-card" data-reveal>
@@ -169,8 +169,44 @@
         aboutStmt.innerHTML = site.aboutStatementLines.map(escapeHtml).join("<br />");
       }
 
-      const aboutImg = document.querySelector(".about-portrait img");
-      if (aboutImg && site.aboutPortrait) aboutImg.src = site.aboutPortrait;
+      const aboutPortraitWrap = document.querySelector(".about-portrait");
+      if (aboutPortraitWrap && site.aboutPortrait) {
+        const pos = site.aboutPortraitPosition || "50% 28%";
+        const depthSrc = site.aboutParallaxDepthMap || "";
+        const allowAuto = site.aboutAutoParallax !== false;
+        const scrollShift = typeof site.aboutScrollParallax === "number" ? site.aboutScrollParallax : 64;
+        const useAboutParallax = allowAuto && Boolean(depthSrc) && window.location.protocol !== "file:";
+        const apCfg = Object.assign(
+          {
+            renderer: "auto",
+            strength: 0.022,
+            smoothing: 750,
+            trigger: "auto",
+            triggerTarget: "self",
+            idle: "sway",
+            multiplierX: 0.7,
+            multiplierY: 0.6,
+            focusDepth: 0.4,
+            zoom: "auto",
+            focusBlur: 0.1,
+            focusBlurOn: "hover"
+          },
+          site.aboutParallax || {}
+        );
+        const mediaHtml = useAboutParallax
+          ? `<img-auto-parallax src="${escapeHtml(site.aboutPortrait)}" src-depth="${escapeHtml(depthSrc)}" alt="${escapeHtml(site.aboutName || "Portrait")}" style="object-position: ${escapeHtml(pos)};" renderer="${escapeHtml(apCfg.renderer)}" strength="${escapeHtml(apCfg.strength)}" smoothing="${escapeHtml(apCfg.smoothing)}" trigger="${escapeHtml(apCfg.trigger)}" trigger-target="${escapeHtml(apCfg.triggerTarget)}" idle="${escapeHtml(apCfg.idle)}" multiplier="${escapeHtml(apCfg.multiplierX)} ${escapeHtml(apCfg.multiplierY)}" focus-depth="${escapeHtml(apCfg.focusDepth)}" zoom="${escapeHtml(apCfg.zoom)}" focus-blur="${escapeHtml(apCfg.focusBlur)}" focus-blur-on="${escapeHtml(apCfg.focusBlurOn)}"></img-auto-parallax>`
+          : `<img src="${escapeHtml(site.aboutPortrait)}" alt="${escapeHtml(site.aboutName || "Portrait")}" loading="lazy" style="object-position: ${escapeHtml(pos)};" />`;
+
+        const trackBuffer = scrollShift > 0 ? scrollShift + 8 : 0;
+        aboutPortraitWrap.innerHTML = `<div class="about-parallax-track" style="top:-${trackBuffer}px;bottom:-${trackBuffer}px;">${mediaHtml}</div>`;
+
+        if (useAboutParallax) {
+          const loader = document.createElement("script");
+          loader.type = "module";
+          loader.src = "./assets/vendor/parallax/define.mjs";
+          document.head.appendChild(loader);
+        }
+      }
 
       const aboutName = document.querySelector(".about-identity h3");
       if (aboutName && site.aboutName) aboutName.textContent = site.aboutName;
@@ -249,17 +285,17 @@
           if (heroFive.length >= 3) {
             html += `<div class="works-row-3">
               ${renderCard(heroFive[0], "ratio-tall")}
-              ${renderCard(heroFive[1], "ratio-med")}
-              ${renderCard(heroFive[2], "ratio-med")}
+              ${renderCard(heroFive[1], "ratio-square", true)}
+              ${renderCard(heroFive[2], "ratio-square", true)}
             </div>`;
           } else {
             html += `<div class="works-grid-filtered">
-              ${heroFive.map((p) => renderCard(p, "ratio-square")).join("")}
+              ${heroFive.map((p, i) => renderCard(p, "ratio-square", i > 0)).join("")}
             </div>`;
           }
           if (heroFive.length > 3) {
             html += `<div class="works-row-2">
-              ${heroFive.slice(3, 5).map((p) => renderCard(p, "ratio-hero-pair")).join("")}
+              ${heroFive.slice(3, 5).map((p) => renderCard(p, "ratio-square", true)).join("")}
             </div>`;
           }
           container.innerHTML = html;
@@ -270,7 +306,7 @@
             countEl.textContent = `${String(responsiveSix.length).padStart(2, "0")} WORKS`;
           }
           container.innerHTML = `<div class="works-grid-filtered">
-            ${responsiveSix.map((p) => renderCard(p, "ratio-square")).join("")}
+            ${responsiveSix.map((p) => renderCard(p, "ratio-square", true)).join("")}
           </div>`;
         }
         observeReveals();
@@ -287,7 +323,7 @@
       }
 
       container.innerHTML = `<div class="works-grid-filtered">
-        ${list.map((p) => renderCard(p, "ratio-square")).join("")}
+        ${list.map((p) => renderCard(p, "ratio-square", true)).join("")}
       </div>`;
 
       observeReveals();
@@ -359,6 +395,87 @@
     });
 
     renderWorks("all");
+
+    const allWorksBtn = document.getElementById("works-all-btn");
+    if (allWorksBtn) {
+      allWorksBtn.textContent = `ALL WORKS (${String(projects.length).padStart(2, "0")}) ↗`;
+    }
+  }
+
+  // =========================================
+  // ALL WORKS PAGE LOGIC (works.html — ALL CMS projects)
+  // =========================================
+  if (page === "works") {
+    if (site) {
+      const filterGroup = document.querySelector(".filter-group");
+      if (filterGroup && Array.isArray(site.filters) && site.filters.length) {
+        filterGroup.innerHTML = [
+          `<button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>`,
+          ...site.filters.map(
+            (f) =>
+              `<button class="filter-btn" type="button" data-filter="${escapeHtml(f)}" role="tab" aria-selected="false">${escapeHtml(f).toUpperCase()}</button>`
+          )
+        ].join("");
+      }
+    }
+
+    const container = document.getElementById("works-all-container");
+    const countEl = document.getElementById("works-count");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    function matchesFilterAll(item, filter) {
+      if (filter === "all") return true;
+      if (Array.isArray(item.filters)) return item.filters.includes(filter);
+      return item.filter === filter;
+    }
+
+    function renderAllWorks(filter) {
+      if (!container) return;
+      const projectMatches = projects.filter((p) => matchesFilterAll(p, filter));
+      const archiveMatches = filter === "all" ? [] : archive.filter((a) => matchesFilterAll(a, filter));
+      const list = [...projectMatches, ...archiveMatches];
+
+      if (countEl) {
+        countEl.textContent = `${String(list.length).padStart(2, "0")} WORKS`;
+      }
+
+      container.innerHTML = `<div class="works-grid-all">
+        ${list.map((p) => renderCard(p, "ratio-square", true)).join("")}
+      </div>`;
+      observeReveals();
+    }
+
+    function applyWorksFilter(filter) {
+      filterBtns.forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      renderAllWorks(filter);
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyWorksFilter(btn.dataset.filter));
+    });
+
+    const archiveList = document.getElementById("archive-list");
+    if (archiveList) {
+      archiveList.innerHTML = archive
+        .map(
+          (item) => `
+          <a href="project.html?id=${encodeURIComponent(item.id)}" class="archive-row">
+            <span class="archive-year">${item.year}</span>
+            <span class="archive-title">${item.title}</span>
+            <span class="archive-desc">${item.summary}</span>
+            <span class="archive-arrow" aria-hidden="true">↗</span>
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    const initialFilter = new URLSearchParams(window.location.search).get("filter") || "all";
+    applyWorksFilter(initialFilter);
   }
 
   // =========================================
@@ -389,11 +506,24 @@
       if (yearEl) yearEl.textContent = current.year || "2026";
       if (clientEl) clientEl.textContent = current.client || "Personal Project";
 
+      const projectTags = Array.isArray(current.filters) && current.filters.length
+        ? current.filters.map((t) => String(t || "").trim()).filter(Boolean)
+        : String(current.category || "")
+            .split("·")
+            .map((t) => t.trim())
+            .filter(Boolean);
+
+      const tagsListHtml = projectTags.length
+        ? `<div class="project-tags-list">${projectTags
+            .map((tag) => `<span class="project-tag">${escapeHtml(tag)}</span>`)
+            .join("")}</div>`
+        : "";
+
       const paras = (current.about || []).map((t) => `<p>${t}</p>`).join("");
       const cta = current.url
         ? `<div style="margin-top: 8px;"><a href="${current.url}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${current.urlLabel || "Open Live Link ↗"}</a></div>`
         : "";
-      const aboutHtml = `<span class="mono-label">About</span>${paras}${cta}`;
+      const aboutHtml = `<div class="project-about-head"><span class="mono-label">About</span>${tagsListHtml}</div>${paras}${cta}`;
 
       const useAutoParallax =
         current.autoParallax === true ||
@@ -733,6 +863,9 @@
       }
 
       window.scrollTo(0, currentY);
+      if (typeof window.__updateAboutScrollParallax === "function") {
+        window.__updateAboutScrollParallax();
+      }
       rafId = requestAnimationFrame(tick);
     }
 
@@ -787,5 +920,68 @@
     });
   }
 
+  // =========================================
+  // FRAMER 8-LAYER PROGRESSIVE BOTTOM BLUR (Desktop >= 1200px)
+  // =========================================
+  function initProgressiveBottomBlur() {
+    if (document.querySelector(".progressive-bottom-blur")) return;
+    const blur = document.createElement("div");
+    blur.className = "progressive-bottom-blur";
+    blur.setAttribute("aria-hidden", "true");
+    blur.innerHTML = "<span></span>".repeat(8);
+    document.body.appendChild(blur);
+  }
+
+  // =========================================
+  // FRAMER ABOUT VERTICAL SCROLL-PARALLAX
+  // Moves the slightly oversized portrait inside its fixed-height window as you scroll.
+  // =========================================
+  function initAboutScrollParallax() {
+    const portrait = document.querySelector(".about-portrait");
+    const track = portrait?.querySelector(".about-parallax-track");
+    if (!portrait || !track) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const maxShift =
+      site && typeof site.aboutScrollParallax === "number" ? site.aboutScrollParallax : 64;
+    if (maxShift <= 0) {
+      track.style.top = "0px";
+      track.style.bottom = "0px";
+      track.style.transform = "translate3d(0px, 0px, 0px)";
+      return;
+    }
+
+    track.style.top = `-${maxShift + 8}px`;
+    track.style.bottom = `-${maxShift + 8}px`;
+
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const rect = portrait.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.bottom < -200 || rect.top > vh + 200) return;
+      // Normalized progress: 0 when entering bottom, 1 when leaving top
+      const progress = (vh - rect.top) / (vh + rect.height);
+      const clamped = Math.max(0, Math.min(1, progress));
+      const y = (clamped - 0.5) * 2 * maxShift;
+      track.style.transform = `translate3d(0px, ${y.toFixed(2)}px, 0px)`;
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.__updateAboutScrollParallax = update;
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    update();
+  }
+
+  initAboutScrollParallax();
+  initProgressiveBottomBlur();
   initSmoothScroll();
 })();

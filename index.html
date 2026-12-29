@@ -69,7 +69,7 @@
     <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">ATD</a>
 
     <nav class="nav-center" aria-label="Primary Navigation">
-      <a href="#works" class="nav-link" data-nav-filter="all">WORKS</a>
+      <a href="works.html" class="nav-link">WORKS</a>
       <a href="#about" class="nav-link">ABOUT</a>
       <a href="#services" class="nav-link">SERVICES</a>
     </nav>
@@ -85,7 +85,7 @@
   <!-- Mobile Drawer -->
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <nav class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="#works" class="mobile-link" data-nav-filter="all">WORKS</a>
+      <a href="works.html" class="mobile-link">WORKS</a>
       <a href="#about" class="mobile-link">ABOUT</a>
       <a href="#services" class="mobile-link">SERVICES</a>
     </nav>
@@ -114,8 +114,12 @@
         <span class="works-count" id="works-count">06 WORKS</span>
       </div>
 
-      <!-- Populated dynamically in exact REC asymmetric rows (3-col + 2-col) -->
+      <!-- Populated dynamically in exact REC asymmetric rows (5 on desktop / 6 on tablet+mobile) -->
       <div class="works-rows" id="works-container"></div>
+
+      <div class="works-all-footer" data-reveal>
+        <a href="works.html" class="rect-btn" id="works-all-btn">ALL WORKS ↗</a>
+      </div>
 
       <!-- Archive / Weitere Stationen (clickable -> project.html) -->
       <div class="archive-section" data-reveal>
@@ -139,7 +143,9 @@
 
       <div class="about-grid">
         <div class="about-portrait" data-reveal>
-          <img src="assets/images/about-sophie.jpg" alt="Anh-Tuan Doan Portrait" loading="lazy" />
+          <div class="about-parallax-track">
+            <img src="assets/images/1798330452344.jpg" alt="Anh-Tuan Doan Portrait" loading="lazy" style="object-position: 50% 28%;" />
+          </div>
         </div>
 
         <div class="about-content" data-reveal>
@@ -250,7 +256,7 @@
       <div>
         <h4 class="footer-heading">Navigation</h4>
         <ul class="footer-links">
-          <li><a href="#works" data-nav-filter="all">WORKS</a></li>
+          <li><a href="works.html">WORKS</a></li>
           <li><a href="#about">ABOUT</a></li>
           <li><a href="#services">SERVICES</a></li>
         </ul>

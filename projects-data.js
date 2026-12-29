@@ -17,12 +17,31 @@ window.PORTFOLIO_SITE = {
     "Videograf.",
     "Köln / Bonn."
   ],
-  "aboutPortrait": "assets/images/about-sophie.jpg",
+  "aboutPortrait": "assets/images/1798330452344.jpg",
+  "aboutPortraitPosition": "50% 28%",
+  "aboutAutoParallax": true,
+  "aboutScrollParallax": 64,
+  "aboutParallaxDepthMap": "assets/images/1798330452344.depth.png",
+  "aboutParallax": {
+    "renderer": "auto",
+    "model": "depth-anything",
+    "resolution": 644,
+    "strength": 0.064,
+    "smoothing": 600,
+    "trigger": "hover scroll",
+    "triggerTarget": "self",
+    "idle": "sway",
+    "multiplierX": 0,
+    "multiplierY": -0.1,
+    "focusDepth": 0.6,
+    "zoom": "auto",
+    "focusBlur": 0.1,
+    "focusBlurOn": "hover"
+  },
   "aboutName": "Anh-Tuan Doan",
   "aboutRole": "Videograf, UI/UX-Designer & Projektmanager",
   "aboutBio": [
-    "Ich betreue Projekte vom ersten Gespräch bis zum fertigen Film oder Launch: Konzept, Gestaltung, Kamera und Umsetzung in einer Hand.",
-    "Parallel studiere ich VWL an der Universität Bonn, nach Stationen in der Elektrotechnik an der RWTH Aachen. Ich habe Pandaloop und Gridshift mitgegründet und leite bei Enactus Köln Marketing und Videoproduktion. Gemeinsam mit dem Team gewannen wir dreimal den Enactus Germany National Cup."
+    "Ich betreue Projekte vom ersten Gespräch bis zum fertigen Film oder Launch: Konzept, Gestaltung, und Umsetzung in einer Hand."
   ],
   "aboutTools": "Sony Alpha 7 IV, DaVinci Resolve Studio, Adobe Premiere Pro, Photoshop, InDesign, Lightroom, Figma, HTML/CSS/JS, Tailwind CSS, Webflow, Python & n8n.",
   "aboutLanguages": "Deutsch, Englisch, Vietnamesisch.",
@@ -64,7 +83,7 @@ window.PORTFOLIO_PROJECTS = [
     "intro": "Franz Kafkas „Der Prozess“, übersetzt in Mode und Bildr.",
     "heroImage": "assets/images/fashion-editorial-1.jpg",
     "detailHeroImage": "assets/images/kafkaesk-04.jpg",
-    "detailObjectPosition": "center center",
+    "detailObjectPosition": "50% 90%",
     "hoverImage": "assets/images/kafkaesk-01.jpg",
     "objectPosition": "center 22%",
     "gallery": [
@@ -94,7 +113,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "src": "assets/images/kafkaesk-03.jpg",
-        "format": "portrait"
+        "format": "square"
       },
       {
         "src": "assets/images/kafkaesk-06.jpg",
@@ -300,7 +319,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2024",
     "client": "Darina",
     "role": "Fotografie & Video",
-    "intro": "Abendlicht und Bewegung zwischen den Fahrgeschäften der Deutzer Kirmes.",
+    "intro": "Abendlicht und Bewegung zwischen den Fahrgeschäften der Kirmes.",
     "heroImage": "assets/images/123--darina-kirmes-x-atd.jpg",
     "hoverImage": "assets/images/119--darina-kirmes-x-atd.jpg",
     "objectPosition": "center center",
@@ -327,7 +346,7 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Freies TFP-Shooting mit Darina auf der Deutzer Kirmes in Köln. Zwischen Neonlicht und Menschenmenge entstanden Porträts und ein kurzes Hochformat-Reel."
+      "Freies TFP-Shooting mit Darina auf der Deutzer Kirmes in Köln. Zwischen Neonlicht und Menschenmeng."
     ],
     "detailHeroImage": "assets/images/178--darina-kirmes-x-atd.jpg",
     "localVideo": "assets/videos/1---darina-x-atd.mp4",
@@ -335,8 +354,8 @@ window.PORTFOLIO_PROJECTS = [
     "parallax": {
       "renderer": "auto",
       "model": "depth-anything",
-      "resolution": 1022,
-      "strength": 0.024,
+      "resolution": 770,
+      "strength": 0.008,
       "smoothing": 225,
       "trigger": "auto",
       "triggerTarget": "self",
@@ -356,7 +375,59 @@ window.PORTFOLIO_PROJECTS = [
       "assets/images/119--darina-kirmes-x-atd.jpg": "assets/images/119--darina-kirmes-x-atd.depth.png",
       "assets/images/2--darina-x-atd.jpg": "assets/images/2--darina-x-atd.depth.png"
     },
-    "heroRatio": "portrait"
+    "heroRatio": "portrait",
+    "detailObjectPosition": "50% 41%"
+  },
+  {
+    "id": "rivo_crowdfunding_26",
+    "title": "Rivopump Crowdfunding",
+    "category": "Video",
+    "filters": [
+      "Videoproduktion",
+      "Marketing"
+    ],
+    "year": "2026",
+    "client": "Rivopump",
+    "role": "",
+    "intro": "Aktutelle Crowdfunding Kampagne (2026)",
+    "heroImage": "assets/images/crowedfunding-2026-final.svg",
+    "hoverImage": "",
+    "objectPosition": "center center",
+    "gallery": [
+      {
+        "src": "assets/images/crowedfunding-2026-final.svg",
+        "format": "original"
+      }
+    ],
+    "about": [
+      "Laufendes Projekt: 1000 Plakate in Kooperation mit Ströerr. \nProjektleitung, inkl. Erstellung und Konzeption von Video und Plakaten.\nFraming dieses Jahr Kölner Studierende verändern die Welt, dafür suchen sie lokal nach hilfe."
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    },
+    "url": "https://www.youtube.com/watch?v=l95RNsnlfVI",
+    "urlLabel": "Zum aktuellen Video",
+    "heroRatio": "original",
+    "detailHeroImage": "assets/images/water-3.png",
+    "detailObjectPosition": "50% 50%",
+    "detailRatio": "original",
+    "autoParallax": true,
+    "parallaxDepthMaps": {
+      "assets/images/water-3.png": "assets/images/water-3.depth.png"
+    }
   },
   {
     "id": "rivopump-crowdfunding ",
@@ -386,7 +457,25 @@ window.PORTFOLIO_PROJECTS = [
       "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
     ],
     "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
-    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png"
+    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    },
+    "urlLabel": "",
+    "url": ""
   },
   {
     "id": "ai-davinci-plugin",
@@ -447,7 +536,23 @@ window.PORTFOLIO_PROJECTS = [
     "about": [
       "Seit 2021 engagiere ich mich bei Enactus in Bonn und seit 2024 als Marketing und Content Lead in Köln. Mit dem Team gewannen wir dreimal den Enactus Germany National Cup.",
       "Ich plane und produziere Recruiting-Videos, Pitch-Filme und Infoscreens für die WiSo-Fakultät, begleite Messeauftritte und gestalte Team-Merchandise, darunter die ARMEDANGELS × Enactus Kollektion mit abstraktem KVB-Netzplan."
-    ]
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    }
   },
   {
     "id": "flowmium",
