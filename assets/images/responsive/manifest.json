@@ -104,23 +104,6 @@
       "src": "assets/images/responsive/feel-festival-1-800w.jpg",
       "w": 450,
       "bytes": 62257
-    },
-    {
-      "src": "assets/images/responsive/feel-festival-1-1600w.jpg",
-      "w": 900,
-      "bytes": 169863
-    }
-  ],
-  "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png": [
-    {
-      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-800w.jpg",
-      "w": 800,
-      "bytes": 151717
-    },
-    {
-      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-1600w.jpg",
-      "w": 1600,
-      "bytes": 499767
     }
   ],
   "assets/images/flowmium-1.png": [
@@ -200,18 +183,6 @@
       "bytes": 103775
     }
   ],
-  "assets/images/paper_edit_active-2.png": [
-    {
-      "src": "assets/images/responsive/paper_edit_active-2-800w.jpg",
-      "w": 800,
-      "bytes": 69339
-    },
-    {
-      "src": "assets/images/responsive/paper_edit_active-2-1600w.jpg",
-      "w": 1600,
-      "bytes": 227492
-    }
-  ],
   "assets/images/paper_edit_active.png": [
     {
       "src": "assets/images/responsive/paper_edit_active-800w.jpg",
@@ -229,11 +200,6 @@
       "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-800w.jpg",
       "w": 566,
       "bytes": 185273
-    },
-    {
-      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-1600w.jpg",
-      "w": 1131,
-      "bytes": 520665
     }
   ],
   "assets/images/water-3.png": [
@@ -241,13 +207,6 @@
       "src": "assets/images/responsive/water-3-800w.jpg",
       "w": 800,
       "bytes": 114167
-    }
-  ],
-  "assets/images/whatsapp-image-2026-10-15-at-17-34-09-2.jpeg": [
-    {
-      "src": "assets/images/responsive/whatsapp-image-2026-10-15-at-17-34-09-2-800w.jpg",
-      "w": 800,
-      "bytes": 106875
     }
   ],
   "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg": [
@@ -262,6 +221,18 @@
       "src": "assets/images/responsive/wildive-1-800w.jpg",
       "w": 800,
       "bytes": 119646
+    }
+  ],
+  "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg": [
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-800w.jpg",
+      "w": 800,
+      "bytes": 151717
+    },
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-1600w.jpg",
+      "w": 1600,
+      "bytes": 499767
     }
   ]
 }

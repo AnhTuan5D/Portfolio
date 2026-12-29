@@ -10,10 +10,106 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="projects-data.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body data-page="legal">
+  <!-- Floating Scroll-Nav (appears once .site-header leaves viewport) -->
+  <nav class="scroll-float-nav" id="scroll-float-nav" aria-label="Floating Navigation">
+    <div class="scroll-float-nav-inner">
+      <a href="index.html#hero" class="nav-logo-wrap" id="nav-logo-wrap" aria-label="ATDOAN' — Startseite">
+        <span class="nav-logo-word" aria-hidden="true">
+          <span class="nav-logo-static" id="nav-logo-static">
+            <svg class="nav-atd-svg" id="nav-atd-svg" viewBox="0 10 662 220" width="662" height="220" preserveAspectRatio="none">
+              <path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" />
+              <path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" />
+              <path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="nav-logo-expand" id="nav-logo-expand">
+            <span class="nav-logo-expand-inner">
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="662 10 264 220" width="264" height="220"><path fill-rule="evenodd" d="M806 6 C882 6 926 52 926 120 C926 188 882 234 806 234 C730 234 686 188 686 120 C686 52 730 6 806 6 Z M806 48 C758 48 734 78 734 120 C734 162 758 192 806 192 C854 192 878 162 878 120 C878 78 854 48 806 48 Z" fill="currentColor" /></svg></span></span>
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="926 10 238 220" width="238" height="220"><path fill-rule="evenodd" d="M1026 10 H1072 L1164 230 H1114 L1090 172 H1008 L984 230 H934 Z M1049 58 L1020 134 H1078 Z" fill="currentColor" /></svg></span></span>
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="1164 10 222 220" width="222" height="220"><path d="M1186 10 H1236 L1340 158 V10 H1386 V230 H1336 L1232 82 V230 H1186 Z" fill="currentColor" /></svg></span></span>
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="1386 10 54 220" width="54" height="220"><path d="M1406 10 H1440 V54 L1420 94 H1398 L1406 54 Z" fill="currentColor" /></svg></span></span>
+            </span>
+          </span>
+        </span>
+      </a>
+
+      <div class="float-right-slot">
+        <a href="#footer" class="float-contact-link is-visible" id="float-contact-link" aria-label="Zum Kontakt-Bereich springen">CONTACT</a>
+
+        <div class="menu-w" id="menu-w">
+          <button
+            class="menu-trigger"
+            id="menu-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-dropdown"
+            aria-label="Menü öffnen"
+          >
+            <span class="menu-label" id="menu-label">MENU</span>
+            <svg class="menu-grid-svg" viewBox="0 0 6 6" width="8" height="8" aria-hidden="true">
+              <rect class="sq sq-1" x="0" y="0" width="2.2" height="2.2" fill="currentColor" />
+              <rect class="sq sq-2" x="3.8" y="0" width="2.2" height="2.2" fill="currentColor" />
+              <rect class="sq sq-3" x="0" y="3.8" width="2.2" height="2.2" fill="currentColor" />
+              <rect class="sq sq-4" x="3.8" y="3.8" width="2.2" height="2.2" fill="currentColor" />
+            </svg>
+          </button>
+
+          <ul class="menu-dropdown" id="menu-dropdown" aria-label="Menüpunkte">
+            <li class="menu-item-mask"><a href="index.html#hero" class="menu-item-link">HOME</a></li>
+            <li class="menu-item-mask"><a href="works.html" class="menu-item-link">WORKS</a></li>
+            <li class="menu-item-mask"><a href="index.html#about" class="menu-item-link">ABOUT</a></li>
+            <li class="menu-item-mask"><a href="index.html#services" class="menu-item-link">SERVICES</a></li>
+            <li class="menu-item-mask"><a href="#footer" class="menu-item-link">CONTACT</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scroll-driven ATD Docking Element (Header -> Floating Nav -> Footer ATDOAN') -->
+  <div class="floating-atd-dock" id="floating-atd-dock" aria-hidden="true">
+    <svg class="floating-atd-svg" viewBox="0 10 662 220" width="662" height="220" preserveAspectRatio="none">
+      <path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" />
+      <path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" />
+      <path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+  <!-- Mobile Fullscreen Overlay for Floating Scroll-Nav (<= 809px) -->
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true">
+    <div class="mobile-overlay-inner">
+      <nav class="mobile-overlay-nav" aria-label="Mobile Overlay Navigation">
+        <div class="mobile-link-mask"><a href="index.html#hero" class="mobile-overlay-link">HOME</a></div>
+        <div class="mobile-link-mask"><a href="works.html" class="mobile-overlay-link">WORKS</a></div>
+        <div class="mobile-link-mask"><a href="index.html#about" class="mobile-overlay-link">ABOUT</a></div>
+        <div class="mobile-link-mask"><a href="index.html#services" class="mobile-overlay-link">SERVICES</a></div>
+        <div class="mobile-link-mask"><a href="#footer" class="mobile-overlay-link">CONTACT</a></div>
+      </nav>
+      <div class="mobile-overlay-meta">
+        <div class="mobile-meta-col">
+          <span class="mono-tag">[ LOCATION ]</span>
+          <p>Köln / Bonn, Germany</p>
+        </div>
+        <div class="mobile-meta-col">
+          <span class="mono-tag">[ WORKS ]</span>
+          <p><a href="works.html">Alle Projekte ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header" id="top">
-    <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">ATD</a>
+    <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">
+      <svg class="hero-atd-svg" id="hero-atd-svg" viewBox="0 10 662 220" width="662" height="220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" />
+        <path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" />
+        <path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" />
+      </svg>
+    </a>
 
     <nav class="nav-center" aria-label="Primary Navigation">
       <a href="works.html" class="nav-link">WORKS</a>
@@ -22,7 +118,6 @@
     </nav>
 
     <div class="header-right">
-      <a href="#footer" class="rect-btn">Contact</a>
       <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
         <span></span>
         <span></span>
@@ -72,37 +167,64 @@
     </section>
   </main>
 
-  <footer class="site-footer" id="footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-wordmark">ATD</div>
-        <p class="footer-tagline">Design · Film · Projektmanagement</p>
+  <!-- Black Statement Footer (Scroll-Reveal + Giant ATDOAN' SVG + Elastic Letter Bounce) -->
+  <footer id="footer" class="nothin-footer">
+    <div class="section-inner nothin-footer-inner">
+      <div class="footer-top-space">
+        <div class="footer-headline-wrap">
+          <h2 class="footer-headline" id="footer-headline">
+            <span class="line-mask"><span class="line-inner">Let’s start</span></span>
+            <span class="line-mask"><span class="line-inner">something sharp.</span></span>
+          </h2>
+        </div>
+
+        <div class="footer-actions" id="footer-actions">
+          <div class="footer-cta-group">
+            <a href="mailto:hello@atdoan.de?subject=Projektanfrage" class="footer-pill footer-pill--primary">DROP AN EMAIL</a>
+            <a href="works.html" class="footer-pill">ALL WORKS ↗</a>
+          </div>
+
+          <div class="footer-social-group">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">LINKEDIN</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">INSTAGRAM</a>
+            <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer-social-link">BEHANCE</a>
+          </div>
+        </div>
       </div>
 
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="works.html">WORKS</a></li>
-          <li><a href="index.html#about">ABOUT</a></li>
-          <li><a href="index.html#services">SERVICES</a></li>
-        </ul>
-      </div>
+      <div class="footer-bottom-space">
+        <div class="footer-svg-w" id="footer-svg-w">
+          <svg
+            class="wordmark-svg footer-wordmark-svg"
+            id="footer-wordmark-svg"
+            viewBox="0 0 1440 240"
+            preserveAspectRatio="xMidYMax meet"
+            role="img"
+            aria-label="ATDOAN'"
+          >
+            <g class="footer-atd-slot" id="footer-atd-slot">
+              <g class="wordmark-letter footer-letter" data-index="0"><path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" /></g>
+              <g class="wordmark-letter footer-letter" data-index="1"><path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" /></g>
+              <g class="wordmark-letter footer-letter" data-index="2"><path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" /></g>
+            </g>
+            <g class="wordmark-letter footer-letter footer-letter--reveal" data-index="3"><path fill-rule="evenodd" d="M806 6 C882 6 926 52 926 120 C926 188 882 234 806 234 C730 234 686 188 686 120 C686 52 730 6 806 6 Z M806 48 C758 48 734 78 734 120 C734 162 758 192 806 192 C854 192 878 162 878 120 C878 78 854 48 806 48 Z" fill="currentColor" /></g>
+            <g class="wordmark-letter footer-letter footer-letter--reveal" data-index="4"><path fill-rule="evenodd" d="M1026 10 H1072 L1164 230 H1114 L1090 172 H1008 L984 230 H934 Z M1049 58 L1020 134 H1078 Z" fill="currentColor" /></g>
+            <g class="wordmark-letter footer-letter footer-letter--reveal" data-index="5"><path d="M1186 10 H1236 L1340 158 V10 H1386 V230 H1336 L1232 82 V230 H1186 Z" fill="currentColor" /></g>
+            <g class="wordmark-apos footer-apos" data-index="6"><path d="M1406 10 H1440 V54 L1420 94 H1398 L1406 54 Z" fill="currentColor" /></g>
+          </svg>
+        </div>
 
-      <div>
-        <h4 class="footer-heading">Rechtliches</h4>
-        <ul class="footer-links">
-          <li><a href="impressum.html">IMPRESSUM</a></li>
-          <li><a href="datenschutz.html">DATENSCHUTZ</a></li>
-        </ul>
+        <div class="footer-info-w">
+          <span class="footer-info-copy" id="footer-copyright">© 2026 Anh-Tuan Doan. All rights reserved.</span>
+          <div class="footer-info-right">
+            <span>KÖLN / BONN</span>
+            <a href="impressum.html">IMPRESSUM</a>
+            <a href="datenschutz.html">DATENSCHUTZ</a>
+            <button type="button" class="back-to-top-btn" id="back-to-top-btn">BACK TO TOP ↑</button>
+          </div>
+        </div>
       </div>
-    </div>
-
-    <div class="footer-bottom">
-      <span>© 2026 Anh-Tuan Doan. All rights reserved.</span>
     </div>
   </footer>
-
-  <script src="projects-data.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

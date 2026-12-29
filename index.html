@@ -9,8 +9,10 @@
   <meta name="description" content="Anh-Tuan Doan: Art Direction, Videoproduktion, Webdesign und KI-gestützte Workflows aus der Region Köln/Bonn." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="projects-data.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body data-page="home">
   <!-- Fullscreen Video Password Gate -->
@@ -18,9 +20,9 @@
     <video
       class="gate-bg-video"
       id="gate-bg-video"
-      src="assets/videos/wildive-showreel.mp4"
+      data-src="assets/videos/wildive-showreel.mp4"
       poster="assets/images/wildive-1.jpg"
-      autoplay
+      preload="none"
       muted
       loop
       playsinline
@@ -64,9 +66,113 @@
     </div>
   </div>
 
-  <!-- Exact REC Header -->
+  <!-- Floating Scroll-Nav (appears once .site-header leaves viewport) -->
+  <nav class="scroll-float-nav" id="scroll-float-nav" aria-label="Floating Navigation">
+    <div class="scroll-float-nav-inner">
+      <a href="#hero" class="nav-logo-wrap" id="nav-logo-wrap" aria-label="ATDOAN' — Zurück nach oben">
+        <span class="nav-logo-word" aria-hidden="true">
+          <span class="nav-logo-static" id="nav-logo-static">
+            <svg class="nav-atd-svg" id="nav-atd-svg" viewBox="0 10 662 220" width="662" height="220" preserveAspectRatio="none">
+              <path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" />
+              <path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" />
+              <path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="nav-logo-expand" id="nav-logo-expand">
+            <span class="nav-logo-expand-inner">
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="662 10 264 220" width="264" height="220"><path fill-rule="evenodd" d="M806 6 C882 6 926 52 926 120 C926 188 882 234 806 234 C730 234 686 188 686 120 C686 52 730 6 806 6 Z M806 48 C758 48 734 78 734 120 C734 162 758 192 806 192 C854 192 878 162 878 120 C878 78 854 48 806 48 Z" fill="currentColor" /></svg></span></span>
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="926 10 238 220" width="238" height="220"><path fill-rule="evenodd" d="M1026 10 H1072 L1164 230 H1114 L1090 172 H1008 L984 230 H934 Z M1049 58 L1020 134 H1078 Z" fill="currentColor" /></svg></span></span>
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="1164 10 222 220" width="222" height="220"><path d="M1186 10 H1236 L1340 158 V10 H1386 V230 H1336 L1232 82 V230 H1186 Z" fill="currentColor" /></svg></span></span>
+              <span class="nav-letter-mask"><span class="nav-letter-glyph"><svg class="nav-expand-svg" viewBox="1386 10 54 220" width="54" height="220"><path d="M1406 10 H1440 V54 L1420 94 H1398 L1406 54 Z" fill="currentColor" /></svg></span></span>
+            </span>
+          </span>
+        </span>
+      </a>
+
+      <div class="float-right-slot">
+        <a href="#footer" class="float-contact-link is-visible" id="float-contact-link" aria-label="Zum Kontakt-Bereich springen">CONTACT</a>
+
+        <div class="menu-w" id="menu-w">
+          <button
+            class="menu-trigger"
+            id="menu-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu-dropdown"
+            aria-label="Menü öffnen"
+          >
+            <span class="menu-label" id="menu-label">MENU</span>
+            <svg class="menu-grid-svg" viewBox="0 0 6 6" width="8" height="8" aria-hidden="true">
+              <rect class="sq sq-1" x="0" y="0" width="2.2" height="2.2" fill="currentColor" />
+              <rect class="sq sq-2" x="3.8" y="0" width="2.2" height="2.2" fill="currentColor" />
+              <rect class="sq sq-3" x="0" y="3.8" width="2.2" height="2.2" fill="currentColor" />
+              <rect class="sq sq-4" x="3.8" y="3.8" width="2.2" height="2.2" fill="currentColor" />
+            </svg>
+          </button>
+
+          <ul class="menu-dropdown" id="menu-dropdown" aria-label="Menüpunkte">
+            <li class="menu-item-mask"><a href="#works" class="menu-item-link">WORKS</a></li>
+            <li class="menu-item-mask"><a href="#archive" class="menu-item-link">ARCHIVE</a></li>
+            <li class="menu-item-mask"><a href="#about" class="menu-item-link">ABOUT</a></li>
+            <li class="menu-item-mask"><a href="#services" class="menu-item-link">SERVICES</a></li>
+            <li class="menu-item-mask"><a href="#footer" class="menu-item-link">CONTACT</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scroll-driven ATD Docking Element (Header -> Floating Nav -> Footer ATDOAN') -->
+  <div class="floating-atd-dock" id="floating-atd-dock" aria-hidden="true">
+    <svg class="floating-atd-svg" viewBox="0 10 662 220" width="662" height="220" preserveAspectRatio="none">
+      <path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" />
+      <path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" />
+      <path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" />
+    </svg>
+  </div>
+
+  <!-- Desktop Hero Intro Overlays (>= 1200px, GPU-composited) -->
+  <div class="hero-intro-statement" id="hero-intro-statement" aria-hidden="true">
+    <span class="hi-seg" id="hi-seg-1">Konzept, Kamera</span>
+    <span class="hi-seg" id="hi-seg-2">und Design.</span>
+  </div>
+  <div class="hero-intro-media" id="hero-intro-media" aria-hidden="true">
+    <img src="assets/images/fashion-editorial-1.jpg" id="hero-intro-img" alt="" decoding="async" fetchpriority="high" />
+    <video class="hero-intro-video" id="hero-intro-video" muted loop playsinline preload="none" hidden></video>
+  </div>
+
+  <!-- Mobile Fullscreen Overlay for Floating Scroll-Nav (<= 809px) -->
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true">
+    <div class="mobile-overlay-inner">
+      <nav class="mobile-overlay-nav" aria-label="Mobile Overlay Navigation">
+        <div class="mobile-link-mask"><a href="#works" class="mobile-overlay-link">WORKS</a></div>
+        <div class="mobile-link-mask"><a href="#archive" class="mobile-overlay-link">ARCHIVE</a></div>
+        <div class="mobile-link-mask"><a href="#about" class="mobile-overlay-link">ABOUT</a></div>
+        <div class="mobile-link-mask"><a href="#services" class="mobile-overlay-link">SERVICES</a></div>
+        <div class="mobile-link-mask"><a href="#footer" class="mobile-overlay-link">CONTACT</a></div>
+      </nav>
+      <div class="mobile-overlay-meta">
+        <div class="mobile-meta-col">
+          <span class="mono-tag">[ LOCATION ]</span>
+          <p>Köln / Bonn, Germany</p>
+        </div>
+        <div class="mobile-meta-col">
+          <span class="mono-tag">[ WORKS ]</span>
+          <p><a href="works.html">Alle Projekte ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exact REC Header with Vector ATD Wordmark -->
   <header class="site-header" id="hero">
-    <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">ATD</a>
+    <a href="index.html#hero" class="wordmark" aria-label="Anh-Tuan Doan Home">
+      <svg class="hero-atd-svg" id="hero-atd-svg" viewBox="0 10 662 220" width="662" height="220" preserveAspectRatio="none" aria-hidden="true">
+        <path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" />
+        <path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" />
+        <path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" />
+      </svg>
+    </a>
 
     <nav class="nav-center" aria-label="Primary Navigation">
       <a href="works.html" class="nav-link">WORKS</a>
@@ -95,16 +201,21 @@
   </div>
 
   <main class="page-wrap">
+    <div class="hero-intro-spacer" id="hero-intro-spacer" aria-hidden="true"></div>
     <!-- 50% Right-Aligned Hero Statement (Exact REC Format) -->
     <section class="statement-band">
-      <h1 class="statement-text">Konzept, Kamera<br />und Design.</h1>
+      <span class="scroll-cue" id="scroll-cue" aria-hidden="true">SCROLL <span class="scroll-cue-arrow">↓</span></span>
+      <h1 class="statement-text">
+        <span class="stmt-target-line" id="stmt-line-1">Konzept, Kamera</span><br />
+        <span class="stmt-target-line" id="stmt-line-2">und Design.</span>
+      </h1>
     </section>
 
     <!-- Works Filter Bar & Asymmetric Swiss Grid -->
     <section id="works">
       <div class="works-bar">
         <div class="filter-group" role="tablist" aria-label="Projekte filtern">
-          <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">ALL WORKS</button>
+          <button class="filter-btn" type="button" data-filter="all" role="tab" aria-selected="false">ALL WORKS</button>
           <button class="filter-btn" type="button" data-filter="Art Direction" role="tab" aria-selected="false">ART DIRECTION</button>
           <button class="filter-btn" type="button" data-filter="Videoproduktion" role="tab" aria-selected="false">VIDEOPRODUKTION</button>
           <button class="filter-btn" type="button" data-filter="Foto" role="tab" aria-selected="false">FOTO</button>
@@ -121,17 +232,27 @@
         <a href="works.html" class="rect-btn" id="works-all-btn">ALL WORKS ↗</a>
       </div>
 
-      <!-- Archive / Weitere Stationen (clickable -> project.html) -->
-      <div class="archive-section" data-reveal>
-        <div class="archive-header">
-          <span class="mono-label">WEITERE STATIONEN &amp; PROJEKTE</span>
-          <span class="mono-label">2021–2026</span>
+      <!-- Expandable Archive / Weitere Stationen -->
+      <section class="archive-section archive-section--accordion" id="archive" data-reveal>
+        <div class="section-header-bar">
+          <span class="mono-tag">[ STATIONEN &amp; ARCHIVE ]</span>
+          <span class="mono-tag">2021–2026</span>
         </div>
-        <div class="archive-list" id="archive-list"></div>
-      </div>
+        <div class="hairline-separator" data-separator></div>
+
+        <div class="archive-layout">
+          <div class="archive-left">
+            <h2 class="archive-heading">Weitere Stationen.</h2>
+            <p class="archive-sub">
+              Agenturerfahrung, Produktkonzeption und eigene R&amp;D-Prototypen rund um Postproduktion und KI-Workflows.
+            </p>
+          </div>
+          <div class="archive-list" id="archive-list"></div>
+        </div>
+      </section>
     </section>
 
-    <!-- 50% Right-Aligned About Section (Exact REC Format) -->
+    <!-- 50% Right-Aligned About Section (Exact REC Format + Dual Parallax) -->
     <section class="about" id="about">
       <div class="about-statement-wrap" data-reveal>
         <h2 class="about-statement-text">
@@ -177,106 +298,88 @@
         </div>
       </div>
     </section>
-
-    <!-- 2-Column Services Section (Exact REC Format) -->
-    <section class="services" id="services">
-      <div class="services-layout">
-        <div class="services-left" data-reveal>
-          <h2 class="services-title">What I offer.</h2>
-        </div>
-
-        <div class="services-list">
-          <div class="service-item is-open" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="true">
-              <span class="service-index">01</span>
-              <h3 class="service-name">Art Direction &amp; Branding</h3>
-              <span class="service-icon" aria-hidden="true"></span>
-            </button>
-            <div class="service-body">
-              <p>Logos, Markenauftritte, Kampagnen und Editorial-Shootings. Ich entwickle das visuelle Konzept und achte darauf, dass Print und Digital am Ende zusammenpassen.</p>
-            </div>
-          </div>
-
-          <div class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-index">02</span>
-              <h3 class="service-name">Video &amp; Postproduktion</h3>
-              <span class="service-icon" aria-hidden="true"></span>
-            </button>
-            <div class="service-body">
-              <p>Dreh mit der Sony Alpha 7 IV, dazu Tour-Dokus, Festival-Recaps und Unternehmensfilme. Schnitt und Color Grading mache ich in DaVinci Resolve Studio und Premiere Pro.</p>
-            </div>
-          </div>
-
-          <div class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-index">03</span>
-              <h3 class="service-name">Webdesign &amp; UI/UX</h3>
-              <span class="service-icon" aria-hidden="true"></span>
-            </button>
-            <div class="service-body">
-              <p>Websites und digitale Oberflächen, vom ersten Wireframe in Figma bis zur fertigen Umsetzung oder Übergabe an Entwickler.</p>
-            </div>
-          </div>
-
-          <div class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-index">04</span>
-              <h3 class="service-name">AI &amp; Postproduktions-Workflows</h3>
-              <span class="service-icon" aria-hidden="true"></span>
-            </button>
-            <div class="service-body">
-              <p>Skripte und Automatisierungen mit Python, n8n und der DaVinci-API. Gedacht für Arbeitsschritte, die sonst viel Zeit fressen, etwa beim Vorsortieren, Rohschnitt oder im Content-Ablauf.</p>
-            </div>
-          </div>
-
-          <div class="service-item" data-reveal>
-            <button class="service-trigger" type="button" aria-expanded="false">
-              <span class="service-index">05</span>
-              <h3 class="service-name">Projektsteuerung</h3>
-              <span class="service-icon" aria-hidden="true"></span>
-            </button>
-            <div class="service-body">
-              <p>Abstimmung mit Kunden, Workshops zu Konzept und Positionierung sowie Zeitpläne, wenn mehrere Gewerke zusammenarbeiten müssen.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer" id="footer">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-wordmark">ATD</div>
-        <p class="footer-tagline">Art Direction · Video · Workflows</p>
+  <!-- Full-Bleed Black Services Section (seamless transition into Black Statement Footer) -->
+  <section class="services-section" id="services">
+    <div class="section-inner">
+      <div class="section-header-bar">
+        <span class="mono-tag">[ CAPABILITIES ]</span>
+        <span class="mono-tag">05 DISCIPLINES</span>
       </div>
+      <div class="hairline-separator" data-separator></div>
 
-      <div>
-        <h4 class="footer-heading">Navigation</h4>
-        <ul class="footer-links">
-          <li><a href="works.html">WORKS</a></li>
-          <li><a href="#about">ABOUT</a></li>
-          <li><a href="#services">SERVICES</a></li>
-        </ul>
-      </div>
+      <div class="services-grid">
+        <div class="services-left" data-reveal>
+          <h2 class="services-heading services-title" id="services-heading">What I offer.</h2>
+          <p class="services-sub">
+            Vom ersten Briefing über Dreh und Design bis zur technischen Übergabe oder KI-gestützten Postproduktion.
+          </p>
+        </div>
 
-      <div>
-        <h4 class="footer-heading">Rechtliches</h4>
-        <ul class="footer-links">
-          <li><a href="impressum.html">IMPRESSUM</a></li>
-          <li><a href="datenschutz.html">DATENSCHUTZ</a></li>
-        </ul>
+        <div class="services-accordion services-list" id="services-accordion"></div>
       </div>
     </div>
+  </section>
 
-    <div class="footer-bottom">
-      <span>© 2026 Anh-Tuan Doan. All rights reserved.</span>
+  <!-- Black Statement Footer (Scroll-Reveal + Giant ATDOAN' SVG + Elastic Letter Bounce) -->
+  <footer id="footer" class="nothin-footer">
+    <div class="section-inner nothin-footer-inner">
+      <div class="footer-top-space">
+        <div class="footer-headline-wrap">
+          <h2 class="footer-headline" id="footer-headline">
+            <span class="line-mask"><span class="line-inner">Let’s start</span></span>
+            <span class="line-mask"><span class="line-inner">something sharp.</span></span>
+          </h2>
+        </div>
+
+        <div class="footer-actions" id="footer-actions">
+          <div class="footer-cta-group">
+            <a href="mailto:hello@atdoan.de?subject=Projektanfrage" class="footer-pill footer-pill--primary">DROP AN EMAIL</a>
+            <a href="works.html" class="footer-pill">ALL WORKS ↗</a>
+          </div>
+
+          <div class="footer-social-group">
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">LINKEDIN</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link">INSTAGRAM</a>
+            <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer" class="footer-social-link">BEHANCE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-space">
+        <div class="footer-svg-w" id="footer-svg-w">
+          <svg
+            class="wordmark-svg footer-wordmark-svg"
+            id="footer-wordmark-svg"
+            viewBox="0 0 1440 240"
+            preserveAspectRatio="xMidYMax meet"
+            role="img"
+            aria-label="ATDOAN'"
+          >
+            <g class="footer-atd-slot" id="footer-atd-slot">
+              <g class="wordmark-letter footer-letter" data-index="0"><path fill-rule="evenodd" d="M92 10 H138 L230 230 H180 L156 172 H74 L50 230 H0 Z M115 58 L86 134 H144 Z" fill="currentColor" /></g>
+              <g class="wordmark-letter footer-letter" data-index="1"><path d="M214 10 H418 V52 H340 V230 H292 V52 H214 Z" fill="currentColor" /></g>
+              <g class="wordmark-letter footer-letter" data-index="2"><path fill-rule="evenodd" d="M442 10 H548 C626 10 662 52 662 120 C662 188 626 230 548 230 H442 Z M490 52 V188 H544 C592 188 614 162 614 120 C614 78 592 52 544 52 Z" fill="currentColor" /></g>
+            </g>
+            <g class="wordmark-letter footer-letter footer-letter--reveal" data-index="3"><path fill-rule="evenodd" d="M806 6 C882 6 926 52 926 120 C926 188 882 234 806 234 C730 234 686 188 686 120 C686 52 730 6 806 6 Z M806 48 C758 48 734 78 734 120 C734 162 758 192 806 192 C854 192 878 162 878 120 C878 78 854 48 806 48 Z" fill="currentColor" /></g>
+            <g class="wordmark-letter footer-letter footer-letter--reveal" data-index="4"><path fill-rule="evenodd" d="M1026 10 H1072 L1164 230 H1114 L1090 172 H1008 L984 230 H934 Z M1049 58 L1020 134 H1078 Z" fill="currentColor" /></g>
+            <g class="wordmark-letter footer-letter footer-letter--reveal" data-index="5"><path d="M1186 10 H1236 L1340 158 V10 H1386 V230 H1336 L1232 82 V230 H1186 Z" fill="currentColor" /></g>
+            <g class="wordmark-apos footer-apos" data-index="6"><path d="M1406 10 H1440 V54 L1420 94 H1398 L1406 54 Z" fill="currentColor" /></g>
+          </svg>
+        </div>
+
+        <div class="footer-info-w">
+          <span class="footer-info-copy" id="footer-copyright">© 2026 Anh-Tuan Doan. All rights reserved.</span>
+          <div class="footer-info-right">
+            <span>KÖLN / BONN</span>
+            <a href="impressum.html">IMPRESSUM</a>
+            <a href="datenschutz.html">DATENSCHUTZ</a>
+            <button type="button" class="back-to-top-btn" id="back-to-top-btn">BACK TO TOP ↑</button>
+          </div>
+        </div>
+      </div>
     </div>
   </footer>
-
-  <script src="projects-data.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

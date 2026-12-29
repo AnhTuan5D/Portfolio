@@ -69,6 +69,63 @@
   },
   "projects": [
     {
+      "id": "wildive",
+      "title": "Wildive Asia Tour",
+      "category": "Video · Foto · Marketing",
+      "filters": [
+        "Videoproduktion",
+        "Foto",
+        "Marketing"
+      ],
+      "year": "2026",
+      "client": "Band WILDIVE",
+      "role": "Foto, Kamera & Showreel-Schnitt",
+      "intro": "8 Shows durch Malaysia, Singapur und Indonesien. Begleitung in Foto und Video Produktion und Social-Media Output on Tour",
+      "heroImage": "assets/images/wildive-1.jpg",
+      "hoverImage": "assets/images/wildive-1.jpg",
+      "localVideo": "assets/videos/wildive-showreel.mp4",
+      "isVerticalVideo": false,
+      "badge": "SHOWREEL · 31S",
+      "objectPosition": "center center",
+      "gallery": [
+        {
+          "src": "assets/images/wildive-1.jpg",
+          "format": "wide"
+        }
+      ],
+      "about": [
+        "Anfang 2026 habe ich die Kölner Band WILDIVE mit Foto- und Videokamera auf ihrer DIY-Tour durch Malaysia, Singapur und Indonesien begleitet. Entstanden sind Foto-Serien und Bewegtbild aus acht Clubs, Backstage-Räumen und Nächten zwischen den Spielorten.",
+        "Sowohl die eingebetteten Foto- und Video-Beiträge der Tour als auch das 31-Sekunden-Showreel stammen von mir (Schnitt des Showreels in DaVinci Resolve Studio). Die 23-minütige Langfassung auf YouTube schnitt und gradete Lars Köppl."
+      ],
+      "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
+      "urlLabel": "Komplette Doku ↗",
+      "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
+      "instagramEmbeds": [
+        "https://www.instagram.com/p/DUF8UNtiSJp/",
+        "https://www.instagram.com/p/DT2dby4CbAy/",
+        "https://www.instagram.com/p/DT5A62aCbre/",
+        "https://www.instagram.com/p/DT7qbxyCQ82/",
+        "https://www.instagram.com/p/DUAu2QTCfKH/",
+        "https://www.instagram.com/p/DUSyBwBCfeI/"
+      ],
+      "parallax": {
+        "renderer": "auto",
+        "model": "depth-anything",
+        "resolution": 518,
+        "strength": 0.02,
+        "smoothing": 650,
+        "trigger": "auto",
+        "triggerTarget": "self",
+        "idle": "sway",
+        "multiplierX": 0.7,
+        "multiplierY": 0.7,
+        "focusDepth": 0.5,
+        "zoom": "auto",
+        "focusBlur": 0.15,
+        "focusBlurOn": "hover"
+      }
+    },
+    {
       "id": "kafkaesk",
       "title": "Kafkaesk",
       "category": "Fashion",
@@ -150,63 +207,6 @@
         "assets/images/kafkaesk-07.jpg": "assets/images/kafkaesk-07.depth.png",
         "assets/images/kafkaesk-06.jpg": "assets/images/kafkaesk-06.depth.png",
         "assets/images/fashion-editorial-2.jpg": "assets/images/fashion-editorial-2.depth.png"
-      }
-    },
-    {
-      "id": "wildive",
-      "title": "Wildive Asia Tour",
-      "category": "Video · Foto · Marketing",
-      "filters": [
-        "Videoproduktion",
-        "Foto",
-        "Marketing"
-      ],
-      "year": "2026",
-      "client": "Band WILDIVE",
-      "role": "Foto, Kamera & Showreel-Schnitt",
-      "intro": "8 Shows durch Malaysia, Singapur und Indonesien. Begleitung in Foto und Video Produktion und Social-Media Output on Tour",
-      "heroImage": "assets/images/wildive-1.jpg",
-      "hoverImage": "assets/images/wildive-1.jpg",
-      "localVideo": "assets/videos/wildive-showreel.mp4",
-      "isVerticalVideo": false,
-      "badge": "SHOWREEL · 31S",
-      "objectPosition": "center center",
-      "gallery": [
-        {
-          "src": "assets/images/wildive-1.jpg",
-          "format": "wide"
-        }
-      ],
-      "about": [
-        "Anfang 2026 habe ich die Kölner Band WILDIVE mit Foto- und Videokamera auf ihrer DIY-Tour durch Malaysia, Singapur und Indonesien begleitet. Entstanden sind Foto-Serien und Bewegtbild aus acht Clubs, Backstage-Räumen und Nächten zwischen den Spielorten.",
-        "Sowohl die eingebetteten Foto- und Video-Beiträge der Tour als auch das 31-Sekunden-Showreel stammen von mir (Schnitt des Showreels in DaVinci Resolve Studio). Die 23-minütige Langfassung auf YouTube schnitt und gradete Lars Köppl."
-      ],
-      "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
-      "urlLabel": "Komplette Doku ↗",
-      "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
-      "instagramEmbeds": [
-        "https://www.instagram.com/p/DUF8UNtiSJp/",
-        "https://www.instagram.com/p/DT2dby4CbAy/",
-        "https://www.instagram.com/p/DT5A62aCbre/",
-        "https://www.instagram.com/p/DT7qbxyCQ82/",
-        "https://www.instagram.com/p/DUAu2QTCfKH/",
-        "https://www.instagram.com/p/DUSyBwBCfeI/"
-      ],
-      "parallax": {
-        "renderer": "auto",
-        "model": "depth-anything",
-        "resolution": 518,
-        "strength": 0.02,
-        "smoothing": 650,
-        "trigger": "auto",
-        "triggerTarget": "self",
-        "idle": "sway",
-        "multiplierX": 0.7,
-        "multiplierY": 0.7,
-        "focusDepth": 0.5,
-        "zoom": "auto",
-        "focusBlur": 0.15,
-        "focusBlurOn": "hover"
       }
     },
     {
@@ -306,6 +306,80 @@
         "focusBlur": 0.15,
         "focusBlurOn": "hover"
       }
+    },
+    {
+      "id": "green-juice",
+      "title": "Green Juice ",
+      "category": "Foto",
+      "filters": [
+        "Foto"
+      ],
+      "year": "2025",
+      "client": "Artists",
+      "role": "",
+      "intro": "",
+      "heroImage": "assets/images/dsc08776.jpg",
+      "hoverImage": "assets/images/dsc08797.jpg",
+      "objectPosition": "center center",
+      "gallery": [
+        {
+          "src": "assets/images/dsc09443.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc09313.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc08776-2.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc09109.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc09136.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc09023.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc09069.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc09078.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc08895.jpg",
+          "format": "original"
+        }
+      ],
+      "about": [
+        ""
+      ],
+      "parallax": {
+        "renderer": "auto",
+        "model": "depth-anything",
+        "resolution": 518,
+        "strength": 0.02,
+        "smoothing": 650,
+        "trigger": "auto",
+        "triggerTarget": "self",
+        "idle": "sway",
+        "multiplierX": 0.7,
+        "multiplierY": 0.7,
+        "focusDepth": 0.5,
+        "zoom": "auto",
+        "focusBlur": 0.15,
+        "focusBlurOn": "hover"
+      },
+      "detailHeroImage": "assets/images/dsc09440.jpg",
+      "detailObjectPosition": "50% 18%"
     },
     {
       "id": "darina-tfp",
@@ -455,8 +529,8 @@
         "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
         "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
       ],
-      "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
-      "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
+      "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
+      "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
       "parallax": {
         "renderer": "auto",
         "model": "depth-anything",
@@ -487,8 +561,8 @@
       "client": "Privat",
       "role": "Entwickler",
       "intro": "Ein eigenes DaVinci-Resolve-Plugin, das Rohmaterial lokal transkribiert und Rohschnitte framegenau vorbereitet.",
-      "heroImage": "assets/images/paper_edit_active-2.png",
-      "hoverImage": "assets/images/whatsapp-image-2026-10-15-at-17-34-09-2.jpeg",
+      "heroImage": "assets/images/paper_edit_active.png",
+      "hoverImage": "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg",
       "objectPosition": "center center",
       "gallery": [
         {
@@ -505,18 +579,35 @@
         "Anschließend entwirft Claude über das lokale Claude-Code-Abo (ohne API-Key) einen strukturierten Paper Edit mit Kapiteln, Cutouts und Dramaturgie-Hinweisen, abgesichert über Segment-IDs statt geschätzter Timecodes.",
         "Im Interface lassen sich Clips per Drag & Drop sortieren, mit Refine Edit oder Ask Claude nachschärfen und als PDF exportieren. Ein Klick auf Apply baut die neue Auto-Cut-Timeline framegenau in Resolve, pegelt Clips auf −24 dBFS RMS ein und setzt blaue Kapitel-Marker."
       ],
-      "detailHeroImage": "assets/images/paper_edit_active.png"
+      "detailHeroImage": "assets/images/paper_edit_active.png",
+      "parallax": {
+        "renderer": "auto",
+        "model": "depth-anything",
+        "resolution": 518,
+        "strength": 0.02,
+        "smoothing": 650,
+        "trigger": "auto",
+        "triggerTarget": "self",
+        "idle": "sway",
+        "multiplierX": 0.7,
+        "multiplierY": 0.7,
+        "focusDepth": 0.5,
+        "zoom": "auto",
+        "focusBlur": 0.15,
+        "focusBlurOn": "hover"
+      }
     },
     {
       "id": "enactus-koeln",
       "title": "Enactus Köln",
       "category": "Marketing · Video",
       "filters": [
-        "Marketing",
-        "Videoproduktion"
+        "Videoproduktion",
+        "Foto",
+        "Marketing"
       ],
       "year": "2024–2026",
-      "client": "Enactus Bonn & Köln",
+      "client": "Enactus Köln",
       "role": "Marketing & Content Lead",
       "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
       "heroImage": "assets/images/enactus-1.jpg",

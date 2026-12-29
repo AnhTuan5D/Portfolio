@@ -70,6 +70,63 @@ window.PORTFOLIO_SITE = {
 
 window.PORTFOLIO_PROJECTS = [
   {
+    "id": "wildive",
+    "title": "Wildive Asia Tour",
+    "category": "Video · Foto · Marketing",
+    "filters": [
+      "Videoproduktion",
+      "Foto",
+      "Marketing"
+    ],
+    "year": "2026",
+    "client": "Band WILDIVE",
+    "role": "Foto, Kamera & Showreel-Schnitt",
+    "intro": "8 Shows durch Malaysia, Singapur und Indonesien. Begleitung in Foto und Video Produktion und Social-Media Output on Tour",
+    "heroImage": "assets/images/wildive-1.jpg",
+    "hoverImage": "assets/images/wildive-1.jpg",
+    "localVideo": "assets/videos/wildive-showreel.mp4",
+    "isVerticalVideo": false,
+    "badge": "SHOWREEL · 31S",
+    "objectPosition": "center center",
+    "gallery": [
+      {
+        "src": "assets/images/wildive-1.jpg",
+        "format": "wide"
+      }
+    ],
+    "about": [
+      "Anfang 2026 habe ich die Kölner Band WILDIVE mit Foto- und Videokamera auf ihrer DIY-Tour durch Malaysia, Singapur und Indonesien begleitet. Entstanden sind Foto-Serien und Bewegtbild aus acht Clubs, Backstage-Räumen und Nächten zwischen den Spielorten.",
+      "Sowohl die eingebetteten Foto- und Video-Beiträge der Tour als auch das 31-Sekunden-Showreel stammen von mir (Schnitt des Showreels in DaVinci Resolve Studio). Die 23-minütige Langfassung auf YouTube schnitt und gradete Lars Köppl."
+    ],
+    "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
+    "urlLabel": "Komplette Doku ↗",
+    "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
+    "instagramEmbeds": [
+      "https://www.instagram.com/p/DUF8UNtiSJp/",
+      "https://www.instagram.com/p/DT2dby4CbAy/",
+      "https://www.instagram.com/p/DT5A62aCbre/",
+      "https://www.instagram.com/p/DT7qbxyCQ82/",
+      "https://www.instagram.com/p/DUAu2QTCfKH/",
+      "https://www.instagram.com/p/DUSyBwBCfeI/"
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    }
+  },
+  {
     "id": "kafkaesk",
     "title": "Kafkaesk",
     "category": "Fashion",
@@ -151,63 +208,6 @@ window.PORTFOLIO_PROJECTS = [
       "assets/images/kafkaesk-07.jpg": "assets/images/kafkaesk-07.depth.png",
       "assets/images/kafkaesk-06.jpg": "assets/images/kafkaesk-06.depth.png",
       "assets/images/fashion-editorial-2.jpg": "assets/images/fashion-editorial-2.depth.png"
-    }
-  },
-  {
-    "id": "wildive",
-    "title": "Wildive Asia Tour",
-    "category": "Video · Foto · Marketing",
-    "filters": [
-      "Videoproduktion",
-      "Foto",
-      "Marketing"
-    ],
-    "year": "2026",
-    "client": "Band WILDIVE",
-    "role": "Foto, Kamera & Showreel-Schnitt",
-    "intro": "8 Shows durch Malaysia, Singapur und Indonesien. Begleitung in Foto und Video Produktion und Social-Media Output on Tour",
-    "heroImage": "assets/images/wildive-1.jpg",
-    "hoverImage": "assets/images/wildive-1.jpg",
-    "localVideo": "assets/videos/wildive-showreel.mp4",
-    "isVerticalVideo": false,
-    "badge": "SHOWREEL · 31S",
-    "objectPosition": "center center",
-    "gallery": [
-      {
-        "src": "assets/images/wildive-1.jpg",
-        "format": "wide"
-      }
-    ],
-    "about": [
-      "Anfang 2026 habe ich die Kölner Band WILDIVE mit Foto- und Videokamera auf ihrer DIY-Tour durch Malaysia, Singapur und Indonesien begleitet. Entstanden sind Foto-Serien und Bewegtbild aus acht Clubs, Backstage-Räumen und Nächten zwischen den Spielorten.",
-      "Sowohl die eingebetteten Foto- und Video-Beiträge der Tour als auch das 31-Sekunden-Showreel stammen von mir (Schnitt des Showreels in DaVinci Resolve Studio). Die 23-minütige Langfassung auf YouTube schnitt und gradete Lars Köppl."
-    ],
-    "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
-    "urlLabel": "Komplette Doku ↗",
-    "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
-    "instagramEmbeds": [
-      "https://www.instagram.com/p/DUF8UNtiSJp/",
-      "https://www.instagram.com/p/DT2dby4CbAy/",
-      "https://www.instagram.com/p/DT5A62aCbre/",
-      "https://www.instagram.com/p/DT7qbxyCQ82/",
-      "https://www.instagram.com/p/DUAu2QTCfKH/",
-      "https://www.instagram.com/p/DUSyBwBCfeI/"
-    ],
-    "parallax": {
-      "renderer": "auto",
-      "model": "depth-anything",
-      "resolution": 518,
-      "strength": 0.02,
-      "smoothing": 650,
-      "trigger": "auto",
-      "triggerTarget": "self",
-      "idle": "sway",
-      "multiplierX": 0.7,
-      "multiplierY": 0.7,
-      "focusDepth": 0.5,
-      "zoom": "auto",
-      "focusBlur": 0.15,
-      "focusBlurOn": "hover"
     }
   },
   {
@@ -307,6 +307,80 @@ window.PORTFOLIO_PROJECTS = [
       "focusBlur": 0.15,
       "focusBlurOn": "hover"
     }
+  },
+  {
+    "id": "green-juice",
+    "title": "Green Juice ",
+    "category": "Foto",
+    "filters": [
+      "Foto"
+    ],
+    "year": "2025",
+    "client": "Artists",
+    "role": "",
+    "intro": "",
+    "heroImage": "assets/images/dsc08776.jpg",
+    "hoverImage": "assets/images/dsc08797.jpg",
+    "objectPosition": "center center",
+    "gallery": [
+      {
+        "src": "assets/images/dsc09443.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc09313.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc08776-2.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc09109.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc09136.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc09023.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc09069.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc09078.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc08895.jpg",
+        "format": "original"
+      }
+    ],
+    "about": [
+      ""
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    },
+    "detailHeroImage": "assets/images/dsc09440.jpg",
+    "detailObjectPosition": "50% 18%"
   },
   {
     "id": "darina-tfp",
@@ -456,8 +530,8 @@ window.PORTFOLIO_PROJECTS = [
       "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
       "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
     ],
-    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
-    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
+    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
+    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
     "parallax": {
       "renderer": "auto",
       "model": "depth-anything",
@@ -488,8 +562,8 @@ window.PORTFOLIO_PROJECTS = [
     "client": "Privat",
     "role": "Entwickler",
     "intro": "Ein eigenes DaVinci-Resolve-Plugin, das Rohmaterial lokal transkribiert und Rohschnitte framegenau vorbereitet.",
-    "heroImage": "assets/images/paper_edit_active-2.png",
-    "hoverImage": "assets/images/whatsapp-image-2026-10-15-at-17-34-09-2.jpeg",
+    "heroImage": "assets/images/paper_edit_active.png",
+    "hoverImage": "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg",
     "objectPosition": "center center",
     "gallery": [
       {
@@ -506,18 +580,35 @@ window.PORTFOLIO_PROJECTS = [
       "Anschließend entwirft Claude über das lokale Claude-Code-Abo (ohne API-Key) einen strukturierten Paper Edit mit Kapiteln, Cutouts und Dramaturgie-Hinweisen, abgesichert über Segment-IDs statt geschätzter Timecodes.",
       "Im Interface lassen sich Clips per Drag & Drop sortieren, mit Refine Edit oder Ask Claude nachschärfen und als PDF exportieren. Ein Klick auf Apply baut die neue Auto-Cut-Timeline framegenau in Resolve, pegelt Clips auf −24 dBFS RMS ein und setzt blaue Kapitel-Marker."
     ],
-    "detailHeroImage": "assets/images/paper_edit_active.png"
+    "detailHeroImage": "assets/images/paper_edit_active.png",
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    }
   },
   {
     "id": "enactus-koeln",
     "title": "Enactus Köln",
     "category": "Marketing · Video",
     "filters": [
-      "Marketing",
-      "Videoproduktion"
+      "Videoproduktion",
+      "Foto",
+      "Marketing"
     ],
     "year": "2024–2026",
-    "client": "Enactus Bonn & Köln",
+    "client": "Enactus Köln",
     "role": "Marketing & Content Lead",
     "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
     "heroImage": "assets/images/enactus-1.jpg",
@@ -632,271 +723,3 @@ window.PORTFOLIO_ARCHIVE = [
     ]
   }
 ];
-
-window.PORTFOLIO_MEDIA_VARIANTS = {
-  "assets/images/119--darina-kirmes-x-atd.jpg": [
-    {
-      "src": "assets/images/responsive/119--darina-kirmes-x-atd-800w.jpg",
-      "w": 533,
-      "bytes": 111890
-    },
-    {
-      "src": "assets/images/responsive/119--darina-kirmes-x-atd-1600w.jpg",
-      "w": 1066,
-      "bytes": 337068
-    }
-  ],
-  "assets/images/123--darina-kirmes-x-atd.jpg": [
-    {
-      "src": "assets/images/responsive/123--darina-kirmes-x-atd-800w.jpg",
-      "w": 533,
-      "bytes": 116345
-    },
-    {
-      "src": "assets/images/responsive/123--darina-kirmes-x-atd-1600w.jpg",
-      "w": 1066,
-      "bytes": 334008
-    }
-  ],
-  "assets/images/178--darina-kirmes-x-atd.jpg": [
-    {
-      "src": "assets/images/responsive/178--darina-kirmes-x-atd-800w.jpg",
-      "w": 533,
-      "bytes": 123591
-    },
-    {
-      "src": "assets/images/responsive/178--darina-kirmes-x-atd-1600w.jpg",
-      "w": 1066,
-      "bytes": 383086
-    }
-  ],
-  "assets/images/1798330452344.jpg": [
-    {
-      "src": "assets/images/responsive/1798330452344-800w.jpg",
-      "w": 600,
-      "bytes": 88829
-    },
-    {
-      "src": "assets/images/responsive/1798330452344-1600w.jpg",
-      "w": 1200,
-      "bytes": 296763
-    }
-  ],
-  "assets/images/2--darina-x-atd.jpg": [
-    {
-      "src": "assets/images/responsive/2--darina-x-atd-800w.jpg",
-      "w": 533,
-      "bytes": 129064
-    },
-    {
-      "src": "assets/images/responsive/2--darina-x-atd-1600w.jpg",
-      "w": 1066,
-      "bytes": 369579
-    }
-  ],
-  "assets/images/3--darina-x-atd.jpg": [
-    {
-      "src": "assets/images/responsive/3--darina-x-atd-800w.jpg",
-      "w": 533,
-      "bytes": 93497
-    },
-    {
-      "src": "assets/images/responsive/3--darina-x-atd-1600w.jpg",
-      "w": 1066,
-      "bytes": 262450
-    }
-  ],
-  "assets/images/enactus-1.jpg": [
-    {
-      "src": "assets/images/responsive/enactus-1-800w.jpg",
-      "w": 675,
-      "bytes": 147490
-    }
-  ],
-  "assets/images/enactus-2.jpg": [
-    {
-      "src": "assets/images/responsive/enactus-2-800w.jpg",
-      "w": 712,
-      "bytes": 161225
-    }
-  ],
-  "assets/images/fashion-editorial-1.jpg": [
-    {
-      "src": "assets/images/responsive/fashion-editorial-1-800w.jpg",
-      "w": 533,
-      "bytes": 79176
-    }
-  ],
-  "assets/images/fashion-editorial-2.jpg": [
-    {
-      "src": "assets/images/responsive/fashion-editorial-2-800w.jpg",
-      "w": 533,
-      "bytes": 104174
-    }
-  ],
-  "assets/images/feel-festival-1.jpg": [
-    {
-      "src": "assets/images/responsive/feel-festival-1-800w.jpg",
-      "w": 450,
-      "bytes": 62257
-    },
-    {
-      "src": "assets/images/responsive/feel-festival-1-1600w.jpg",
-      "w": 900,
-      "bytes": 169863
-    }
-  ],
-  "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png": [
-    {
-      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-800w.jpg",
-      "w": 800,
-      "bytes": 151717
-    },
-    {
-      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-1600w.jpg",
-      "w": 1600,
-      "bytes": 499767
-    }
-  ],
-  "assets/images/flowmium-1.png": [
-    {
-      "src": "assets/images/responsive/flowmium-1-800w.jpg",
-      "w": 450,
-      "bytes": 90077
-    }
-  ],
-  "assets/images/flowmium-2.png": [
-    {
-      "src": "assets/images/responsive/flowmium-2-800w.jpg",
-      "w": 450,
-      "bytes": 54726
-    }
-  ],
-  "assets/images/kafkaesk-01.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-01-800w.jpg",
-      "w": 533,
-      "bytes": 96493
-    }
-  ],
-  "assets/images/kafkaesk-02.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-02-800w.jpg",
-      "w": 533,
-      "bytes": 83293
-    }
-  ],
-  "assets/images/kafkaesk-03.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-03-800w.jpg",
-      "w": 533,
-      "bytes": 54374
-    }
-  ],
-  "assets/images/kafkaesk-04.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-04-800w.jpg",
-      "w": 800,
-      "bytes": 37644
-    }
-  ],
-  "assets/images/kafkaesk-05.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-05-800w.jpg",
-      "w": 533,
-      "bytes": 64993
-    }
-  ],
-  "assets/images/kafkaesk-06.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-06-800w.jpg",
-      "w": 640,
-      "bytes": 120731
-    }
-  ],
-  "assets/images/kafkaesk-07.jpg": [
-    {
-      "src": "assets/images/responsive/kafkaesk-07-800w.jpg",
-      "w": 800,
-      "bytes": 118077
-    }
-  ],
-  "assets/images/music-cover-1.jpg": [
-    {
-      "src": "assets/images/responsive/music-cover-1-800w.jpg",
-      "w": 640,
-      "bytes": 87415
-    }
-  ],
-  "assets/images/music-cover-2.jpg": [
-    {
-      "src": "assets/images/responsive/music-cover-2-800w.jpg",
-      "w": 640,
-      "bytes": 103775
-    }
-  ],
-  "assets/images/paper_edit_active-2.png": [
-    {
-      "src": "assets/images/responsive/paper_edit_active-2-800w.jpg",
-      "w": 800,
-      "bytes": 69339
-    },
-    {
-      "src": "assets/images/responsive/paper_edit_active-2-1600w.jpg",
-      "w": 1600,
-      "bytes": 227492
-    }
-  ],
-  "assets/images/paper_edit_active.png": [
-    {
-      "src": "assets/images/responsive/paper_edit_active-800w.jpg",
-      "w": 800,
-      "bytes": 69339
-    },
-    {
-      "src": "assets/images/responsive/paper_edit_active-1600w.jpg",
-      "w": 1600,
-      "bytes": 227492
-    }
-  ],
-  "assets/images/rivopump-wave-gro--plakat-2.png": [
-    {
-      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-800w.jpg",
-      "w": 566,
-      "bytes": 185273
-    },
-    {
-      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-1600w.jpg",
-      "w": 1131,
-      "bytes": 520665
-    }
-  ],
-  "assets/images/water-3.png": [
-    {
-      "src": "assets/images/responsive/water-3-800w.jpg",
-      "w": 800,
-      "bytes": 114167
-    }
-  ],
-  "assets/images/whatsapp-image-2026-10-15-at-17-34-09-2.jpeg": [
-    {
-      "src": "assets/images/responsive/whatsapp-image-2026-10-15-at-17-34-09-2-800w.jpg",
-      "w": 800,
-      "bytes": 106875
-    }
-  ],
-  "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg": [
-    {
-      "src": "assets/images/responsive/whatsapp-image-2026-10-15-at-17-34-09-800w.jpg",
-      "w": 800,
-      "bytes": 106875
-    }
-  ],
-  "assets/images/wildive-1.jpg": [
-    {
-      "src": "assets/images/responsive/wildive-1-800w.jpg",
-      "w": 800,
-      "bytes": 119646
-    }
-  ]
-};
