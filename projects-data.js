@@ -703,11 +703,11 @@ window.PORTFOLIO_PROJECTS = [
     "gallery": [
       {
         "src": "assets/images/paper_edit_active.png",
-        "format": "original"
+        "format": "wide"
       },
       {
         "src": "assets/images/gemini_generated_image_a7877036.jpeg",
-        "format": "original"
+        "format": "wide"
       }
     ],
     "about": [
