@@ -795,3 +795,386 @@ window.PORTFOLIO_ARCHIVE = [
     ]
   }
 ];
+
+window.PORTFOLIO_MEDIA_VARIANTS = {
+  "assets/images/119--darina-kirmes-x-atd.jpg": [
+    {
+      "src": "assets/images/responsive/119--darina-kirmes-x-atd-800w.jpg",
+      "w": 533,
+      "bytes": 111890
+    },
+    {
+      "src": "assets/images/responsive/119--darina-kirmes-x-atd-1600w.jpg",
+      "w": 1066,
+      "bytes": 337068
+    }
+  ],
+  "assets/images/123--darina-kirmes-x-atd.jpg": [
+    {
+      "src": "assets/images/responsive/123--darina-kirmes-x-atd-800w.jpg",
+      "w": 533,
+      "bytes": 116345
+    },
+    {
+      "src": "assets/images/responsive/123--darina-kirmes-x-atd-1600w.jpg",
+      "w": 1066,
+      "bytes": 334008
+    }
+  ],
+  "assets/images/178--darina-kirmes-x-atd.jpg": [
+    {
+      "src": "assets/images/responsive/178--darina-kirmes-x-atd-800w.jpg",
+      "w": 533,
+      "bytes": 123591
+    },
+    {
+      "src": "assets/images/responsive/178--darina-kirmes-x-atd-1600w.jpg",
+      "w": 1066,
+      "bytes": 383086
+    }
+  ],
+  "assets/images/1798330452344.jpg": [
+    {
+      "src": "assets/images/responsive/1798330452344-800w.jpg",
+      "w": 600,
+      "bytes": 88829
+    },
+    {
+      "src": "assets/images/responsive/1798330452344-1600w.jpg",
+      "w": 1200,
+      "bytes": 296763
+    }
+  ],
+  "assets/images/2--darina-x-atd.jpg": [
+    {
+      "src": "assets/images/responsive/2--darina-x-atd-800w.jpg",
+      "w": 533,
+      "bytes": 129064
+    },
+    {
+      "src": "assets/images/responsive/2--darina-x-atd-1600w.jpg",
+      "w": 1066,
+      "bytes": 369579
+    }
+  ],
+  "assets/images/3--darina-x-atd.jpg": [
+    {
+      "src": "assets/images/responsive/3--darina-x-atd-800w.jpg",
+      "w": 533,
+      "bytes": 93497
+    },
+    {
+      "src": "assets/images/responsive/3--darina-x-atd-1600w.jpg",
+      "w": 1066,
+      "bytes": 262450
+    }
+  ],
+  "assets/images/enactus-1.jpg": [
+    {
+      "src": "assets/images/responsive/enactus-1-800w.jpg",
+      "w": 675,
+      "bytes": 147490
+    }
+  ],
+  "assets/images/enactus-2.jpg": [
+    {
+      "src": "assets/images/responsive/enactus-2-800w.jpg",
+      "w": 712,
+      "bytes": 161225
+    }
+  ],
+  "assets/images/fashion-editorial-1.jpg": [
+    {
+      "src": "assets/images/responsive/fashion-editorial-1-800w.jpg",
+      "w": 533,
+      "bytes": 79176
+    }
+  ],
+  "assets/images/fashion-editorial-2.jpg": [
+    {
+      "src": "assets/images/responsive/fashion-editorial-2-800w.jpg",
+      "w": 533,
+      "bytes": 104174
+    }
+  ],
+  "assets/images/feel-festival-1.jpg": [
+    {
+      "src": "assets/images/responsive/feel-festival-1-800w.jpg",
+      "w": 450,
+      "bytes": 62257
+    }
+  ],
+  "assets/images/flowmium-1.png": [
+    {
+      "src": "assets/images/responsive/flowmium-1-800w.jpg",
+      "w": 450,
+      "bytes": 90077
+    }
+  ],
+  "assets/images/flowmium-2.png": [
+    {
+      "src": "assets/images/responsive/flowmium-2-800w.jpg",
+      "w": 450,
+      "bytes": 54726
+    }
+  ],
+  "assets/images/kafkaesk-01.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-01-800w.jpg",
+      "w": 533,
+      "bytes": 96493
+    }
+  ],
+  "assets/images/kafkaesk-02.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-02-800w.jpg",
+      "w": 533,
+      "bytes": 83293
+    }
+  ],
+  "assets/images/kafkaesk-03.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-03-800w.jpg",
+      "w": 533,
+      "bytes": 54374
+    }
+  ],
+  "assets/images/kafkaesk-04.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-04-800w.jpg",
+      "w": 800,
+      "bytes": 37644
+    }
+  ],
+  "assets/images/kafkaesk-05.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-05-800w.jpg",
+      "w": 533,
+      "bytes": 64993
+    }
+  ],
+  "assets/images/kafkaesk-06.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-06-800w.jpg",
+      "w": 640,
+      "bytes": 120731
+    }
+  ],
+  "assets/images/kafkaesk-07.jpg": [
+    {
+      "src": "assets/images/responsive/kafkaesk-07-800w.jpg",
+      "w": 800,
+      "bytes": 118077
+    }
+  ],
+  "assets/images/music-cover-1.jpg": [
+    {
+      "src": "assets/images/responsive/music-cover-1-800w.jpg",
+      "w": 640,
+      "bytes": 87415
+    }
+  ],
+  "assets/images/music-cover-2.jpg": [
+    {
+      "src": "assets/images/responsive/music-cover-2-800w.jpg",
+      "w": 640,
+      "bytes": 103775
+    }
+  ],
+  "assets/images/paper_edit_active.png": [
+    {
+      "src": "assets/images/responsive/paper_edit_active-800w.jpg",
+      "w": 800,
+      "bytes": 69339
+    },
+    {
+      "src": "assets/images/responsive/paper_edit_active-1600w.jpg",
+      "w": 1600,
+      "bytes": 227492
+    }
+  ],
+  "assets/images/rivopump-wave-gro--plakat-2.png": [
+    {
+      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-800w.jpg",
+      "w": 566,
+      "bytes": 185273
+    }
+  ],
+  "assets/images/water-3.png": [
+    {
+      "src": "assets/images/responsive/water-3-800w.jpg",
+      "w": 800,
+      "bytes": 114167
+    }
+  ],
+  "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg": [
+    {
+      "src": "assets/images/responsive/whatsapp-image-2026-10-15-at-17-34-09-800w.jpg",
+      "w": 800,
+      "bytes": 106875
+    }
+  ],
+  "assets/images/wildive-1.jpg": [
+    {
+      "src": "assets/images/responsive/wildive-1-800w.jpg",
+      "w": 800,
+      "bytes": 119646
+    }
+  ],
+  "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg": [
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-800w.jpg",
+      "w": 800,
+      "bytes": 151717
+    },
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-1600w.jpg",
+      "w": 1600,
+      "bytes": 499767
+    }
+  ],
+  "assets/images/dsc08776.jpg": [
+    {
+      "src": "assets/images/responsive/dsc08776-800w.jpg",
+      "w": 533,
+      "bytes": 87492
+    },
+    {
+      "src": "assets/images/responsive/dsc08776-1600w.jpg",
+      "w": 1066,
+      "bytes": 341117
+    }
+  ],
+  "assets/images/dsc08797.jpg": [
+    {
+      "src": "assets/images/responsive/dsc08797-800w.jpg",
+      "w": 533,
+      "bytes": 86758
+    },
+    {
+      "src": "assets/images/responsive/dsc08797-1600w.jpg",
+      "w": 1066,
+      "bytes": 298613
+    }
+  ],
+  "assets/images/dsc09440.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09440-800w.jpg",
+      "w": 582,
+      "bytes": 87155
+    },
+    {
+      "src": "assets/images/responsive/dsc09440-1600w.jpg",
+      "w": 1164,
+      "bytes": 297723
+    }
+  ],
+  "assets/images/dsc09443.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09443-800w.jpg",
+      "w": 547,
+      "bytes": 87888
+    },
+    {
+      "src": "assets/images/responsive/dsc09443-1600w.jpg",
+      "w": 1094,
+      "bytes": 330145
+    }
+  ],
+  "assets/images/dsc09313.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09313-800w.jpg",
+      "w": 640,
+      "bytes": 60915
+    },
+    {
+      "src": "assets/images/responsive/dsc09313-1600w.jpg",
+      "w": 1280,
+      "bytes": 208823
+    }
+  ],
+  "assets/images/dsc08776-2.jpg": [
+    {
+      "src": "assets/images/responsive/dsc08776-2-800w.jpg",
+      "w": 533,
+      "bytes": 87492
+    },
+    {
+      "src": "assets/images/responsive/dsc08776-2-1600w.jpg",
+      "w": 1066,
+      "bytes": 341117
+    }
+  ],
+  "assets/images/dsc09109.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09109-800w.jpg",
+      "w": 533,
+      "bytes": 62086
+    },
+    {
+      "src": "assets/images/responsive/dsc09109-1600w.jpg",
+      "w": 1066,
+      "bytes": 239185
+    }
+  ],
+  "assets/images/dsc09136.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09136-800w.jpg",
+      "w": 533,
+      "bytes": 101315
+    },
+    {
+      "src": "assets/images/responsive/dsc09136-1600w.jpg",
+      "w": 1066,
+      "bytes": 351786
+    }
+  ],
+  "assets/images/dsc09023.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09023-800w.jpg",
+      "w": 533,
+      "bytes": 67082
+    },
+    {
+      "src": "assets/images/responsive/dsc09023-1600w.jpg",
+      "w": 1066,
+      "bytes": 271290
+    }
+  ],
+  "assets/images/dsc09069.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09069-800w.jpg",
+      "w": 533,
+      "bytes": 93822
+    },
+    {
+      "src": "assets/images/responsive/dsc09069-1600w.jpg",
+      "w": 1066,
+      "bytes": 341853
+    }
+  ],
+  "assets/images/dsc09078.jpg": [
+    {
+      "src": "assets/images/responsive/dsc09078-800w.jpg",
+      "w": 533,
+      "bytes": 95114
+    },
+    {
+      "src": "assets/images/responsive/dsc09078-1600w.jpg",
+      "w": 1066,
+      "bytes": 338871
+    }
+  ],
+  "assets/images/dsc08895.jpg": [
+    {
+      "src": "assets/images/responsive/dsc08895-800w.jpg",
+      "w": 533,
+      "bytes": 168924
+    },
+    {
+      "src": "assets/images/responsive/dsc08895-1600w.jpg",
+      "w": 1066,
+      "bytes": 562363
+    }
+  ]
+};
