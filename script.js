@@ -358,6 +358,13 @@
       }
       document.body.style.overflow = "";
       if (bgVideo) bgVideo.pause();
+      const introVid = document.getElementById("hero-intro-video");
+      if (introVid && introVid.dataset.src) {
+        if (!introVid.getAttribute("src")) {
+          introVid.src = introVid.dataset.src;
+        }
+        introVid.play().catch(() => {});
+      }
       observeLazyVideos();
       if (remeasureHeroAndAtd) {
         requestAnimationFrame(() => remeasureHeroAndAtd());
@@ -373,6 +380,14 @@
     if (bgVideo && !bgVideo.getAttribute("src") && bgVideo.dataset.src) {
       bgVideo.src = bgVideo.dataset.src;
       bgVideo.play().catch(() => {});
+      // Warm up hero-intro-video from cache once gate video has data so unlock is instant
+      bgVideo.addEventListener("loadeddata", () => {
+        const introVid = document.getElementById("hero-intro-video");
+        if (introVid && introVid.dataset.src && !introVid.getAttribute("src")) {
+          introVid.src = introVid.dataset.src;
+          introVid.load();
+        }
+      }, { once: true });
     }
 
     document.body.style.overflow = "hidden";
