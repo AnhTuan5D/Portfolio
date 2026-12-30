@@ -6,8 +6,7 @@
       "und Design."
     ],
     "filters": [
-      "Art Direction",
-      "Videoproduktion",
+      "Video",
       "Foto",
       "Marketing",
       "AI Automatisierung"
@@ -73,7 +72,7 @@
       "title": "Wildive Asia Tour",
       "category": "Video · Foto · Marketing",
       "filters": [
-        "Videoproduktion",
+        "Video",
         "Foto",
         "Marketing"
       ],
@@ -89,8 +88,52 @@
       "objectPosition": "center center",
       "gallery": [
         {
-          "src": "assets/images/wildive-1.jpg",
-          "format": "wide"
+          "src": "assets/images/dsc06455-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06341-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc04980-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06418-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06479-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06523-bearbeitet-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06541-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06564-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc06604-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc04904-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc04987-bearbeitet.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc05017-bearbeitet.jpg",
+          "format": "original"
         }
       ],
       "about": [
@@ -100,14 +143,7 @@
       "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
       "urlLabel": "Komplette Doku ↗",
       "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
-      "instagramEmbeds": [
-        "https://www.instagram.com/p/DUF8UNtiSJp/",
-        "https://www.instagram.com/p/DT2dby4CbAy/",
-        "https://www.instagram.com/p/DT5A62aCbre/",
-        "https://www.instagram.com/p/DT7qbxyCQ82/",
-        "https://www.instagram.com/p/DUAu2QTCfKH/",
-        "https://www.instagram.com/p/DUSyBwBCfeI/"
-      ],
+      "instagramEmbeds": [],
       "parallax": {
         "renderer": "auto",
         "model": "depth-anything",
@@ -123,7 +159,9 @@
         "zoom": "auto",
         "focusBlur": 0.15,
         "focusBlurOn": "hover"
-      }
+      },
+      "detailHeroImage": "assets/images/dsc05937-bearbeitet.jpg",
+      "detailObjectPosition": "50% 48%"
     },
     {
       "id": "kafkaesk",
@@ -268,7 +306,7 @@
       "title": "Feel Festival 2026 — Motel54",
       "category": "Video",
       "filters": [
-        "Videoproduktion"
+        "Video"
       ],
       "year": "2026",
       "client": "va:gn (Bonn)",
@@ -366,7 +404,7 @@
         "renderer": "auto",
         "model": "depth-anything",
         "resolution": 518,
-        "strength": 0.02,
+        "strength": 0.04,
         "smoothing": 650,
         "trigger": "auto",
         "triggerTarget": "self",
@@ -392,14 +430,15 @@
         "assets/images/dsc09069.jpg": "assets/images/dsc09069.depth.png",
         "assets/images/dsc09078.jpg": "assets/images/dsc09078.depth.png",
         "assets/images/dsc08895.jpg": "assets/images/dsc08895.depth.png"
-      }
+      },
+      "autoParallax": true
     },
     {
       "id": "darina-tfp",
       "title": "Darina",
       "category": "Foto",
       "filters": [
-        "Videoproduktion",
+        "Video",
         "Foto"
       ],
       "year": "2024",
@@ -469,7 +508,7 @@
       "title": "Rivopump Crowdfunding",
       "category": "Video",
       "filters": [
-        "Videoproduktion",
+        "Video",
         "Marketing"
       ],
       "year": "2026",
@@ -615,7 +654,7 @@
       "title": "Enactus Köln",
       "category": "Marketing · Video",
       "filters": [
-        "Videoproduktion",
+        "Video",
         "Foto",
         "Marketing"
       ],
@@ -662,7 +701,7 @@
       "title": "Flowmium",
       "category": "Video",
       "filters": [
-        "Videoproduktion",
+        "Video",
         "Marketing"
       ],
       "year": "2025",

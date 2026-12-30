@@ -73,6 +73,7 @@ button {
    SIGNATURE BRACKET HOVER [ ... ] (Monochrome Black Everywhere)
    ========================================= */
 .nav-link,
+.nav-works-dd-item,
 .filter-btn,
 .rect-btn,
 .project-title,
@@ -89,6 +90,8 @@ button {
 
 .nav-link::before,
 .nav-link::after,
+.nav-works-dd-item::before,
+.nav-works-dd-item::after,
 .filter-btn::before,
 .filter-btn::after,
 .rect-btn::before,
@@ -113,6 +116,7 @@ button {
 }
 
 .nav-link::before,
+.nav-works-dd-item::before,
 .filter-btn::before,
 .rect-btn::before,
 .project-title::before,
@@ -126,6 +130,7 @@ button {
 }
 
 .nav-link::after,
+.nav-works-dd-item::after,
 .filter-btn::after,
 .rect-btn::after,
 .project-title::after,
@@ -145,6 +150,10 @@ button {
 .nav-link:focus-visible::after,
 .nav-link.is-active::before,
 .nav-link.is-active::after,
+.nav-works-dd-item:hover::before,
+.nav-works-dd-item:hover::after,
+.nav-works-dd-item:focus-visible::before,
+.nav-works-dd-item:focus-visible::after,
 .filter-btn:hover::before,
 .filter-btn:hover::after,
 .filter-btn:focus-visible::before,
@@ -462,6 +471,72 @@ button {
   align-items: center;
   gap: 18px;
   padding-top: 4px;
+}
+
+/* WORKS Hover Dropdown (lists all project subpages dynamically) */
+.nav-works-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-works-wrap::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 100%;
+  height: 14px;
+}
+
+.nav-works-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  transform: translateY(-6px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: max-content;
+  background: transparent;
+  color: var(--intro-ink, var(--ink-strong));
+  border: none;
+  padding: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity 0.22s var(--ease-framer), transform 0.22s var(--ease-framer), visibility 0.22s;
+}
+
+.nav-works-wrap:hover .nav-works-dropdown,
+.nav-works-wrap:focus-within .nav-works-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-works-dd-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.32em;
+  width: auto;
+  padding: 5px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--intro-ink, var(--ink-strong));
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-works-dd-item:hover,
+.nav-works-dd-item:focus-visible {
+  opacity: 1;
 }
 
 .nav-link {
@@ -2137,11 +2212,9 @@ body.is-mobile-menu-open {
   padding-inline: var(--gutter);
 }
 
-/* 1. SHARP BLACK RECTANGLE BUTTONS & FILTER BOXES (No [ ] brackets) */
+/* 1. SHARP BLACK RECTANGLE BUTTONS (No [ ] brackets on rect-btn; filter-btn uses [ ] brackets) */
 .rect-btn::before,
-.rect-btn::after,
-.filter-btn::before,
-.filter-btn::after {
+.rect-btn::after {
   content: none !important;
 }
 
@@ -2166,21 +2239,19 @@ body.is-mobile-menu-open {
 }
 
 .filter-btn {
-  padding: 6px 10px;
-  border: 1px solid transparent;
+  padding: 4px 0;
+  border: none;
   border-radius: 0;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background: transparent;
+  color: var(--ink-strong);
 }
 
 .filter-btn:hover,
-.filter-btn:focus-visible {
-  border-color: #000000;
-}
-
+.filter-btn:focus-visible,
 .filter-btn.is-active {
-  background-color: #000000;
-  color: #ffffff;
-  border-color: #000000;
+  background: transparent;
+  color: var(--ink-strong);
+  border: none;
 }
 
 /* 2. VECTOR ATD WORDMARK & FLOATING SCROLL-NAV (1920px capped, 810/1200px aligned) */
@@ -2347,6 +2418,17 @@ body.is-mobile-menu-open {
 }
 
 /* 2C. DESKTOP HERO INTRO LANDING FRAME (>= 1200px, 1920px capped, GPU-composited) */
+.hero-intro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000000;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+}
+
 .hero-intro-statement {
   position: fixed;
   top: 0;
@@ -2447,17 +2529,29 @@ body.is-mobile-menu-open {
     right: 0;
     margin-inline: auto;
     z-index: 40;
-    background-color: var(--bg);
+    background-color: var(--intro-bg, var(--bg));
+    color: var(--intro-ink, var(--ink-strong));
     will-change: transform;
+  }
+
+  html.has-hero-intro .site-header .wordmark,
+  html.has-hero-intro .site-header .nav-link,
+  html.has-hero-intro .site-header .hero-atd-svg,
+  html.has-hero-intro .site-header #hero-atd-svg {
+    color: var(--intro-ink, var(--ink-strong));
   }
 
   html.has-hero-intro .site-header::before {
     content: "";
     position: absolute;
     inset: 0 -100vw;
-    background-color: var(--bg);
+    background-color: var(--intro-bg, var(--bg));
     z-index: -1;
     pointer-events: none;
+  }
+
+  html.has-hero-intro .hi-seg {
+    color: var(--intro-ink, var(--ink-strong));
   }
 
   html.has-hero-intro .page-wrap {
@@ -2480,7 +2574,8 @@ body.is-mobile-menu-open {
     bottom: 18px;
     left: max(var(--gutter), calc((100vw - var(--max-site-width)) / 2 + var(--gutter)));
     z-index: 35;
-    background: rgba(255, 255, 255, 0.88);
+    color: var(--intro-ink, var(--ink-strong));
+    background: var(--intro-cue-bg, rgba(255, 255, 255, 0.88));
     padding: 4px 8px;
     backdrop-filter: blur(6px);
   }
@@ -2494,6 +2589,7 @@ body.is-mobile-menu-open {
 }
 
 @media (max-width: 1199.98px), (prefers-reduced-motion: reduce) {
+  .hero-intro-backdrop,
   .hero-intro-statement,
   .hero-intro-media,
   .hero-intro-spacer {

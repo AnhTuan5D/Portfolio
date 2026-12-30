@@ -176,6 +176,35 @@
     if (footerCopy && site.footerCopyright) footerCopy.textContent = site.footerCopyright;
   }
 
+  // Hover dropdown under top-nav WORKS listing only the category filters
+  function initNavWorksDropdown() {
+    const worksLink = document.querySelector('.nav-center a[href="works.html"]');
+    if (!worksLink || worksLink.parentElement?.classList.contains("nav-works-wrap")) return;
+
+    const filters =
+      site && Array.isArray(site.filters) && site.filters.length
+        ? site.filters
+        : ["Video", "Foto", "Marketing", "AI Automatisierung"];
+
+    const wrap = document.createElement("div");
+    wrap.className = "nav-works-wrap";
+    worksLink.parentNode.insertBefore(wrap, worksLink);
+    wrap.appendChild(worksLink);
+
+    const dd = document.createElement("div");
+    dd.className = "nav-works-dropdown";
+    dd.setAttribute("role", "menu");
+    dd.setAttribute("aria-label", "Kategorien");
+    dd.innerHTML = filters
+      .map(
+        (f) =>
+          `<a href="works.html?filter=${encodeURIComponent(f)}" class="nav-works-dd-item" role="menuitem">${escapeHtml(String(f).toUpperCase())}</a>`
+      )
+      .join("");
+    wrap.appendChild(dd);
+  }
+  initNavWorksDropdown();
+
   function observeReveals() {
     if (revealObserver) revealObserver.disconnect();
     revealObserver = new IntersectionObserver(
@@ -467,9 +496,9 @@
           site.services
             .map(
               (s, idx) => `
-            <div class="service-item${idx === 0 ? " is-open" : ""}">
+            <div class="service-item">
               <div class="hairline-separator" data-separator></div>
-              <button class="service-trigger" type="button" aria-expanded="${idx === 0 ? "true" : "false"}">
+              <button class="service-trigger" type="button" aria-expanded="false">
                 <span class="service-index">${String(idx + 1).padStart(2, "0")}</span>
                 <span class="service-title">${escapeHtml(s.title)}</span>
                 <span class="service-plus" aria-hidden="true"></span>
@@ -606,7 +635,7 @@
       archiveList.innerHTML =
         archive
           .map((item, idx) => {
-            const isOpen = idx === 0;
+            const isOpen = false;
             const aboutParas = Array.isArray(item.about) ? item.about : [];
             return `
             <div class="archive-row-wrap${isOpen ? " is-open" : ""}">
@@ -1192,12 +1221,37 @@
       }
     }
 
+    let introDetentCaught = false;
     window.addEventListener(
       "wheel",
       (e) => {
         if (e.ctrlKey || document.body.style.overflow === "hidden") return;
         e.preventDefault();
         const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+        const landingY = Number(window.__heroIntroLandingY) || 0;
+
+        if (landingY > 0) {
+          // Reset soft detent whenever user scrolls back into the intro zone
+          if (targetY < landingY - 12) {
+            introDetentCaught = false;
+          }
+          if (delta > 0) {
+            // Soft catch right when the zoomed hero arrives at its section
+            if (!introDetentCaught && targetY < landingY && targetY + delta * 1.05 >= landingY) {
+              targetY = landingY;
+              introDetentCaught = true;
+              startTick();
+              return;
+            }
+            // Minimal scroll resistance right after landing so the Works filter tabs get a moment of visibility
+            if (targetY >= landingY - 2 && targetY < landingY + 140) {
+              targetY = clamp(targetY + delta * 0.28);
+              startTick();
+              return;
+            }
+          }
+        }
+
         targetY = clamp(targetY + delta * 1.05);
         startTick();
       },
@@ -1692,6 +1746,7 @@
     const pageWrap = document.querySelector(".page-wrap");
     const heroWordmark = document.querySelector(".site-header .wordmark");
     const heroAtdSvg = document.getElementById("hero-atd-svg");
+    const heroIntroBackdrop = document.getElementById("hero-intro-backdrop");
     const heroIntroStatement = document.getElementById("hero-intro-statement");
     const hiSeg1 = document.getElementById("hi-seg-1");
     const hiSeg2 = document.getElementById("hi-seg-2");
@@ -1855,6 +1910,7 @@
           height: mediaH,
         };
         layout.heroIntroDistance = Math.round(clampVal(vh * 0.34, 260, 320));
+        // Release header right as the hero image lands so ATD shrinks cleanly before meeting the headline
         layout.headerReleaseY = layout.heroIntroDistance;
 
         if (heroIntroSpacer) {
@@ -1975,6 +2031,14 @@
     function updateHeroIntro(scrollY) {
       const firstMedia = layout.firstMediaEl;
       if (!isHeroIntroActive() || !layout.heroIntroMediaStart || !layout.firstMediaDoc || !layout.heroIntroBox) {
+        window.__heroIntroLandingY = 0;
+        if (heroIntroBackdrop) {
+          heroIntroBackdrop.style.opacity = "0";
+          heroIntroBackdrop.style.visibility = "hidden";
+        }
+        document.documentElement.style.removeProperty("--intro-bg");
+        document.documentElement.style.removeProperty("--intro-ink");
+        document.documentElement.style.removeProperty("--intro-cue-bg");
         if (heroIntroStatement) {
           heroIntroStatement.style.opacity = "0";
           heroIntroStatement.style.visibility = "hidden";
@@ -1998,8 +2062,34 @@
       }
 
       const dist = Math.max(1, layout.heroIntroDistance || 300);
+      window.__heroIntroLandingY = dist;
       const rawP = clampVal(scrollY / dist, 0, 1);
       const t = easeInOutCubic(rawP);
+
+      // Dark-to-light intro fade: black bg + white inverted text -> normal white bg + black text
+      const darkAmt = Math.max(0, 1 - t);
+      if (heroIntroBackdrop) {
+        if (darkAmt <= 0.002) {
+          heroIntroBackdrop.style.opacity = "0";
+          heroIntroBackdrop.style.visibility = "hidden";
+        } else {
+          heroIntroBackdrop.style.visibility = "visible";
+          heroIntroBackdrop.style.opacity = darkAmt.toFixed(3);
+        }
+      }
+      if (darkAmt <= 0.002) {
+        document.documentElement.style.removeProperty("--intro-bg");
+        document.documentElement.style.removeProperty("--intro-ink");
+        document.documentElement.style.removeProperty("--intro-cue-bg");
+      } else {
+        const bgCh = Math.round(255 * (1 - darkAmt));
+        const inkCh = Math.round(255 * darkAmt);
+        const cueBg = `rgba(${bgCh}, ${bgCh}, ${bgCh}, ${(0.72 + 0.16 * (1 - darkAmt)).toFixed(3)})`;
+        // Keep header transparent during the fade so the single .hero-intro-backdrop renders the exact same shade everywhere
+        document.documentElement.style.setProperty("--intro-bg", "transparent");
+        document.documentElement.style.setProperty("--intro-ink", `rgb(${inkCh}, ${inkCh}, ${inkCh})`);
+        document.documentElement.style.setProperty("--intro-cue-bg", cueBg);
+      }
 
       if (heroIntroStatement) {
         heroIntroStatement.style.opacity = "1";
@@ -2280,11 +2370,13 @@
         navLogo.style.opacity = "0";
         navLogo.style.pointerEvents = "none";
 
-        const t = easeOutCubic(rawHeaderP);
+        // Smooth S-curve (ease-in-out) for position + perceptual exponential curve for logo scale
+        const t = easeInOutCubic(rawHeaderP);
+        const sRatio = t;
         const x = lerp(layout.heroStartRect.left, layout.navRect.left, t);
         const y = lerp(layout.heroStartRect.top, layout.navRect.top, t);
-        const w = lerp(layout.heroStartRect.width, layout.navRect.width, t);
-        const h = lerp(layout.heroStartRect.height, layout.navRect.height, t);
+        const w = layout.heroStartRect.width * Math.pow(layout.navRect.width / layout.heroStartRect.width, sRatio);
+        const h = layout.heroStartRect.height * Math.pow(layout.navRect.height / layout.heroStartRect.height, sRatio);
 
         floatingAtdDock.classList.add("is-active");
         floatingAtdDock.classList.remove("is-over-footer");
