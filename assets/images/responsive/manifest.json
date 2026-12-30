@@ -33,6 +33,11 @@
       "src": "assets/images/responsive/178--darina-kirmes-x-atd-1600w.jpg",
       "w": 1066,
       "bytes": 383086
+    },
+    {
+      "src": "assets/images/responsive/178--darina-kirmes-x-atd-2400w.jpg",
+      "w": 1333,
+      "bytes": 588478
     }
   ],
   "assets/images/1798330452344.jpg": [
@@ -193,13 +198,23 @@
       "src": "assets/images/responsive/paper_edit_active-1600w.jpg",
       "w": 1600,
       "bytes": 227492
+    },
+    {
+      "src": "assets/images/responsive/paper_edit_active-png-2400w.jpg",
+      "w": 2400,
+      "bytes": 390573
     }
   ],
   "assets/images/rivopump-wave-gro--plakat-2.png": [
     {
-      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-800w.jpg",
-      "w": 566,
-      "bytes": 185273
+      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-png-800w.jpg",
+      "w": 565,
+      "bytes": 176852
+    },
+    {
+      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-png-1600w.jpg",
+      "w": 1131,
+      "bytes": 511342
     }
   ],
   "assets/images/water-3.png": [
@@ -269,6 +284,11 @@
       "src": "assets/images/responsive/dsc09440-1600w.jpg",
       "w": 1164,
       "bytes": 297723
+    },
+    {
+      "src": "assets/images/responsive/dsc09440-2400w.jpg",
+      "w": 1455,
+      "bytes": 480018
     }
   ],
   "assets/images/dsc09443.jpg": [
@@ -389,6 +409,11 @@
       "src": "assets/images/responsive/dsc05937-bearbeitet-1600w.jpg",
       "w": 1600,
       "bytes": 314537
+    },
+    {
+      "src": "assets/images/responsive/dsc05937-bearbeitet-2400w.jpg",
+      "w": 2000,
+      "bytes": 493865
     }
   ],
   "assets/images/dsc06455-bearbeitet.jpg": [
@@ -545,6 +570,11 @@
       "src": "assets/images/responsive/202606266302-1600w.jpg",
       "w": 1600,
       "bytes": 442786
+    },
+    {
+      "src": "assets/images/responsive/202606266302-2400w.jpg",
+      "w": 2000,
+      "bytes": 692066
     }
   ],
   "assets/images/gemini_generated_image_a7877036.jpeg": [
@@ -557,6 +587,11 @@
       "src": "assets/images/responsive/gemini_generated_image_a7877036-1600w.jpg",
       "w": 1600,
       "bytes": 320138
+    },
+    {
+      "src": "assets/images/responsive/gemini_generated_image_a7877036-2400w.jpg",
+      "w": 2000,
+      "bytes": 491749
     }
   ],
   "assets/images/image_a2e6c0d2.jpeg": [
@@ -569,6 +604,95 @@
       "src": "assets/images/responsive/image_a2e6c0d2-1600w.jpg",
       "w": 1200,
       "bytes": 208798
+    }
+  ],
+  "assets/images/dsc03918-2.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03918-2-800w.jpg",
+      "w": 800,
+      "bytes": 160947
+    },
+    {
+      "src": "assets/images/responsive/dsc03918-2-1600w.jpg",
+      "w": 1600,
+      "bytes": 576180
+    }
+  ],
+  "assets/images/dsc03918.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03918-800w.jpg",
+      "w": 800,
+      "bytes": 165175
+    },
+    {
+      "src": "assets/images/responsive/dsc03918-1600w.jpg",
+      "w": 1600,
+      "bytes": 595456
+    }
+  ],
+  "assets/images/dsc03924.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03924-800w.jpg",
+      "w": 800,
+      "bytes": 154456
+    },
+    {
+      "src": "assets/images/responsive/dsc03924-1600w.jpg",
+      "w": 1600,
+      "bytes": 585383
+    }
+  ],
+  "assets/images/dsc03952-edit-2.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03952-edit-2-800w.jpg",
+      "w": 640,
+      "bytes": 151496
+    },
+    {
+      "src": "assets/images/responsive/dsc03952-edit-2-1600w.jpg",
+      "w": 1280,
+      "bytes": 782050
+    }
+  ],
+  "assets/images/dsc03891-edit.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03891-edit-800w.jpg",
+      "w": 639,
+      "bytes": 218742
+    },
+    {
+      "src": "assets/images/responsive/dsc03891-edit-1600w.jpg",
+      "w": 1279,
+      "bytes": 767326
+    }
+  ],
+  "assets/images/dsc03907.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03907-800w.jpg",
+      "w": 640,
+      "bytes": 174728
+    },
+    {
+      "src": "assets/images/responsive/dsc03907-1600w.jpg",
+      "w": 1280,
+      "bytes": 653509
+    },
+    {
+      "src": "assets/images/responsive/dsc03907-2400w.jpg",
+      "w": 1600,
+      "bytes": 1068833
+    }
+  ],
+  "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png": [
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-png-800w.jpg",
+      "w": 800,
+      "bytes": 151717
+    },
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-png-1600w.jpg",
+      "w": 1600,
+      "bytes": 499767
     }
   ]
 }

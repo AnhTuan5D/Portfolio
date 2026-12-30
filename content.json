@@ -93,7 +93,10 @@
         },
         {
           "src": "assets/images/dsc06341-bearbeitet.jpg",
-          "format": "original"
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "37% 61%",
+          "zoomScale": 1.56
         },
         {
           "src": "assets/images/dsc04980-bearbeitet.jpg",
@@ -125,15 +128,24 @@
         },
         {
           "src": "assets/images/dsc04904-bearbeitet.jpg",
-          "format": "original"
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "44% 18%",
+          "zoomScale": 1.47
         },
         {
           "src": "assets/images/dsc04987-bearbeitet.jpg",
-          "format": "original"
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "67% 66%",
+          "zoomScale": 1.39
         },
         {
           "src": "assets/images/dsc05017-bearbeitet.jpg",
-          "format": "original"
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "13% 40%",
+          "zoomScale": 1.61
         }
       ],
       "about": [
@@ -209,50 +221,72 @@
         "Foto"
       ],
       "year": "2026",
-      "client": "Studienkollektion",
+      "client": "Charlyn",
       "role": "Art Direction, Location & Shooting",
-      "intro": "Franz Kafkas „Der Prozess“, übersetzt in Mode und Bildr.",
+      "intro": "Franz Kafkas „Der Prozess“ übersetzt in Mode und Bild",
       "heroImage": "assets/images/fashion-editorial-1.jpg",
       "detailHeroImage": "assets/images/kafkaesk-04.jpg",
-      "detailObjectPosition": "50% 90%",
+      "detailObjectPosition": "50% 68%",
       "hoverImage": "assets/images/kafkaesk-01.jpg",
       "objectPosition": "center 22%",
       "gallery": [
         {
           "src": "assets/images/kafkaesk-01.jpg",
-          "format": "portrait"
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "56% 46%",
+          "zoomScale": 1.45
         },
         {
           "src": "assets/images/kafkaesk-02.jpg",
-          "format": "portrait"
-        },
-        {
-          "src": "assets/images/kafkaesk-05.jpg",
-          "format": "portrait"
-        },
-        {
-          "src": "assets/images/fashion-editorial-2.jpg",
-          "format": "portrait"
-        },
-        {
-          "src": "assets/images/fashion-editorial-1.jpg",
           "format": "original"
         },
         {
+          "src": "assets/images/kafkaesk-05.jpg",
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "85% 35%",
+          "zoomScale": 1.52
+        },
+        {
+          "src": "assets/images/fashion-editorial-2.jpg",
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "25% 8%",
+          "zoomScale": 1.51
+        },
+        {
+          "src": "assets/images/fashion-editorial-1.jpg",
+          "format": "original",
+          "objectPosition": "33% 35%",
+          "zoomPosition": "36% 18%",
+          "zoomScale": 1.4
+        },
+        {
           "src": "assets/images/kafkaesk-07.jpg",
-          "format": "wide"
+          "format": "original",
+          "objectPosition": "50% 22%",
+          "zoomPosition": "67% 31%",
+          "zoomScale": 1.33,
+          "solo": true
         },
         {
           "src": "assets/images/kafkaesk-03.jpg",
-          "format": "square"
+          "format": "portrait",
+          "objectPosition": "53% 61%",
+          "zoomPosition": "57% 57%",
+          "zoomScale": 1.55
         },
         {
           "src": "assets/images/kafkaesk-06.jpg",
-          "format": "portrait"
+          "format": "portrait",
+          "objectPosition": "59% 45%",
+          "zoomPosition": "69% 24%",
+          "zoomScale": 1.15
         }
       ],
       "about": [
-        "Eine Modedesignerin übersetzte Franz Kafkas Roman „Der Prozess“ in ihre Studienkollektion. Auf dieser Vorlage habe ich Location, Konzept und Shooting geplant, geleitet und fotografiert.",
+        "Modedesignerin Charlyn übersetzte Franz Kafkas Roman „Der Prozess“ in ihre Studienkollektion. Auf dieser Vorlage habe ich Location, Konzept und Shooting geplant, geleitet und fotografiert.",
         "Der hölzerne Hörsaal bringt die Anspannung eines Tribunals in jedes Bild. Gekippte Kamerawinkel im Stil des Dutch Angle, hartes Fensterlicht und tiefe Schatten greifen die Enge der Kollektion auf."
       ],
       "parallax": {
@@ -355,12 +389,7 @@
       "isVerticalVideo": true,
       "badge": "RECAP · 30S",
       "objectPosition": "center center",
-      "gallery": [
-        {
-          "src": "assets/images/feel-festival-1.jpg",
-          "format": "portrait"
-        }
-      ],
+      "gallery": [],
       "about": [
         "Für das Bonner Kollektiv va:gn (Kulturkraft Bonn e.V.) habe ich am Bergheider See das Recap zur selbst gebauten Motel54-Stage gedreht.",
         "Im Fokus standen die Bühne selbst und die Artists an den Decks, darunter Sachsentrance. Kamera, Schnitt und Color Grading entstanden komplett in DaVinci Resolve."
@@ -380,7 +409,9 @@
         "zoom": "auto",
         "focusBlur": 0.15,
         "focusBlurOn": "hover"
-      }
+      },
+      "detailObjectPosition": "50% 24%",
+      "detailHeroImage": "assets/videos/title-hauptbild-portfolio.mp4"
     },
     {
       "id": "green-juice",
@@ -551,7 +582,7 @@
       "client": "Rivopump",
       "role": "Projektleitung",
       "intro": "1.000 Plakate im Raum Köln für das Social Start-up Rivopump.",
-      "heroImage": "assets/images/rivopump-wave-gro--plakat-2.png",
+      "heroImage": "assets/images/dsc03918.jpg",
       "objectPosition": "center center",
       "gallery": [
         {
@@ -559,7 +590,19 @@
           "format": "original"
         },
         {
-          "src": "assets/images/crowedfunding-2026-final.svg",
+          "src": "assets/images/dsc03918-2.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc03952-edit-2.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/dsc03907.jpg",
+          "format": "original"
+        },
+        {
+          "src": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
           "format": "original"
         }
       ],
@@ -567,12 +610,12 @@
         "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
         "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
       ],
-      "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
-      "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
+      "detailHeroImage": "assets/images/dsc03907.jpg",
+      "hoverImage": "assets/images/dsc03924.jpg",
       "parallax": {
         "renderer": "auto",
         "model": "depth-anything",
-        "resolution": 518,
+        "resolution": 1022,
         "strength": 0.02,
         "smoothing": 650,
         "trigger": "auto",
@@ -586,7 +629,18 @@
         "focusBlurOn": "hover"
       },
       "urlLabel": "",
-      "url": ""
+      "url": "",
+      "autoParallax": true,
+      "parallaxDepthMaps": {
+        "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.depth.png",
+        "assets/images/rivopump-wave-gro--plakat-2.png": "assets/images/rivopump-wave-gro--plakat-2.depth.png",
+        "assets/images/dsc03918-2.jpg": "assets/images/dsc03918-2.depth.png",
+        "assets/images/dsc03952-edit-2.jpg": "assets/images/dsc03952-edit-2.depth.png",
+        "assets/images/dsc03907.jpg": "assets/images/dsc03907.depth.png",
+        "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.depth.png",
+        "assets/images/dsc03918.jpg": "assets/images/dsc03918.depth.png"
+      },
+      "detailObjectPosition": "50% 34%"
     },
     {
       "id": "enactus-koeln",
@@ -652,7 +706,9 @@
       "gallery": [
         {
           "src": "assets/images/crowedfunding-2026-final.svg",
-          "format": "original"
+          "format": "original",
+          "objectPosition": "50% 50%",
+          "zoomPosition": "50% 50%"
         }
       ],
       "about": [

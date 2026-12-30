@@ -1162,6 +1162,7 @@ body[data-page="project"] .statement-band {
 }
 
 .project-hero-media img,
+.project-hero-media video.project-hero-inline-video,
 .project-hero-media img-auto-parallax {
   display: block;
   width: 100%;
@@ -1336,6 +1337,7 @@ img-auto-parallax[data-state="ready"]::part(img) {
   max-width: 440px;
   aspect-ratio: 9 / 16;
   max-height: 85vh;
+  justify-self: center;
   background: #000000;
   overflow: hidden;
 }
@@ -1502,44 +1504,65 @@ img-auto-parallax[data-state="ready"]::part(img) {
 }
 
 .project-gallery-band {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  --gallery-max-h: min(82vh, 900px);
+  display: flex;
+  flex-direction: column;
   gap: var(--grid-gap);
-  align-items: start;
+  width: 100%;
   padding-bottom: clamp(48px, 6.5vw, 88px);
+}
+
+.gallery-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--grid-gap);
+  width: 100%;
+  align-items: stretch;
+}
+
+.gallery-row--single-portrait {
+  justify-content: center;
 }
 
 .gallery-nudge-frame {
   position: relative;
+  min-width: 0;
   width: 100%;
   overflow: hidden;
   background: var(--surface);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--r, 4 / 3);
+  max-height: var(--gallery-max-h);
 }
 
-.gallery-nudge-frame.gallery-square {
-  aspect-ratio: 1 / 1;
+.gallery-nudge-frame .nudge-parallax-track {
+  top: -14px;
+  bottom: -14px;
 }
 
-.gallery-nudge-frame.gallery-portrait {
-  aspect-ratio: 4 / 5;
+.gallery-nudge-frame .nudge-parallax-track > img {
+  transform-origin: var(--std-origin, 50% 50%);
+  transform: scale(var(--std-scale, 1));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform-origin 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.gallery-nudge-frame.gallery-landscape {
-  aspect-ratio: 3 / 2;
+@media (hover: hover) and (pointer: fine) {
+  .gallery-nudge-frame:hover .nudge-parallax-track > img {
+    transform-origin: var(--zoom-origin, var(--std-origin, 50% 50%));
+    transform: scale(var(--hover-scale, 1.04));
+  }
 }
 
-.gallery-nudge-frame.gallery-wide {
-  grid-column: 1 / -1;
-  aspect-ratio: 3 / 2;
+.gallery-row--solo .gallery-nudge-frame {
+  flex: 1 1 100%;
 }
 
-.gallery-nudge-frame.gallery-original {
-  aspect-ratio: auto;
-  background: transparent;
+.gallery-row--single-portrait .gallery-nudge-frame {
+  flex: 0 1 auto;
+  width: min(100%, calc(var(--gallery-max-h) * var(--r, 0.75)));
 }
 
-.gallery-nudge-frame > img {
+.gallery-nudge-frame > img,
+.gallery-nudge-frame > img-auto-parallax {
   display: block;
   width: 100%;
   height: 100%;
@@ -1547,84 +1570,11 @@ img-auto-parallax[data-state="ready"]::part(img) {
   object-position: center 22%;
 }
 
-.gallery-nudge-frame.gallery-original > img {
-  height: auto;
-  object-fit: contain;
+.gallery-nudge-frame.gallery-landscape > img,
+.gallery-nudge-frame.gallery-wide > img,
+.gallery-nudge-frame.gallery-landscape > img-auto-parallax,
+.gallery-nudge-frame.gallery-wide > img-auto-parallax {
   object-position: center center;
-}
-
-.project-gallery-band > img,
-.project-gallery-band > img-auto-parallax {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 22%;
-}
-
-.project-gallery-band > img.gallery-square,
-.project-gallery-band > img-auto-parallax.gallery-square {
-  aspect-ratio: 1 / 1;
-}
-
-.project-gallery-band > img.gallery-portrait,
-.project-gallery-band > img-auto-parallax.gallery-portrait {
-  aspect-ratio: 4 / 5;
-}
-
-.project-gallery-band > img.gallery-original,
-.project-gallery-band > img-auto-parallax.gallery-original {
-  aspect-ratio: auto;
-  height: auto;
-  width: 100%;
-  object-fit: contain;
-  object-position: center center;
-}
-
-.project-gallery-band > img.gallery-landscape,
-.project-gallery-band > img-auto-parallax.gallery-landscape {
-  aspect-ratio: 3 / 2;
-  object-position: center center;
-}
-
-.project-gallery-band > img.gallery-wide,
-.project-gallery-band > img-auto-parallax.gallery-wide {
-  grid-column: 1 / -1;
-  aspect-ratio: 3 / 2;
-  object-position: center center;
-}
-
-@media (min-width: 1200px) {
-  .project-gallery-band > img,
-  .project-gallery-band > img-auto-parallax,
-  .gallery-nudge-frame {
-    max-height: min(64vh, 680px);
-  }
-}
-
-@media (min-width: 1440px) {
-  .project-gallery-band {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .project-gallery-band > img:not(.gallery-original),
-  .project-gallery-band > img-auto-parallax:not(.gallery-original),
-  .gallery-nudge-frame:not(.gallery-original) {
-    aspect-ratio: auto;
-    height: clamp(340px, 54vh, 600px);
-  }
-
-  .project-gallery-band > img.gallery-portrait,
-  .project-gallery-band > img-auto-parallax.gallery-portrait,
-  .gallery-nudge-frame.gallery-portrait {
-    height: clamp(380px, 60vh, 660px);
-  }
-
-  .project-gallery-band > img.gallery-wide,
-  .project-gallery-band > img-auto-parallax.gallery-wide,
-  .gallery-nudge-frame.gallery-wide {
-    grid-column: span 2;
-  }
 }
 
 /* =========================================
@@ -1956,10 +1906,23 @@ img-auto-parallax[data-state="ready"]::part(img) {
   .works-grid-all,
   .about-statement-wrap,
   .project-about-band,
-  .project-vertical-split,
-  .project-gallery-band {
+  .project-vertical-split {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .project-gallery-band,
+  .gallery-row {
+    flex-direction: column;
+    max-width: none;
+    gap: 20px;
+  }
+
+  .gallery-nudge-frame {
+    flex: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 78vh;
   }
 
   .about-grid {
@@ -2196,7 +2159,7 @@ body.is-mobile-menu-open {
   pointer-events: none;
 }
 
-/* 2C. DESKTOP HERO INTRO LANDING FRAME (>= 1200px, 1920px capped, GPU-composited) */
+/* 2C. DESKTOP & TABLET HERO INTRO LANDING FRAME (>= 810px, 1920px capped, GPU-composited) */
 .hero-intro-backdrop {
   position: fixed;
   inset: 0;
@@ -2291,7 +2254,7 @@ body.is-mobile-menu-open {
   pointer-events: none;
 }
 
-@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 810px) and (prefers-reduced-motion: no-preference) {
   html.has-hero-intro .hero-intro-spacer {
     height: clamp(260px, 34vh, 320px);
   }
@@ -2367,7 +2330,7 @@ body.is-mobile-menu-open {
   }
 }
 
-@media (max-width: 1199.98px), (prefers-reduced-motion: reduce) {
+@media (max-width: 809.98px), (prefers-reduced-motion: reduce) {
   .hero-intro-backdrop,
   .hero-intro-statement,
   .hero-intro-media,

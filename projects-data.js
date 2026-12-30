@@ -94,7 +94,10 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "src": "assets/images/dsc06341-bearbeitet.jpg",
-        "format": "original"
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "37% 61%",
+        "zoomScale": 1.56
       },
       {
         "src": "assets/images/dsc04980-bearbeitet.jpg",
@@ -126,15 +129,24 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         "src": "assets/images/dsc04904-bearbeitet.jpg",
-        "format": "original"
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "44% 18%",
+        "zoomScale": 1.47
       },
       {
         "src": "assets/images/dsc04987-bearbeitet.jpg",
-        "format": "original"
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "67% 66%",
+        "zoomScale": 1.39
       },
       {
         "src": "assets/images/dsc05017-bearbeitet.jpg",
-        "format": "original"
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "13% 40%",
+        "zoomScale": 1.61
       }
     ],
     "about": [
@@ -210,50 +222,72 @@ window.PORTFOLIO_PROJECTS = [
       "Foto"
     ],
     "year": "2026",
-    "client": "Studienkollektion",
+    "client": "Charlyn",
     "role": "Art Direction, Location & Shooting",
-    "intro": "Franz Kafkas „Der Prozess“, übersetzt in Mode und Bildr.",
+    "intro": "Franz Kafkas „Der Prozess“ übersetzt in Mode und Bild",
     "heroImage": "assets/images/fashion-editorial-1.jpg",
     "detailHeroImage": "assets/images/kafkaesk-04.jpg",
-    "detailObjectPosition": "50% 90%",
+    "detailObjectPosition": "50% 68%",
     "hoverImage": "assets/images/kafkaesk-01.jpg",
     "objectPosition": "center 22%",
     "gallery": [
       {
         "src": "assets/images/kafkaesk-01.jpg",
-        "format": "portrait"
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "56% 46%",
+        "zoomScale": 1.45
       },
       {
         "src": "assets/images/kafkaesk-02.jpg",
-        "format": "portrait"
-      },
-      {
-        "src": "assets/images/kafkaesk-05.jpg",
-        "format": "portrait"
-      },
-      {
-        "src": "assets/images/fashion-editorial-2.jpg",
-        "format": "portrait"
-      },
-      {
-        "src": "assets/images/fashion-editorial-1.jpg",
         "format": "original"
       },
       {
+        "src": "assets/images/kafkaesk-05.jpg",
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "85% 35%",
+        "zoomScale": 1.52
+      },
+      {
+        "src": "assets/images/fashion-editorial-2.jpg",
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "25% 8%",
+        "zoomScale": 1.51
+      },
+      {
+        "src": "assets/images/fashion-editorial-1.jpg",
+        "format": "original",
+        "objectPosition": "33% 35%",
+        "zoomPosition": "36% 18%",
+        "zoomScale": 1.4
+      },
+      {
         "src": "assets/images/kafkaesk-07.jpg",
-        "format": "wide"
+        "format": "original",
+        "objectPosition": "50% 22%",
+        "zoomPosition": "67% 31%",
+        "zoomScale": 1.33,
+        "solo": true
       },
       {
         "src": "assets/images/kafkaesk-03.jpg",
-        "format": "square"
+        "format": "portrait",
+        "objectPosition": "53% 61%",
+        "zoomPosition": "57% 57%",
+        "zoomScale": 1.55
       },
       {
         "src": "assets/images/kafkaesk-06.jpg",
-        "format": "portrait"
+        "format": "portrait",
+        "objectPosition": "59% 45%",
+        "zoomPosition": "69% 24%",
+        "zoomScale": 1.15
       }
     ],
     "about": [
-      "Eine Modedesignerin übersetzte Franz Kafkas Roman „Der Prozess“ in ihre Studienkollektion. Auf dieser Vorlage habe ich Location, Konzept und Shooting geplant, geleitet und fotografiert.",
+      "Modedesignerin Charlyn übersetzte Franz Kafkas Roman „Der Prozess“ in ihre Studienkollektion. Auf dieser Vorlage habe ich Location, Konzept und Shooting geplant, geleitet und fotografiert.",
       "Der hölzerne Hörsaal bringt die Anspannung eines Tribunals in jedes Bild. Gekippte Kamerawinkel im Stil des Dutch Angle, hartes Fensterlicht und tiefe Schatten greifen die Enge der Kollektion auf."
     ],
     "parallax": {
@@ -356,12 +390,7 @@ window.PORTFOLIO_PROJECTS = [
     "isVerticalVideo": true,
     "badge": "RECAP · 30S",
     "objectPosition": "center center",
-    "gallery": [
-      {
-        "src": "assets/images/feel-festival-1.jpg",
-        "format": "portrait"
-      }
-    ],
+    "gallery": [],
     "about": [
       "Für das Bonner Kollektiv va:gn (Kulturkraft Bonn e.V.) habe ich am Bergheider See das Recap zur selbst gebauten Motel54-Stage gedreht.",
       "Im Fokus standen die Bühne selbst und die Artists an den Decks, darunter Sachsentrance. Kamera, Schnitt und Color Grading entstanden komplett in DaVinci Resolve."
@@ -381,7 +410,9 @@ window.PORTFOLIO_PROJECTS = [
       "zoom": "auto",
       "focusBlur": 0.15,
       "focusBlurOn": "hover"
-    }
+    },
+    "detailObjectPosition": "50% 24%",
+    "detailHeroImage": "assets/videos/title-hauptbild-portfolio.mp4"
   },
   {
     "id": "green-juice",
@@ -552,7 +583,7 @@ window.PORTFOLIO_PROJECTS = [
     "client": "Rivopump",
     "role": "Projektleitung",
     "intro": "1.000 Plakate im Raum Köln für das Social Start-up Rivopump.",
-    "heroImage": "assets/images/rivopump-wave-gro--plakat-2.png",
+    "heroImage": "assets/images/dsc03918.jpg",
     "objectPosition": "center center",
     "gallery": [
       {
@@ -560,7 +591,19 @@ window.PORTFOLIO_PROJECTS = [
         "format": "original"
       },
       {
-        "src": "assets/images/crowedfunding-2026-final.svg",
+        "src": "assets/images/dsc03918-2.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc03952-edit-2.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/dsc03907.jpg",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png",
         "format": "original"
       }
     ],
@@ -568,12 +611,12 @@ window.PORTFOLIO_PROJECTS = [
       "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
       "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
     ],
-    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
-    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
+    "detailHeroImage": "assets/images/dsc03907.jpg",
+    "hoverImage": "assets/images/dsc03924.jpg",
     "parallax": {
       "renderer": "auto",
       "model": "depth-anything",
-      "resolution": 518,
+      "resolution": 1022,
       "strength": 0.02,
       "smoothing": 650,
       "trigger": "auto",
@@ -587,7 +630,18 @@ window.PORTFOLIO_PROJECTS = [
       "focusBlurOn": "hover"
     },
     "urlLabel": "",
-    "url": ""
+    "url": "",
+    "autoParallax": true,
+    "parallaxDepthMaps": {
+      "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.depth.png",
+      "assets/images/rivopump-wave-gro--plakat-2.png": "assets/images/rivopump-wave-gro--plakat-2.depth.png",
+      "assets/images/dsc03918-2.jpg": "assets/images/dsc03918-2.depth.png",
+      "assets/images/dsc03952-edit-2.jpg": "assets/images/dsc03952-edit-2.depth.png",
+      "assets/images/dsc03907.jpg": "assets/images/dsc03907.depth.png",
+      "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.depth.png",
+      "assets/images/dsc03918.jpg": "assets/images/dsc03918.depth.png"
+    },
+    "detailObjectPosition": "50% 34%"
   },
   {
     "id": "enactus-koeln",
@@ -653,7 +707,9 @@ window.PORTFOLIO_PROJECTS = [
     "gallery": [
       {
         "src": "assets/images/crowedfunding-2026-final.svg",
-        "format": "original"
+        "format": "original",
+        "objectPosition": "50% 50%",
+        "zoomPosition": "50% 50%"
       }
     ],
     "about": [
@@ -847,6 +903,11 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/178--darina-kirmes-x-atd-1600w.jpg",
       "w": 1066,
       "bytes": 383086
+    },
+    {
+      "src": "assets/images/responsive/178--darina-kirmes-x-atd-2400w.jpg",
+      "w": 1333,
+      "bytes": 588478
     }
   ],
   "assets/images/1798330452344.jpg": [
@@ -1007,13 +1068,23 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/paper_edit_active-1600w.jpg",
       "w": 1600,
       "bytes": 227492
+    },
+    {
+      "src": "assets/images/responsive/paper_edit_active-png-2400w.jpg",
+      "w": 2400,
+      "bytes": 390573
     }
   ],
   "assets/images/rivopump-wave-gro--plakat-2.png": [
     {
-      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-800w.jpg",
-      "w": 566,
-      "bytes": 185273
+      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-png-800w.jpg",
+      "w": 565,
+      "bytes": 176852
+    },
+    {
+      "src": "assets/images/responsive/rivopump-wave-gro--plakat-2-png-1600w.jpg",
+      "w": 1131,
+      "bytes": 511342
     }
   ],
   "assets/images/water-3.png": [
@@ -1083,6 +1154,11 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/dsc09440-1600w.jpg",
       "w": 1164,
       "bytes": 297723
+    },
+    {
+      "src": "assets/images/responsive/dsc09440-2400w.jpg",
+      "w": 1455,
+      "bytes": 480018
     }
   ],
   "assets/images/dsc09443.jpg": [
@@ -1203,6 +1279,11 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/dsc05937-bearbeitet-1600w.jpg",
       "w": 1600,
       "bytes": 314537
+    },
+    {
+      "src": "assets/images/responsive/dsc05937-bearbeitet-2400w.jpg",
+      "w": 2000,
+      "bytes": 493865
     }
   ],
   "assets/images/dsc06455-bearbeitet.jpg": [
@@ -1359,6 +1440,11 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/202606266302-1600w.jpg",
       "w": 1600,
       "bytes": 442786
+    },
+    {
+      "src": "assets/images/responsive/202606266302-2400w.jpg",
+      "w": 2000,
+      "bytes": 692066
     }
   ],
   "assets/images/gemini_generated_image_a7877036.jpeg": [
@@ -1371,6 +1457,11 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/gemini_generated_image_a7877036-1600w.jpg",
       "w": 1600,
       "bytes": 320138
+    },
+    {
+      "src": "assets/images/responsive/gemini_generated_image_a7877036-2400w.jpg",
+      "w": 2000,
+      "bytes": 491749
     }
   ],
   "assets/images/image_a2e6c0d2.jpeg": [
@@ -1384,7 +1475,104 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "w": 1200,
       "bytes": 208798
     }
+  ],
+  "assets/images/dsc03918-2.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03918-2-800w.jpg",
+      "w": 800,
+      "bytes": 160947
+    },
+    {
+      "src": "assets/images/responsive/dsc03918-2-1600w.jpg",
+      "w": 1600,
+      "bytes": 576180
+    }
+  ],
+  "assets/images/dsc03918.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03918-800w.jpg",
+      "w": 800,
+      "bytes": 165175
+    },
+    {
+      "src": "assets/images/responsive/dsc03918-1600w.jpg",
+      "w": 1600,
+      "bytes": 595456
+    }
+  ],
+  "assets/images/dsc03924.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03924-800w.jpg",
+      "w": 800,
+      "bytes": 154456
+    },
+    {
+      "src": "assets/images/responsive/dsc03924-1600w.jpg",
+      "w": 1600,
+      "bytes": 585383
+    }
+  ],
+  "assets/images/dsc03952-edit-2.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03952-edit-2-800w.jpg",
+      "w": 640,
+      "bytes": 151496
+    },
+    {
+      "src": "assets/images/responsive/dsc03952-edit-2-1600w.jpg",
+      "w": 1280,
+      "bytes": 782050
+    }
+  ],
+  "assets/images/dsc03891-edit.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03891-edit-800w.jpg",
+      "w": 639,
+      "bytes": 218742
+    },
+    {
+      "src": "assets/images/responsive/dsc03891-edit-1600w.jpg",
+      "w": 1279,
+      "bytes": 767326
+    }
+  ],
+  "assets/images/dsc03907.jpg": [
+    {
+      "src": "assets/images/responsive/dsc03907-800w.jpg",
+      "w": 640,
+      "bytes": 174728
+    },
+    {
+      "src": "assets/images/responsive/dsc03907-1600w.jpg",
+      "w": 1280,
+      "bytes": 653509
+    },
+    {
+      "src": "assets/images/responsive/dsc03907-2400w.jpg",
+      "w": 1600,
+      "bytes": 1068833
+    }
+  ],
+  "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.png": [
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-png-800w.jpg",
+      "w": 800,
+      "bytes": 151717
+    },
+    {
+      "src": "assets/images/responsive/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1-png-1600w.jpg",
+      "w": 1600,
+      "bytes": 499767
+    }
   ]
 };
 
-window.PORTFOLIO_VIDEO_VARIANTS = {};
+window.PORTFOLIO_VIDEO_VARIANTS = {
+  "assets/videos/title-hauptbild-portfolio.mp4": [
+    {
+      "src": "assets/videos/responsive/title-hauptbild-portfolio-720w.mp4",
+      "w": 720,
+      "bytes": 592894
+    }
+  ]
+};

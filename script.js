@@ -40,18 +40,18 @@
     return /^(https?:\/\/|mailto:|#|\/(?!\/)|\.\.?\/)/i.test(s) || (/^[^:\s]*([/?#]|$)/.test(s) && s !== "" && !s.startsWith("//")) ? s : "#";
   }
 
-  function srcsetValue(src) {
+  function srcsetValue(src, allowSolo2400 = false) {
     const list = mediaVariants[src];
     if (!Array.isArray(list) || !list.length) return "";
-    const parts = list.map((v) => `${v.src} ${v.w}w`);
-    const maxW = list.reduce((acc, v) => Math.max(acc, Number(v.w) || 0), 0);
-    // Always include original image so HiDPI displays are never capped below original resolution
-    parts.push(`${src} ${Math.max(maxW + 400, 1600)}w`);
-    return parts.join(", ");
+    const filtered = allowSolo2400
+      ? list
+      : list.filter((v) => !/-2400w\./.test(String(v.src || "")));
+    if (!filtered.length) return "";
+    return filtered.map((v) => `${v.src} ${v.w}w`).join(", ");
   }
 
-  function srcsetAttrs(src, sizes) {
-    const set = srcsetValue(src);
+  function srcsetAttrs(src, sizes, allowSolo2400 = false) {
+    const set = srcsetValue(src, allowSolo2400);
     if (!set) return "";
     return ` srcset="${escapeHtml(set)}" sizes="${escapeHtml(sizes)}"`;
   }
@@ -910,8 +910,11 @@
         return `<img-auto-parallax src="${safeSrc}" src-depth="${escapeHtml(depthSrc)}" alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} renderer="${escapeHtml(parallaxCfg.renderer)}" strength="${escapeHtml(parallaxCfg.strength)}" smoothing="${escapeHtml(parallaxCfg.smoothing)}" trigger="${escapeHtml(parallaxCfg.trigger)}" trigger-target="${escapeHtml(parallaxCfg.triggerTarget)}" idle="${escapeHtml(parallaxCfg.idle)}" multiplier="${escapeHtml(mult)}" focus-depth="${escapeHtml(parallaxCfg.focusDepth)}" zoom="${escapeHtml(parallaxCfg.zoom)}" focus-blur="${escapeHtml(parallaxCfg.focusBlur)}" focus-blur-on="${escapeHtml(parallaxCfg.focusBlurOn)}"></img-auto-parallax>`;
       }
 
-      // Helper to render the hero image (supports detailRatio + local 3D Auto-Parallax)
+      // Helper to render the hero media (supports video autoplay muted, detailRatio + local 3D Auto-Parallax)
       function renderHeroImageHtml(src, pos) {
+        if (/\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(src)) {
+          return `<video class="project-hero-inline-video" src="${escapeHtml(src)}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" style="object-position: ${escapeHtml(pos)};"></video>`;
+        }
         if (useAutoParallax && depthMaps[src]) {
           return `
             <div class="parallax-hero-stage">
@@ -919,7 +922,7 @@
             </div>
           `;
         }
-        return `<img src="${escapeHtml(src)}"${srcsetAttrs(src, "100vw")} alt="${escapeHtml(current.title)}" fetchpriority="high" decoding="async" style="object-position: ${escapeHtml(pos)};" />`;
+        return `<img src="${escapeHtml(src)}"${srcsetAttrs(src, "100vw", true)} alt="${escapeHtml(current.title)}" fetchpriority="high" decoding="async" style="object-position: ${escapeHtml(pos)};" />`;
       }
 
       function applyOriginalHeroAspect(src) {
@@ -990,39 +993,179 @@
         }
       }
 
-      // Editorial Gallery (supports string or {src, format: "portrait"|"wide"})
+      // Editorial Gallery: full-width chronological rows
+      // - CMS solo (item.solo or format === "wide"): 1 full-width row
+      // - Landscape (r >= 1.15): up to 2 per row (3 slots of 6)
+      // - Portrait/Square (r < 1.15): up to 3 per row on desktop >= 1200px (2 slots), up to 2 on tablet (3 slots)
       if (galleryEl) {
         const rawImgs = current.gallery || [];
+        const activeHeroSrc = (current.detailHeroImage || "").trim() || current.heroImage;
         const imgs = rawImgs.filter((item) => {
           const src = typeof item === "string" ? item : item.src;
-          return src !== current.heroImage || rawImgs.length > 1;
+          return src !== activeHeroSrc || rawImgs.length > 1;
         });
         if (imgs.length) {
-          galleryEl.innerHTML = imgs
-            .map((item, i) => {
-              const src = typeof item === "string" ? item : item.src;
-              const fmt = typeof item === "string" ? "" : item.format || "";
-              const clsMap = {
-                wide: "gallery-wide",
-                portrait: "gallery-portrait",
-                original: "gallery-original",
-                landscape: "gallery-landscape",
-                square: "gallery-square"
-              };
-              const cls = clsMap[fmt] || "";
-              if (useAutoParallax && depthMaps[src]) {
-                return renderParallaxImg(src, `${current.title} Bild ${i + 1}`, cls, "", true);
+          const fallbackRatio = { wide: 1.5, landscape: 1.5, square: 1.0, portrait: 0.75 };
+          const clsMap = {
+            wide: "gallery-wide",
+            portrait: "gallery-portrait",
+            original: "gallery-original",
+            landscape: "gallery-landscape",
+            square: "gallery-square"
+          };
+
+          function estimateRatio(src, fmt) {
+            if (fmt === "wide" || fmt === "landscape") return 1.5;
+            if (fmt === "square") return 1.0;
+            const list = mediaVariants[src];
+            if (Array.isArray(list) && list.length && list[0].w) {
+              const m = String(list[0].src || "").match(/-(\d+)w\./);
+              const cap = m ? Number(m[1]) : 800;
+              if (cap > 0 && list[0].w < cap) {
+                return list[0].w / cap;
               }
-              const gallerySizes = cls === "gallery-wide"
-                ? "(max-width: 809px) 100vw, (max-width: 1439px) 100vw, 67vw"
-                : "(max-width: 809px) 100vw, (max-width: 1439px) 50vw, 33vw";
-              const imgTag = `<img src="${escapeHtml(src)}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(current.title)} Bild ${i + 1}" loading="lazy" decoding="async" />`;
-              if (cls === "gallery-original") {
-                return `<div class="gallery-nudge-frame gallery-original" data-reveal>${imgTag}</div>`;
+            }
+            return fallbackRatio[fmt] || 1.33;
+          }
+
+          const frames = imgs.map((item, i) => {
+            const src = typeof item === "string" ? item : item.src;
+            const fmt = typeof item === "string" ? "" : item.format || "";
+            const isSolo = typeof item === "object" && item !== null ? Boolean(item.solo) || fmt === "wide" : false;
+            const objPos = typeof item === "object" && item !== null && item.objectPosition ? item.objectPosition : "";
+            const zoomPos = typeof item === "object" && item !== null && item.zoomPosition ? item.zoomPosition : objPos;
+            const stdScale = typeof item === "object" && item !== null && Number(item.stdScale) > 1 ? Number(item.stdScale) : 1;
+            const rawZoomScale = typeof item === "object" && item !== null && Number(item.zoomScale) > 1 ? Number(item.zoomScale) : 0;
+            const zoomScale = rawZoomScale > 1 ? rawZoomScale : Math.max(stdScale, 1.04);
+            const cropPos = zoomPos || objPos;
+            const cls = clsMap[fmt] || "";
+            const wrap = document.createElement("div");
+            wrap.className = `gallery-nudge-frame${cls ? ` ${cls}` : ""}`;
+            wrap.dataset.fmt = fmt;
+            wrap.dataset.solo = isSolo ? "1" : "0";
+            wrap.dataset.estR = estimateRatio(src, fmt).toFixed(4);
+            if (rawZoomScale > 1.01) wrap.dataset.cropLimit = rawZoomScale.toFixed(3);
+            wrap.setAttribute("data-reveal", "");
+
+            const posCss = [
+              cropPos ? `object-position: ${escapeHtml(cropPos)};` : "",
+              objPos ? `--std-origin: ${escapeHtml(objPos)};` : "",
+              zoomPos ? `--zoom-origin: ${escapeHtml(zoomPos)};` : "",
+              stdScale > 1 ? `--std-scale: ${stdScale.toFixed(2)};` : "",
+              `--hover-scale: ${zoomScale.toFixed(2)};`
+            ].filter(Boolean).join(" ");
+
+            if (useAutoParallax && depthMaps[src]) {
+              wrap.innerHTML = renderParallaxImg(src, `${current.title} Bild ${i + 1}`, cls, posCss, true);
+            } else {
+              const gallerySizes = isSolo
+                ? "100vw"
+                : "(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 40vw";
+              // Eager decode on project detail galleries prevents row reshuffling while scrolling
+              const styleAttr = posCss ? ` style="${posCss}"` : "";
+              const imgTag = `<img src="${escapeHtml(src)}"${srcsetAttrs(src, gallerySizes, isSolo)} alt="${escapeHtml(current.title)} Bild ${i + 1}" decoding="async"${styleAttr} />`;
+              wrap.innerHTML = `<div class="nudge-parallax-track">${imgTag}</div>`;
+            }
+            return wrap;
+          });
+
+          const desktopRowMQ = window.matchMedia("(min-width: 1200px)");
+          let layoutRaf = 0;
+          function layoutGalleryRows() {
+            layoutRaf = 0;
+            const portraitSlots = desktopRowMQ.matches ? 2 : 3;
+            const rows = [];
+            let curRow = null;
+
+            frames.forEach((frame) => {
+              const img = frame.querySelector("img");
+              const fmt = frame.dataset.fmt || "";
+              const isSolo = frame.dataset.solo === "1";
+              const natR = img && img.naturalWidth > 0 && img.naturalHeight > 0
+                ? img.naturalWidth / img.naturalHeight
+                : (parseFloat(frame.dataset.estR) || 0.8);
+              const r = Math.min(2.4, Math.max(0.5, natR));
+              frame.style.setProperty("--r", r.toFixed(4));
+              frame.classList.toggle("is-portrait", r < 0.99);
+
+              if (isSolo) {
+                curRow = null;
+                rows.push({ solo: true, items: [{ frame, r }] });
+                return;
               }
-              return `<div class="gallery-nudge-frame ${cls}" data-reveal><div class="nudge-parallax-track">${imgTag}</div></div>`;
-            })
-            .join("");
+
+              const isLandscape = fmt === "landscape" || r >= 1.15;
+              const slots = isLandscape ? 3 : portraitSlots;
+              if (!curRow || curRow.slots + slots > 6) {
+                curRow = { solo: false, slots, items: [{ frame, r }] };
+                rows.push(curRow);
+              } else {
+                curRow.slots += slots;
+                curRow.items.push({ frame, r });
+              }
+            });
+
+            const frag = document.createDocumentFragment();
+            rows.forEach((row) => {
+              const rowEl = document.createElement("div");
+              const isSinglePortrait = !row.solo && row.items.length === 1 && row.items[0].r < 1.15;
+              rowEl.className = row.solo
+                ? "gallery-row gallery-row--solo"
+                : isSinglePortrait
+                  ? "gallery-row gallery-row--single-portrait"
+                  : "gallery-row gallery-row--multi";
+              row.items.forEach(({ frame, r }) => {
+                frame.style.flex = row.items.length > 1 ? `${r.toFixed(4)} 1 0%` : "";
+                rowEl.appendChild(frame);
+              });
+              frag.appendChild(rowEl);
+            });
+
+            galleryEl.replaceChildren(frag);
+            applyCropLimits();
+            refreshNudgeParallax?.();
+          }
+
+          function applyCropLimits() {
+            frames.forEach((frame) => {
+              const limit = parseFloat(frame.dataset.cropLimit || "0");
+              frame.style.minHeight = "";
+              frame.style.maxHeight = "";
+              if (!(limit > 1.01)) return;
+              const r = parseFloat(frame.style.getPropertyValue("--r")) || 1;
+              const w = frame.clientWidth;
+              if (w < 40) return;
+              if (r >= 1) {
+                // Landscape: never crop shorter in height than the orange box height allows
+                const minH = Math.round(w / (r * limit));
+                frame.style.minHeight = `${minH}px`;
+                frame.style.maxHeight = `max(var(--gallery-max-h), ${minH}px)`;
+              } else {
+                // Portrait: never crop narrower in width than the orange box width allows
+                const maxH = Math.round((w * limit) / r);
+                frame.style.maxHeight = `min(var(--gallery-max-h), ${maxH}px)`;
+              }
+            });
+          }
+
+          function scheduleGalleryLayout() {
+            if (!layoutRaf) layoutRaf = requestAnimationFrame(layoutGalleryRows);
+          }
+
+          frames.forEach((frame) => {
+            const img = frame.querySelector("img");
+            if (img && !img.complete) {
+              img.addEventListener("load", scheduleGalleryLayout, { once: true });
+            }
+          });
+          if (desktopRowMQ.addEventListener) {
+            desktopRowMQ.addEventListener("change", scheduleGalleryLayout);
+          }
+          if ("ResizeObserver" in window) {
+            new ResizeObserver(() => applyCropLimits()).observe(galleryEl);
+          }
+
+          layoutGalleryRows();
         } else {
           galleryEl.style.display = "none";
         }
@@ -1926,8 +2069,7 @@
       return (
         page === "home" &&
         !prefersReducedMotion &&
-        !isCoarsePointer &&
-        window.innerWidth >= 1200 &&
+        window.innerWidth >= 810 &&
         (homeCurrentFilter === "preview" || homeCurrentFilter === "all") &&
         Boolean(heroIntroMedia && heroIntroStatement && hiSeg1 && hiSeg2)
       );
