@@ -169,20 +169,37 @@ window.PORTFOLIO_PROJECTS = [
       "renderer": "auto",
       "model": "depth-anything",
       "resolution": 518,
-      "strength": 0.02,
-      "smoothing": 650,
+      "strength": 0.046,
+      "smoothing": 975,
       "trigger": "auto",
       "triggerTarget": "self",
       "idle": "sway",
-      "multiplierX": 0.7,
-      "multiplierY": 0.7,
+      "multiplierX": 0.8,
+      "multiplierY": 0.8,
       "focusDepth": 0.5,
       "zoom": "auto",
       "focusBlur": 0.15,
       "focusBlurOn": "hover"
     },
     "detailHeroImage": "assets/images/dsc05937-bearbeitet.jpg",
-    "detailObjectPosition": "50% 48%"
+    "detailObjectPosition": "50% 48%",
+    "autoParallax": true,
+    "parallaxDepthMaps": {
+      "assets/images/dsc05937-bearbeitet.jpg": "assets/images/dsc05937-bearbeitet.depth.png",
+      "assets/images/wildive-1.jpg": "assets/images/wildive-1.depth.png",
+      "assets/images/dsc06455-bearbeitet.jpg": "assets/images/dsc06455-bearbeitet.depth.png",
+      "assets/images/dsc06341-bearbeitet.jpg": "assets/images/dsc06341-bearbeitet.depth.png",
+      "assets/images/dsc04980-bearbeitet.jpg": "assets/images/dsc04980-bearbeitet.depth.png",
+      "assets/images/dsc06418-bearbeitet.jpg": "assets/images/dsc06418-bearbeitet.depth.png",
+      "assets/images/dsc06479-bearbeitet.jpg": "assets/images/dsc06479-bearbeitet.depth.png",
+      "assets/images/dsc06523-bearbeitet-bearbeitet.jpg": "assets/images/dsc06523-bearbeitet-bearbeitet.depth.png",
+      "assets/images/dsc06541-bearbeitet.jpg": "assets/images/dsc06541-bearbeitet.depth.png",
+      "assets/images/dsc06564-bearbeitet.jpg": "assets/images/dsc06564-bearbeitet.depth.png",
+      "assets/images/dsc06604-bearbeitet.jpg": "assets/images/dsc06604-bearbeitet.depth.png",
+      "assets/images/dsc04904-bearbeitet.jpg": "assets/images/dsc04904-bearbeitet.depth.png",
+      "assets/images/dsc04987-bearbeitet.jpg": "assets/images/dsc04987-bearbeitet.depth.png",
+      "assets/images/dsc05017-bearbeitet.jpg": "assets/images/dsc05017-bearbeitet.depth.png"
+    }
   },
   {
     "id": "kafkaesk",
@@ -368,7 +385,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "green-juice",
-    "title": "Green Juice ",
+    "title": "Green Juice",
     "category": "Foto",
     "filters": [
       "Foto"
@@ -576,7 +593,7 @@ window.PORTFOLIO_PROJECTS = [
     }
   },
   {
-    "id": "rivopump-crowdfunding ",
+    "id": "rivopump-crowdfunding",
     "title": "Rivopump Crowdfunding",
     "category": "Marketing",
     "filters": [
@@ -683,8 +700,7 @@ window.PORTFOLIO_PROJECTS = [
     "client": "Enactus Köln",
     "role": "Marketing & Content Lead",
     "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
-    "heroImage": "assets/images/enactus-1.jpg",
-    "hoverImage": "assets/images/enactus-2.jpg",
+    "heroImage": "assets/images/202606266302.jpg",
     "objectPosition": "center center",
     "gallery": [
       {
@@ -1176,5 +1192,175 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "w": 1066,
       "bytes": 562363
     }
+  ],
+  "assets/images/dsc05937-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc05937-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 102796
+    },
+    {
+      "src": "assets/images/responsive/dsc05937-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 314537
+    }
+  ],
+  "assets/images/dsc06455-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06455-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 98352
+    },
+    {
+      "src": "assets/images/responsive/dsc06455-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 361213
+    }
+  ],
+  "assets/images/dsc06341-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06341-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 76152
+    },
+    {
+      "src": "assets/images/responsive/dsc06341-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 273326
+    }
+  ],
+  "assets/images/dsc04980-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc04980-bearbeitet-800w.jpg",
+      "w": 533,
+      "bytes": 111609
+    },
+    {
+      "src": "assets/images/responsive/dsc04980-bearbeitet-1600w.jpg",
+      "w": 1066,
+      "bytes": 413664
+    }
+  ],
+  "assets/images/dsc06418-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06418-bearbeitet-800w.jpg",
+      "w": 533,
+      "bytes": 89349
+    },
+    {
+      "src": "assets/images/responsive/dsc06418-bearbeitet-1600w.jpg",
+      "w": 1066,
+      "bytes": 325407
+    }
+  ],
+  "assets/images/dsc06479-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06479-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 102245
+    },
+    {
+      "src": "assets/images/responsive/dsc06479-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 383611
+    }
+  ],
+  "assets/images/dsc06523-bearbeitet-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06523-bearbeitet-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 121267
+    },
+    {
+      "src": "assets/images/responsive/dsc06523-bearbeitet-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 478400
+    }
+  ],
+  "assets/images/dsc06541-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06541-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 93640
+    },
+    {
+      "src": "assets/images/responsive/dsc06541-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 393140
+    }
+  ],
+  "assets/images/dsc06564-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06564-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 100842
+    },
+    {
+      "src": "assets/images/responsive/dsc06564-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 399288
+    }
+  ],
+  "assets/images/dsc06604-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc06604-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 110487
+    },
+    {
+      "src": "assets/images/responsive/dsc06604-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 402639
+    }
+  ],
+  "assets/images/dsc04904-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc04904-bearbeitet-800w.jpg",
+      "w": 800,
+      "bytes": 108906
+    },
+    {
+      "src": "assets/images/responsive/dsc04904-bearbeitet-1600w.jpg",
+      "w": 1600,
+      "bytes": 399308
+    }
+  ],
+  "assets/images/dsc04987-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc04987-bearbeitet-800w.jpg",
+      "w": 649,
+      "bytes": 103744
+    },
+    {
+      "src": "assets/images/responsive/dsc04987-bearbeitet-1600w.jpg",
+      "w": 1299,
+      "bytes": 449551
+    }
+  ],
+  "assets/images/dsc05017-bearbeitet.jpg": [
+    {
+      "src": "assets/images/responsive/dsc05017-bearbeitet-800w.jpg",
+      "w": 533,
+      "bytes": 113048
+    },
+    {
+      "src": "assets/images/responsive/dsc05017-bearbeitet-1600w.jpg",
+      "w": 1066,
+      "bytes": 413344
+    }
+  ],
+  "assets/images/202606266302.jpg": [
+    {
+      "src": "assets/images/responsive/202606266302-800w.jpg",
+      "w": 800,
+      "bytes": 141601
+    },
+    {
+      "src": "assets/images/responsive/202606266302-1600w.jpg",
+      "w": 1600,
+      "bytes": 442786
+    }
   ]
 };
+
+window.PORTFOLIO_VIDEO_VARIANTS = {};

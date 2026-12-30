@@ -168,20 +168,37 @@
         "renderer": "auto",
         "model": "depth-anything",
         "resolution": 518,
-        "strength": 0.02,
-        "smoothing": 650,
+        "strength": 0.046,
+        "smoothing": 975,
         "trigger": "auto",
         "triggerTarget": "self",
         "idle": "sway",
-        "multiplierX": 0.7,
-        "multiplierY": 0.7,
+        "multiplierX": 0.8,
+        "multiplierY": 0.8,
         "focusDepth": 0.5,
         "zoom": "auto",
         "focusBlur": 0.15,
         "focusBlurOn": "hover"
       },
       "detailHeroImage": "assets/images/dsc05937-bearbeitet.jpg",
-      "detailObjectPosition": "50% 48%"
+      "detailObjectPosition": "50% 48%",
+      "autoParallax": true,
+      "parallaxDepthMaps": {
+        "assets/images/dsc05937-bearbeitet.jpg": "assets/images/dsc05937-bearbeitet.depth.png",
+        "assets/images/wildive-1.jpg": "assets/images/wildive-1.depth.png",
+        "assets/images/dsc06455-bearbeitet.jpg": "assets/images/dsc06455-bearbeitet.depth.png",
+        "assets/images/dsc06341-bearbeitet.jpg": "assets/images/dsc06341-bearbeitet.depth.png",
+        "assets/images/dsc04980-bearbeitet.jpg": "assets/images/dsc04980-bearbeitet.depth.png",
+        "assets/images/dsc06418-bearbeitet.jpg": "assets/images/dsc06418-bearbeitet.depth.png",
+        "assets/images/dsc06479-bearbeitet.jpg": "assets/images/dsc06479-bearbeitet.depth.png",
+        "assets/images/dsc06523-bearbeitet-bearbeitet.jpg": "assets/images/dsc06523-bearbeitet-bearbeitet.depth.png",
+        "assets/images/dsc06541-bearbeitet.jpg": "assets/images/dsc06541-bearbeitet.depth.png",
+        "assets/images/dsc06564-bearbeitet.jpg": "assets/images/dsc06564-bearbeitet.depth.png",
+        "assets/images/dsc06604-bearbeitet.jpg": "assets/images/dsc06604-bearbeitet.depth.png",
+        "assets/images/dsc04904-bearbeitet.jpg": "assets/images/dsc04904-bearbeitet.depth.png",
+        "assets/images/dsc04987-bearbeitet.jpg": "assets/images/dsc04987-bearbeitet.depth.png",
+        "assets/images/dsc05017-bearbeitet.jpg": "assets/images/dsc05017-bearbeitet.depth.png"
+      }
     },
     {
       "id": "kafkaesk",
@@ -367,7 +384,7 @@
     },
     {
       "id": "green-juice",
-      "title": "Green Juice ",
+      "title": "Green Juice",
       "category": "Foto",
       "filters": [
         "Foto"
@@ -575,7 +592,7 @@
       }
     },
     {
-      "id": "rivopump-crowdfunding ",
+      "id": "rivopump-crowdfunding",
       "title": "Rivopump Crowdfunding",
       "category": "Marketing",
       "filters": [
@@ -682,8 +699,7 @@
       "client": "Enactus Köln",
       "role": "Marketing & Content Lead",
       "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
-      "heroImage": "assets/images/enactus-1.jpg",
-      "hoverImage": "assets/images/enactus-2.jpg",
+      "heroImage": "assets/images/202606266302.jpg",
       "objectPosition": "center center",
       "gallery": [
         {

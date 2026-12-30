@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 cms/
 CMS starten.command
+graphify-out/

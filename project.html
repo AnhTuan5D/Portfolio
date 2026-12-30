@@ -4,11 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project — ATD Portfolio</title>
+  <meta name="description" content="Projekt-Case-Study aus dem Portfolio von Anh-Tuan Doan: Art Direction, Videoproduktion, Fotografie, Webdesign und KI-Workflows." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script src="projects-data.js" defer></script>
   <script src="script.js" defer></script>
@@ -119,25 +120,8 @@
       <a href="index.html#services" class="nav-link">SERVICES</a>
     </nav>
 
-    <div class="header-right">
-      <button class="menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span>
-        <span></span>
-      </button>
-    </div>
+    <div class="header-right"></div>
   </header>
-
-  <!-- Mobile Drawer -->
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <nav class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="works.html" class="mobile-link">WORKS</a>
-      <a href="index.html#about" class="mobile-link">ABOUT</a>
-      <a href="index.html#services" class="mobile-link">SERVICES</a>
-    </nav>
-    <div class="mobile-meta">
-      <p>PORTFOLIO 2026</p>
-    </div>
-  </div>
 
   <main class="page-wrap">
     <!-- 1. 50% Right-Aligned Project Intro (Exact peau-nue Format) -->
@@ -180,6 +164,338 @@
 
     <!-- 5b. Embedded Social / Instagram Posts (Zero Download, 2-Click DSGVO) -->
     <section class="project-embeds-band" id="project-embeds-band" hidden data-reveal></section>
+
+    <!-- ENACTUS KÖLN CASE STUDY (nur bei ?id=enactus-koeln sichtbar, via script.js) -->
+    <div class="enactus-case" id="enactus-case" hidden>
+  <!-- 0. HERO: ENACTUS KÖLN LOGO -->
+  <section class="hero-track" id="hero-track" data-hud="Enactus Köln" data-accent="#ffc222">
+    <div class="hero-pin">
+      <div class="hero-top">
+        <span class="mono">Marketing &amp; Content Lead · 2024–2026</span>
+        <span class="sticker">Film · Print · Apparel</span>
+      </div>
+
+      <div class="hero-stage">
+        <img decoding="async"
+          class="hero-logo-main"
+          id="hero-logo"
+          src="assets/images/enactus/enactus-koeln-logo.png"
+          alt="Enactus Köln e.V."
+        />
+        <svg class="hero-transit-svg" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="20" x2="1200" y2="20" stroke="rgba(10,10,10,0.22)" stroke-width="4" />
+          <line id="hero-line" x1="0" y1="20" x2="1200" y2="20" stroke="#0a0a0a" stroke-width="4" stroke-dasharray="1200" stroke-dashoffset="1200" />
+          <rect x="2" y="12" width="16" height="16" fill="#0a0a0a" />
+          <rect x="392" y="12" width="16" height="16" fill="#ffc222" stroke="#0a0a0a" stroke-width="4" />
+          <rect x="792" y="12" width="16" height="16" fill="#ffc222" stroke="#0a0a0a" stroke-width="4" />
+          <rect x="1182" y="12" width="16" height="16" fill="#0a0a0a" />
+        </svg>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-lead">Ausgewählte Arbeiten aus meiner Zeit bei Enactus Köln: Recruiting-Kampagne, Rivopump-Crowdfunding, Plakat-Prints und Team-Apparel.</p>
+        <span class="mono">Scrollen ↓</span>
+      </div>
+
+      <div class="hero-dark-wipe" id="hero-wipe" aria-hidden="true">
+        <span class="sticker sticker--yellow">National Champion 2026 · Enactus Köln · Rivopump</span>
+        <div class="hero-wipe-big">Design, Film<br />und Print</div>
+        <p class="hero-wipe-sub">Meine kreativen Schwerpunkte bei Enactus Köln: Bewegtbild, Plakatkampagnen, Recruiting-Prints und T-Shirt-Designs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · RECRUITING-KAMPAGNE: VIDEO, PLAKATE & WISO-SCREENS -->
+  <section class="band band--white" id="recruiting" data-hud="01 Recruiting &amp; Print" data-accent="#ffc222">
+    <div class="band-inner">
+      <div class="reveal">
+        <span class="mono ec-kicker ec-muted-light">01 · Aktuelle Kampagne · Film &amp; Print · 2026</span>
+        <h2>Recruiting-Video<br />&amp; Campus-Plakate</h2>
+        <p class="body-lg ec-lead-mt">
+          Konzept, Schnitt und Print-Kampagne für das aktuelle Semester-Recruiting: die Plakatserie „Wir suchen dich — Die Zukunft braucht neue Gesichter“, WiSo-Infoscreens und das neu geschnittene Recruiting-Video.
+        </p>
+      </div>
+
+      <div class="recruiting-grid">
+        <div class="video-stage reveal">
+          <div class="ec-row-between">
+            <span class="mono ec-yellow">Bewegtbild · Recruiting-Video 2026</span>
+            <span class="mono ec-subtle">Skript &amp; Schnitt</span>
+          </div>
+          <div class="video-slot">
+            <strong class="mono">Video · Recruiting-Kampagne 2026</strong>
+            <span class="mono ec-slot-sub">Schnittfassung folgt</span>
+          </div>
+          <p class="ec-copy-muted">
+            Skript und Schnitt rein aus Interviews und gezielt ausgewähltem Stockfootage (ohne eigenes B-Roll) — schnell im Tempo, direkt auf Social Media und Campus-Screens zugeschnitten.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="recruiting-posters">
+            <figure class="poster-frame">
+              <img loading="lazy" decoding="async" src="assets/images/enactus/recruiting-poster-1.png" alt="Recruiting Plakat Wir suchen dich Motiv 1" />
+            </figure>
+            <figure class="poster-frame">
+              <img loading="lazy" decoding="async" src="assets/images/enactus/recruiting-poster-2.png" alt="Recruiting Plakat Wir suchen dich Motiv 2" />
+            </figure>
+          </div>
+          <div class="recruiting-facts">
+            <div class="fact-pill"><span class="mono ec-muted-light">Print</span><strong>Campus-Plakate</strong></div>
+            <div class="fact-pill"><span class="mono ec-muted-light">Screen</span><strong>WiSo-Infoscreens</strong></div>
+            <div class="fact-pill"><span class="mono ec-muted-light">Film</span><strong>Skript &amp; Schnitt</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02A · RIVOPUMP: KURZ-INTRO + WASSERRAD IM HINTERGRUND -->
+  <section class="rivo-hero" id="rivopump" data-hud="02A Rivopump · Projektleitung" data-accent="#d6eaff">
+    <svg class="rivo-bg-wheel" viewBox="0 0 400 400" aria-hidden="true">
+      <g id="waterwheel-rotor">
+        <circle cx="200" cy="200" r="165" fill="none" stroke="#ffffff" stroke-width="14" />
+        <circle cx="200" cy="200" r="120" fill="none" stroke="#d6eaff" stroke-width="4" stroke-dasharray="12 14" />
+        <circle cx="200" cy="200" r="36" fill="none" stroke="#ffffff" stroke-width="10" />
+        <g stroke="#ffffff" stroke-width="12" stroke-linecap="square">
+          <line x1="200" y1="16" x2="200" y2="384" />
+          <line x1="16" y1="200" x2="384" y2="200" />
+          <line x1="70" y1="70" x2="330" y2="330" />
+          <line x1="330" y1="70" x2="70" y2="330" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="band-inner">
+      <div class="rivo-content-wrap reveal">
+        <img loading="lazy" decoding="async"
+          class="rivo-signet"
+          src="assets/images/enactus/rivopump-signet.png"
+          alt="Rivopump Signet"
+        />
+        <div><span class="mono rivo-kicker">02A · Rivopump Crowdfunding · 2025 &amp; 2026</span></div>
+        <h2>Projektleitung, Plakat<br />&amp; Video-Skript</h2>
+        <p class="rivo-intro">
+          Rivopump baut eine autarke Flusspumpe für die Bewässerung in Kenia — betrieben allein durch die Strömung, ohne Diesel und ohne Strom. Mein Schwerpunkt: die komplette visuelle und redaktionelle Umsetzung über zwei Crowdfunding-Kampagnen.
+        </p>
+
+        <div class="rivo-role-row">
+          <div class="rivo-role-box">
+            <strong>Projektleitung 2. Crowdfunding</strong>
+            <p>Steuerung von Timing, Kampagnen-Assets, Content-Planung und Nachbereitung.</p>
+          </div>
+          <div class="rivo-role-box">
+            <strong>Plakat-Erstellung</strong>
+            <p>Gestaltung der blau-weißen Wellen-Plakate für die stadtweite Ausspielung in Köln.</p>
+          </div>
+          <div class="rivo-role-box">
+            <strong>Skript &amp; Film</strong>
+            <p>Skript für das Crowdfunding-Video, Insta-Recap und laufende Content-Ausarbeitung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02B · RIVOPUMP: PLAKAT-KAMPAGNE, STADTFOTOS & QUERVERWEIS -->
+  <section class="rivo-print-band" id="rivopump-print" data-hud="02B Rivopump · Plakate" data-accent="#d6eaff">
+    <div class="band-inner">
+      <div class="rivo-print-head reveal">
+        <div>
+          <span class="mono ec-kicker ec-rivo-blue">02B · Print &amp; Stadtbild · Köln</span>
+          <h2>1.000 Plakate<br />im Raum Köln</h2>
+        </div>
+        <a class="rivo-crosslink" href="project.html?id=rivopump-crowdfunding">Zur Rivopump Case Study ↗</a>
+      </div>
+
+      <div class="rivo-street-grid">
+        <div class="rivo-poster-card reveal">
+          <img loading="lazy" decoding="async" src="assets/images/rivopump-wave-gro--plakat-2.png" alt="Rivopump Crowdfunding Plakat" />
+        </div>
+
+        <div class="reveal">
+          <div class="rivo-kpi-row">
+            <div class="rivo-kpi"><strong>1.000</strong><span>Plakate in Köln</span></div>
+            <div class="rivo-kpi"><strong>10.000 €+</strong><span>in einem Monat</span></div>
+            <div class="rivo-kpi"><strong>2 Runden</strong><span>2025 &amp; 2026</span></div>
+          </div>
+
+          <p class="body-lg ec-rivo-print-desc">
+            Vom Plakat-Design über den Druck bis in die Kölner Straßen: hohe Fernwirkung in Rivopump-Blau und Weiß direkt auf die Crowdfunding-Kampagne.
+          </p>
+
+          <div class="street-photos">
+            <div class="rivo-slot">
+              <strong class="mono">Foto 01 · Plakat im Kölner Stadtbild</strong>
+              <span class="mono ec-slot-sub-light">Dokumentationsfoto folgt</span>
+            </div>
+            <div class="rivo-slot">
+              <strong class="mono">Foto 02 · Plakat im Kölner Stadtbild</strong>
+              <span class="mono ec-slot-sub-light">Dokumentationsfoto folgt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02C · RIVOPUMP: VIDEO-SKRIPT, INSTA RECAP & CONTENT -->
+  <section class="rivo-media-band" id="rivopump-media" data-hud="02C Rivopump · Film &amp; Content" data-accent="#d6eaff">
+    <div class="band-inner">
+      <div class="reveal">
+        <span class="mono ec-kicker ec-rivo-sky">02C · Skript, Video &amp; Content-Ausarbeitung</span>
+        <h2>Crowdfunding-Video<br />&amp; Insta Recap</h2>
+      </div>
+
+      <div class="rivo-media-grid">
+        <article class="rm-card rm-7 reveal">
+          <span class="mono ec-rivo-sky">01 · Crowdfunding-Video &amp; Skript</span>
+          <div class="rm-slot">
+            <strong class="mono">Video · Crowdfunding-Kampagne</strong>
+            <span class="mono ec-slot-sub-sky">Skript &amp; Schnittfassung folgen</span>
+          </div>
+          <p>Skript-Entwicklung und Umsetzung für das Crowdfunding-Video — klare Struktur von Problem in Kenia bis zur direkten Unterstützung.</p>
+        </article>
+
+        <article class="rm-card rm-5 reveal">
+          <span class="mono ec-rivo-sky">02 · Insta Recap</span>
+          <div class="rm-slot">
+            <strong class="mono">Reel · Instagram-Recap</strong>
+            <span class="mono ec-slot-sub-sky">Social-Schnitt folgt</span>
+          </div>
+          <p>Kompakter Instagram-Recap für Updates, Reichweite und Kampagnen-Abschluss.</p>
+        </article>
+
+        <article class="rm-card rm-6 reveal">
+          <span class="mono ec-rivo-sky">03 · Fluss-Aufnahmen</span>
+          <img loading="lazy" decoding="async" class="rm-photo" src="assets/images/rivopump-1.png" alt="Rivopump im Fluss" />
+          <p>Authentisches Bildmaterial im Fluss als Basis für Kampagnenseite, Plakate und Social Media.</p>
+        </article>
+
+        <article class="rm-card rm-6 reveal">
+          <span class="mono ec-rivo-sky">04 · Content-Ausarbeitung</span>
+          <div class="rm-slot">
+            <strong class="mono">Assets · Kampagnen-Content</strong>
+            <span class="mono ec-slot-sub-sky">Beiträge &amp; Story-Serien folgen</span>
+          </div>
+          <p>Konzept und Ausarbeitung der laufenden Kampagnen-Inhalte für die zweite Crowdfunding-Runde.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · T-SHIRT PRINTS & APPAREL -->
+  <section class="band band--yellow" id="apparel" data-hud="03 T-Shirt Prints" data-accent="#ffc222">
+    <div class="band-inner">
+      <div class="reveal ec-section-head">
+        <div>
+          <span class="mono ec-kicker">03 · Textildruck &amp; Apparel · 2025 &amp; 2026</span>
+          <h2>Team-Shirts<br />&amp; Print-Design</h2>
+        </div>
+        <span class="sticker">ARMEDANGELS × Enactus · Vorjahr</span>
+      </div>
+
+      <div class="shirt-showcase">
+        <article class="shirt-card reveal">
+          <span class="mono ec-yellow">2026 · ARMEDANGELS × Enactus</span>
+          <h3>KVB-Netzplan Shirt „Connecting the Future“</h3>
+          <p>
+            Eigenständige Print-Grafik für die gemeinsame Kollektion mit ARMEDANGELS: abstrahierter Kölner KVB-Netzplan mit gelbem Rhein auf dem Rücken und Enactus-Köln-/ARMEDANGELS-Signet auf der Front.
+          </p>
+          <div class="shirt-pair">
+            <div class="shirt-slot">
+              <strong class="mono">Front · ARMEDANGELS × Enactus 2026</strong>
+              <span class="mono ec-slot-sub">Mockup folgt</span>
+            </div>
+            <div class="shirt-slot">
+              <strong class="mono">Back · KVB-Netzplan 2026</strong>
+              <span class="mono ec-slot-sub">Mockup folgt</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="shirt-card reveal">
+          <span class="mono ec-yellow">2025 · Team-Shirt Vorjahr</span>
+          <h3>Köln-Illustration (Dom, InnoDom &amp; Rivopump)</h3>
+          <p>
+            Rote Linien-Illustration für das Vorjahres-Shirt — verbindet Kölner Dom, InnoDom und das Rivopump-Wasserrad zu einem eigenständigen Rückenprint.
+          </p>
+          <div class="shirt-pair">
+            <figure class="shirt-fig">
+              <img loading="lazy" decoding="async" src="assets/images/enactus/shirt-2025-tragefoto.jpg" alt="Enactus Köln Shirt Vorjahr Tragefoto" />
+              <figcaption>Tragefoto · Mockup</figcaption>
+            </figure>
+            <figure class="shirt-fig shirt-fig--contain">
+              <img loading="lazy" decoding="async" src="assets/images/enactus/shirt-2025-illustration.png" alt="Enactus Köln Shirt Illustration" />
+              <figcaption>Print-Illustration</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+
+      <div class="one-enactus-strip reveal">
+        <div>
+          <span class="mono ec-bonus-kicker">Bonus · One Enactus Shirt Competition (nicht produziert)</span>
+          <span class="ec-bonus-desc">Zwei zusätzliche Wettbewerbs-Entwürfe als gestalterische Vorlagen.</span>
+        </div>
+        <div class="one-thumbs">
+          <span class="one-thumb">Entwurf A · Mockup</span>
+          <span class="one-thumb">Entwurf B · Mockup</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · INNODOM COLOGNE & PROJEKT ANH -->
+  <section class="band band--dark" id="innodom" data-hud="04 InnoDom &amp; Workshops" data-accent="#ffc222">
+    <div class="band-inner">
+      <div class="reveal">
+        <span class="mono ec-kicker ec-yellow">04 · Konzept &amp; Workshopleitung · 2024–2026</span>
+        <h2>InnoDom Cologne<br />&amp; Projekt ANH</h2>
+      </div>
+
+      <div class="innodom-grid">
+        <article class="act-card reveal">
+          <div class="ec-row-between">
+            <span class="mono ec-muted-dark">Akt 01 · Projekt ANH</span>
+            <span class="sticker sticker--yellow">1. Platz</span>
+          </div>
+          <h3>Vom Pitch zum 1. Platz</h3>
+          <p>Mit Projekt ANH im InnoDom Cologne gestartet, Geschäftsmodell und Story geschärft und den 1. Platz geholt.</p>
+        </article>
+
+        <article class="act-card reveal">
+          <div class="ec-row-between">
+            <span class="mono ec-muted-dark">Akt 02 · Workshops 3 &amp; 4</span>
+            <span class="sticker sticker--yellow">Curriculum &amp; Slides</span>
+          </div>
+          <h3>Eigene Workshops geleitet</h3>
+          <p>Konzeption, Curriculum und Slides für die Workshops 3 &amp; 4 (Lösungsfindung, Design Thinking, Recherche &amp; Validierung).</p>
+          <div class="curriculum-thumbs">
+            <figure>
+              <img loading="lazy" decoding="async" src="assets/images/enactus-1.jpg" alt="Curriculum Phase 2 Lösung" />
+              <figcaption>Curriculum · Lösung</figcaption>
+            </figure>
+            <figure>
+              <img loading="lazy" decoding="async" src="assets/images/enactus-2.jpg" alt="Curriculum Recherche und Validierung" />
+              <figcaption>Curriculum · Validierung</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Mini-HUD Pill (eckig) -->
+  <div class="hud-pill" id="hud-pill" aria-hidden="true">
+    <span class="hud-dot" id="hud-dot"></span>
+    <span>Enactus Köln</span>
+    <span class="hud-sep">·</span>
+    <span id="hud-label" class="hud-label">Intro</span>
+    <div class="hud-track"><div class="hud-fill" id="hud-fill"></div></div>
+  </div>
+
+    </div>
 
     <!-- 6. Next Project (Exact 2-Col 50/50 REC Format) -->
     <section class="next-project-band" data-reveal>

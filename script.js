@@ -10,6 +10,36 @@
   let parallaxRuntimeLoaded = false;
   let gateUnlocked = !document.getElementById("password-gate") || sessionStorage.getItem("atd_portfolio_unlocked") === "1";
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const canHoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Shared intra-IIFE state & callbacks (no window.__* pollution)
+  let homeCurrentFilter = "preview";
+  let heroIntroLandingY = 0;
+  let updateHeroAndAtd = null;
+  let remeasureHeroAndAtd = null;
+  let refreshNudgeParallax = null;
+  let updateScrollCueAndProgress = null;
+  let closeDesktopMenuRef = null;
+  let triggerFooterReveal = null;
+  let smoothScrollTicking = false;
+  const scrollParallaxUpdates = [];
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(u) {
+    const s = String(u == null ? "" : u).trim();
+    return /^(https?:\/\/|mailto:|#|\/(?!\/)|\.\.?\/)/i.test(s) || (/^[^:\s]*([/?#]|$)/.test(s) && s !== "" && !s.startsWith("//")) ? s : "#";
+  }
+
   function srcsetValue(src) {
     const list = mediaVariants[src];
     if (!Array.isArray(list) || !list.length) return "";
@@ -23,7 +53,25 @@
   function srcsetAttrs(src, sizes) {
     const set = srcsetValue(src);
     if (!set) return "";
-    return ` srcset="${set}" sizes="${sizes}"`;
+    return ` srcset="${escapeHtml(set)}" sizes="${escapeHtml(sizes)}"`;
+  }
+
+  function matchesFilter(item, filter) {
+    if (filter === "all" || filter === "preview") return true;
+    if (Array.isArray(item.filters)) return item.filters.includes(filter);
+    return item.filter === filter;
+  }
+
+  function renderFilterButtons() {
+    const filterGroup = document.querySelector(".filter-group");
+    if (!filterGroup || !site || !Array.isArray(site.filters) || !site.filters.length) return;
+    filterGroup.innerHTML = [
+      `<button class="filter-btn" type="button" data-filter="all" role="tab" aria-selected="false">ALL WORKS</button>`,
+      ...site.filters.map(
+        (f) =>
+          `<button class="filter-btn" type="button" data-filter="${escapeHtml(f)}" role="tab" aria-selected="false">${escapeHtml(f).toUpperCase()}</button>`
+      )
+    ].join("");
   }
 
   function ensureParallaxRuntime() {
@@ -138,7 +186,7 @@
   }
 
   function bindLazyHoverImages(root = document) {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!canHoverFine) return;
     root.querySelectorAll(".project-card").forEach((card) => {
       if (card.dataset.hoverBound) return;
       const sec = card.querySelector("img.img-secondary[data-src]");
@@ -157,22 +205,12 @@
     });
   }
 
-  function escapeHtml(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   // Hydrate shared branding & footer from CMS site config
   if (site) {
-    document.querySelectorAll(".wordmark, .footer-wordmark").forEach((el) => {
+    document.querySelectorAll(".wordmark").forEach((el) => {
       if (site.wordmark && !el.querySelector("#hero-atd-svg")) el.textContent = site.wordmark;
     });
-    const footerTag = document.querySelector(".footer-tagline");
-    if (footerTag && site.footerTagline) footerTag.textContent = site.footerTagline;
-    const footerCopy = document.getElementById("footer-copyright") || document.querySelector(".footer-bottom span");
+    const footerCopy = document.getElementById("footer-copyright");
     if (footerCopy && site.footerCopyright) footerCopy.textContent = site.footerCopyright;
   }
 
@@ -226,11 +264,12 @@
   }
 
   function renderCard(p, ratioClass, forceRatio = false, opts = {}) {
-    const posStyle = p.objectPosition ? `style="object-position: ${p.objectPosition};"` : "";
+    const posStyle = p.objectPosition ? `style="object-position: ${escapeHtml(p.objectPosition)};"` : "";
     const isPriority = Boolean(opts.priority);
     const isEager = isPriority || Boolean(opts.eager);
     const useNudge = opts.nudge !== false;
     const cardSizes = opts.sizes || "(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 33vw";
+    const safeTitle = escapeHtml(p.title);
     let mediaHtml = "";
     let badgeHtml = "";
     let hasVisual = false;
@@ -240,35 +279,34 @@
       mediaHtml = `
         <video
           class="lazy-card-video"
-          data-src="${p.localVideo}"
-          poster="${p.heroImage}"
+          data-src="${escapeHtml(p.localVideo)}"
+          poster="${escapeHtml(p.heroImage)}"
           muted
           loop
           playsinline
           preload="none"
         ></video>
       `;
-      badgeHtml = p.badge ? `<span class="media-badge">${p.badge}</span>` : "";
+      badgeHtml = p.badge ? `<span class="media-badge">${escapeHtml(p.badge)}</span>` : "";
     } else if (p.heroImage) {
       hasVisual = true;
-      const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       const loadingAttr = isEager ? 'loading="eager"' : 'loading="lazy"';
       const priorityAttr = isPriority ? ' fetchpriority="high"' : "";
-      const secSrcset = canHover && p.hoverImage && p.hoverImage !== p.heroImage ? srcsetValue(p.hoverImage) : "";
+      const secSrcset = canHoverFine && p.hoverImage && p.hoverImage !== p.heroImage ? srcsetValue(p.hoverImage) : "";
       mediaHtml = `
-        <img src="${p.heroImage}"${srcsetAttrs(p.heroImage, cardSizes)} alt="${p.title}" class="img-primary" ${loadingAttr}${priorityAttr} decoding="async" ${posStyle} />
+        <img src="${escapeHtml(p.heroImage)}"${srcsetAttrs(p.heroImage, cardSizes)} alt="${safeTitle}" class="img-primary" ${loadingAttr}${priorityAttr} decoding="async" ${posStyle} />
         ${
-          canHover && p.hoverImage && p.hoverImage !== p.heroImage
-            ? `<img data-src="${p.hoverImage}"${secSrcset ? ` data-srcset="${secSrcset}" data-sizes="${cardSizes}"` : ""} alt="${p.title} hover" class="img-secondary" decoding="async" ${posStyle} />`
+          canHoverFine && p.hoverImage && p.hoverImage !== p.heroImage
+            ? `<img data-src="${escapeHtml(p.hoverImage)}"${secSrcset ? ` data-srcset="${escapeHtml(secSrcset)}" data-sizes="${escapeHtml(cardSizes)}"` : ""} alt="${safeTitle} hover" class="img-secondary" decoding="async" ${posStyle} />`
             : ""
         }
       `;
     } else {
       mediaHtml = `
         <div class="typo-tile">
-          <span class="typo-tile-year">${p.year || "2026"}</span>
-          <span class="typo-tile-title">${p.title}</span>
-          <span class="typo-tile-desc">${p.summary || p.intro || ""}</span>
+          <span class="typo-tile-year">${escapeHtml(p.year || "2026")}</span>
+          <span class="typo-tile-title">${safeTitle}</span>
+          <span class="typo-tile-desc">${escapeHtml(p.summary || p.intro || "")}</span>
         </div>
       `;
     }
@@ -278,7 +316,7 @@
         ? `<div class="nudge-parallax-track">${mediaHtml}</div>${badgeHtml}`
         : `${mediaHtml}${badgeHtml}`;
 
-    const cardRatio = forceRatio ? ratioClass : (p.heroRatio ? `ratio-${p.heroRatio}` : ratioClass);
+    const cardRatio = forceRatio ? ratioClass : (p.heroRatio ? `ratio-${escapeHtml(p.heroRatio)}` : ratioClass);
 
     return `
       <a href="project.html?id=${encodeURIComponent(p.id)}" class="project-card" data-reveal>
@@ -286,8 +324,8 @@
           ${innerHtml}
         </div>
         <div class="project-meta">
-          <span class="project-title">${p.title}</span>
-          <span class="project-category">${p.category}</span>
+          <span class="project-title">${safeTitle}</span>
+          <span class="project-category">${escapeHtml(p.category)}</span>
         </div>
       </a>
     `;
@@ -321,8 +359,8 @@
       document.body.style.overflow = "";
       if (bgVideo) bgVideo.pause();
       observeLazyVideos();
-      if (typeof window.__remeasureHeroAndAtd === "function") {
-        requestAnimationFrame(() => window.__remeasureHeroAndAtd());
+      if (remeasureHeroAndAtd) {
+        requestAnimationFrame(() => remeasureHeroAndAtd());
       }
     }
 
@@ -413,16 +451,7 @@
         }
       }
 
-      const filterGroup = document.querySelector(".filter-group");
-      if (filterGroup && Array.isArray(site.filters) && site.filters.length) {
-        filterGroup.innerHTML = [
-          `<button class="filter-btn" type="button" data-filter="all" role="tab" aria-selected="false">ALL WORKS</button>`,
-          ...site.filters.map(
-            (f) =>
-              `<button class="filter-btn" type="button" data-filter="${escapeHtml(f)}" role="tab" aria-selected="false">${escapeHtml(f).toUpperCase()}</button>`
-          )
-        ].join("");
-      }
+      renderFilterButtons();
 
       const aboutStmt = document.querySelector(".about-statement-text");
       if (aboutStmt && Array.isArray(site.aboutStatementLines) && site.aboutStatementLines.length) {
@@ -523,12 +552,6 @@
     const desktopMQ = window.matchMedia("(min-width: 1200px)");
     let currentFilter = "preview";
 
-    function matchesFilter(item, filter) {
-      if (filter === "all" || filter === "preview") return true;
-      if (Array.isArray(item.filters)) return item.filters.includes(filter);
-      return item.filter === filter;
-    }
-
     function renderWorks(filter) {
       currentFilter = filter;
       if (!container) return;
@@ -579,32 +602,25 @@
             ${list.map((p, i) => renderCard(p, "ratio-square", true, { priority: i === 0, eager: i < 2, sizes: "(max-width: 809px) 100vw, 50vw" })).join("")}
           </div>`;
         }
-        observeReveals();
-        observeLazyVideos();
-        bindLazyHoverImages(container);
-        window.__homeCurrentFilter = filter;
-        if (typeof window.__refreshNudgeParallax === "function") window.__refreshNudgeParallax();
-        if (typeof window.__remeasureHeroAndAtd === "function") window.__remeasureHeroAndAtd();
-        return;
+      } else {
+        // Filtered category view: show matching projects only (archive stations have no subpages)
+        const list = projects.filter((p) => matchesFilter(p, filter));
+
+        if (countEl) {
+          countEl.textContent = `${String(list.length).padStart(2, "0")} WORKS`;
+        }
+
+        container.innerHTML = `<div class="works-grid-filtered">
+          ${list.map((p, i) => renderCard(p, "ratio-square", true, { eager: i < 2, sizes: "(max-width: 809px) 100vw, 50vw" })).join("")}
+        </div>`;
       }
-
-      // Filtered category view: show matching projects only (archive stations have no subpages)
-      const list = projects.filter((p) => matchesFilter(p, filter));
-
-      if (countEl) {
-        countEl.textContent = `${String(list.length).padStart(2, "0")} WORKS`;
-      }
-
-      container.innerHTML = `<div class="works-grid-filtered">
-        ${list.map((p, i) => renderCard(p, "ratio-square", true, { eager: i < 2, sizes: "(max-width: 809px) 100vw, 50vw" })).join("")}
-      </div>`;
 
       observeReveals();
       observeLazyVideos();
       bindLazyHoverImages(container);
-      window.__homeCurrentFilter = filter;
-      if (typeof window.__refreshNudgeParallax === "function") window.__refreshNudgeParallax();
-      if (typeof window.__remeasureHeroAndAtd === "function") window.__remeasureHeroAndAtd();
+      homeCurrentFilter = filter;
+      refreshNudgeParallax?.();
+      remeasureHeroAndAtd?.();
     }
 
     function applyFilter(filter) {
@@ -625,22 +641,17 @@
       btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
     });
 
-    document.querySelectorAll("[data-nav-filter]").forEach((link) => {
-      link.addEventListener("click", () => applyFilter(link.dataset.navFilter));
-    });
-
     // Render expandable archive accordion rows on Home
     const archiveList = document.getElementById("archive-list");
     if (archiveList) {
       archiveList.innerHTML =
         archive
-          .map((item, idx) => {
-            const isOpen = false;
+          .map((item) => {
             const aboutParas = Array.isArray(item.about) ? item.about : [];
             return `
-            <div class="archive-row-wrap${isOpen ? " is-open" : ""}">
+            <div class="archive-row-wrap">
               <div class="hairline-separator" data-separator></div>
-              <button class="archive-row-trigger" type="button" aria-expanded="${isOpen ? "true" : "false"}">
+              <button class="archive-row-trigger" type="button" aria-expanded="false">
                 <span class="archive-year">${escapeHtml(item.year || "")}</span>
                 <span class="archive-main">
                   <span class="archive-client-row">
@@ -681,7 +692,7 @@
       const expanded = moreBtn.getAttribute("aria-expanded") === "true";
       moreBtn.setAttribute("aria-expanded", String(!expanded));
       moreBtn.textContent = expanded ? "MORE INFOS" : "LESS INFOS";
-      aboutExtra.hidden = expanded;
+      if (aboutExtra) aboutExtra.hidden = expanded;
     });
 
     // Services accordion
@@ -713,32 +724,15 @@
   // ALL WORKS PAGE LOGIC (works.html — ALL CMS projects)
   // =========================================
   if (page === "works") {
-    if (site) {
-      const filterGroup = document.querySelector(".filter-group");
-      if (filterGroup && Array.isArray(site.filters) && site.filters.length) {
-        filterGroup.innerHTML = [
-          `<button class="filter-btn" type="button" data-filter="all" role="tab" aria-selected="false">ALL WORKS</button>`,
-          ...site.filters.map(
-            (f) =>
-              `<button class="filter-btn" type="button" data-filter="${escapeHtml(f)}" role="tab" aria-selected="false">${escapeHtml(f).toUpperCase()}</button>`
-          )
-        ].join("");
-      }
-    }
+    renderFilterButtons();
 
     const container = document.getElementById("works-all-container");
     const countEl = document.getElementById("works-count");
     const filterBtns = document.querySelectorAll(".filter-btn");
 
-    function matchesFilterAll(item, filter) {
-      if (filter === "all") return true;
-      if (Array.isArray(item.filters)) return item.filters.includes(filter);
-      return item.filter === filter;
-    }
-
     function renderAllWorks(filter) {
       if (!container) return;
-      const list = projects.filter((p) => matchesFilterAll(p, filter));
+      const list = projects.filter((p) => matchesFilter(p, filter));
 
       if (countEl) {
         countEl.textContent = `${String(list.length).padStart(2, "0")} WORKS`;
@@ -750,7 +744,7 @@
       observeReveals();
       observeLazyVideos();
       bindLazyHoverImages(container);
-      if (typeof window.__refreshNudgeParallax === "function") window.__refreshNudgeParallax();
+      refreshNudgeParallax?.();
     }
 
     function applyWorksFilter(filter) {
@@ -796,6 +790,7 @@
 
     if (current) {
       document.title = `${current.title} — ATD Portfolio`;
+      if (current.id === "enactus-koeln") initEnactusCase(current);
 
       const introEl = document.getElementById("project-intro");
       const titleEl = document.getElementById("meta-title");
@@ -827,13 +822,13 @@
             .join("")}</div>`
         : "";
 
-      const paras = (current.about || []).map((t) => `<p>${t}</p>`).join("");
+      const paras = (Array.isArray(current.about) ? current.about : []).map((t) => `<p>${escapeHtml(t)}</p>`).join("");
       const ctaButtons = [];
       if (current.url) {
-        ctaButtons.push(`<a href="${escapeHtml(current.url)}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${escapeHtml(current.urlLabel || "Open Live Link ↗")}</a>`);
+        ctaButtons.push(`<a href="${escapeHtml(safeUrl(current.url))}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${escapeHtml(current.urlLabel || "Open Live Link ↗")}</a>`);
       }
       if (current.secondaryUrl) {
-        ctaButtons.push(`<a href="${escapeHtml(current.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${escapeHtml(current.secondaryUrlLabel || "Link")}</a>`);
+        ctaButtons.push(`<a href="${escapeHtml(safeUrl(current.secondaryUrl))}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${escapeHtml(current.secondaryUrlLabel || "Link")}</a>`);
       }
       const cta = ctaButtons.length
         ? `<div class="project-cta-group">${ctaButtons.join("")}</div>`
@@ -858,8 +853,6 @@
       const parallaxCfg = Object.assign(
         {
           renderer: "auto",
-          model: "depth-anything",
-          resolution: 518,
           strength: 0.02,
           smoothing: 650,
           trigger: "auto",
@@ -884,21 +877,22 @@
 
       function renderParallaxImg(src, alt, extraClass = "", extraStyle = "", lazyMount = true) {
         const depthSrc = depthMaps[src];
-        const clsAttr = extraClass ? ` class="${extraClass}"` : "";
-        const styleAttr = extraStyle ? ` style="${extraStyle}"` : "";
+        const safeSrc = escapeHtml(src);
+        const clsAttr = extraClass ? ` class="${escapeHtml(extraClass)}"` : "";
+        const styleAttr = extraStyle ? ` style="${escapeHtml(extraStyle)}"` : "";
         const gallerySizes = extraClass === "gallery-wide"
           ? "(max-width: 809px) 100vw, (max-width: 1439px) 100vw, 67vw"
           : "(max-width: 809px) 100vw, (max-width: 1439px) 50vw, 33vw";
         // Only activate 3D parallax when a local precompiled depth PNG exists (0 MB AI download, 100% DSGVO)
         if (!depthSrc) {
-          return `<img src="${src}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" decoding="async" />`;
+          return `<img src="${safeSrc}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" decoding="async" />`;
         }
         const mult = `${parallaxCfg.multiplierX} ${parallaxCfg.multiplierY}`;
         if (lazyMount && window.location.protocol !== "file:") {
-          return `<img src="${src}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" decoding="async" data-parallax-src="${escapeHtml(src)}" data-parallax-depth="${escapeHtml(depthSrc)}" data-parallax-class="${escapeHtml(extraClass)}" data-parallax-style="${escapeHtml(extraStyle)}" data-p-renderer="${escapeHtml(parallaxCfg.renderer)}" data-p-strength="${escapeHtml(parallaxCfg.strength)}" data-p-smoothing="${escapeHtml(parallaxCfg.smoothing)}" data-p-trigger="${escapeHtml(parallaxCfg.trigger)}" data-p-trigger-target="${escapeHtml(parallaxCfg.triggerTarget)}" data-p-idle="${escapeHtml(parallaxCfg.idle)}" data-p-multiplier="${escapeHtml(mult)}" data-p-focus-depth="${escapeHtml(parallaxCfg.focusDepth)}" data-p-zoom="${escapeHtml(parallaxCfg.zoom)}" data-p-focus-blur="${escapeHtml(parallaxCfg.focusBlur)}" data-p-focus-blur-on="${escapeHtml(parallaxCfg.focusBlurOn)}" />`;
+          return `<img src="${safeSrc}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} loading="lazy" decoding="async" data-parallax-src="${safeSrc}" data-parallax-depth="${escapeHtml(depthSrc)}" data-parallax-class="${escapeHtml(extraClass)}" data-parallax-style="${escapeHtml(extraStyle)}" data-p-renderer="${escapeHtml(parallaxCfg.renderer)}" data-p-strength="${escapeHtml(parallaxCfg.strength)}" data-p-smoothing="${escapeHtml(parallaxCfg.smoothing)}" data-p-trigger="${escapeHtml(parallaxCfg.trigger)}" data-p-trigger-target="${escapeHtml(parallaxCfg.triggerTarget)}" data-p-idle="${escapeHtml(parallaxCfg.idle)}" data-p-multiplier="${escapeHtml(mult)}" data-p-focus-depth="${escapeHtml(parallaxCfg.focusDepth)}" data-p-zoom="${escapeHtml(parallaxCfg.zoom)}" data-p-focus-blur="${escapeHtml(parallaxCfg.focusBlur)}" data-p-focus-blur-on="${escapeHtml(parallaxCfg.focusBlurOn)}" />`;
         }
         mountedLocalParallax = true;
-        return `<img-auto-parallax src="${src}" src-depth="${escapeHtml(depthSrc)}" alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} renderer="${escapeHtml(parallaxCfg.renderer)}" strength="${escapeHtml(parallaxCfg.strength)}" smoothing="${escapeHtml(parallaxCfg.smoothing)}" trigger="${escapeHtml(parallaxCfg.trigger)}" trigger-target="${escapeHtml(parallaxCfg.triggerTarget)}" idle="${escapeHtml(parallaxCfg.idle)}" multiplier="${escapeHtml(mult)}" focus-depth="${escapeHtml(parallaxCfg.focusDepth)}" zoom="${escapeHtml(parallaxCfg.zoom)}" focus-blur="${escapeHtml(parallaxCfg.focusBlur)}" focus-blur-on="${escapeHtml(parallaxCfg.focusBlurOn)}"></img-auto-parallax>`;
+        return `<img-auto-parallax src="${safeSrc}" src-depth="${escapeHtml(depthSrc)}" alt="${escapeHtml(alt)}"${clsAttr}${styleAttr} renderer="${escapeHtml(parallaxCfg.renderer)}" strength="${escapeHtml(parallaxCfg.strength)}" smoothing="${escapeHtml(parallaxCfg.smoothing)}" trigger="${escapeHtml(parallaxCfg.trigger)}" trigger-target="${escapeHtml(parallaxCfg.triggerTarget)}" idle="${escapeHtml(parallaxCfg.idle)}" multiplier="${escapeHtml(mult)}" focus-depth="${escapeHtml(parallaxCfg.focusDepth)}" zoom="${escapeHtml(parallaxCfg.zoom)}" focus-blur="${escapeHtml(parallaxCfg.focusBlur)}" focus-blur-on="${escapeHtml(parallaxCfg.focusBlurOn)}"></img-auto-parallax>`;
       }
 
       // Helper to render the hero image (supports detailRatio + local 3D Auto-Parallax)
@@ -910,7 +904,7 @@
             </div>
           `;
         }
-        return `<img src="${src}"${srcsetAttrs(src, "100vw")} alt="${escapeHtml(current.title)}" fetchpriority="high" decoding="async" style="object-position: ${pos};" />`;
+        return `<img src="${escapeHtml(src)}"${srcsetAttrs(src, "100vw")} alt="${escapeHtml(current.title)}" fetchpriority="high" decoding="async" style="object-position: ${escapeHtml(pos)};" />`;
       }
 
       function applyOriginalHeroAspect(src) {
@@ -941,7 +935,7 @@
             ${topImgBlock}
             <div class="project-vertical-split">
               <div class="project-vertical-player">
-                <video src="${current.localVideo}" poster="${detailSrc || ""}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+                <video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
               </div>
               <div class="project-vertical-about">
                 ${aboutHtml}
@@ -959,7 +953,7 @@
           heroEl.innerHTML = `
             ${topImgBlock}
             <div class="project-hero-video">
-              <video src="${current.localVideo}" poster="${detailSrc || ""}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+              <video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
             </div>
           `;
           if (explicitDetailSrc) {
@@ -1007,7 +1001,7 @@
               const gallerySizes = cls === "gallery-wide"
                 ? "(max-width: 809px) 100vw, (max-width: 1439px) 100vw, 67vw"
                 : "(max-width: 809px) 100vw, (max-width: 1439px) 50vw, 33vw";
-              const imgTag = `<img src="${src}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(current.title)} Bild ${i + 1}" loading="lazy" decoding="async" />`;
+              const imgTag = `<img src="${escapeHtml(src)}"${srcsetAttrs(src, gallerySizes)} alt="${escapeHtml(current.title)} Bild ${i + 1}" loading="lazy" decoding="async" />`;
               if (cls === "gallery-original") {
                 return `<div class="gallery-nudge-frame gallery-original" data-reveal>${imgTag}</div>`;
               }
@@ -1120,27 +1114,210 @@
   }
 
   // =========================================
-  // MOBILE MENU
+  // ENACTUS KÖLN CASE STUDY (eigener Mittelteil)
   // =========================================
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mobileMenu = document.getElementById("mobile-menu");
-  const mobileLinks = document.querySelectorAll(".mobile-link");
+  function initEnactusCase(current) {
+    const root = document.getElementById("enactus-case");
+    if (!root) return;
+    document.body.classList.add("is-enactus-case");
+    root.hidden = false;
 
-  function setMenuOpen(open) {
-    menuToggle?.setAttribute("aria-expanded", String(open));
-    mobileMenu?.setAttribute("aria-hidden", String(!open));
-    mobileMenu?.classList.toggle("is-open", open);
-    document.body.style.overflow = open ? "hidden" : "";
+    // Bestehende CMS-Felder von enactus-koeln in #enactus-case spiegeln (keine neuen CMS-Kacheln nötig)
+    if (current) {
+      const kickerParts = [current.role, current.year]
+        .map((v) => String(v || "").trim())
+        .filter(Boolean);
+      const heroKicker = root.querySelector(".hero-top .mono");
+      if (heroKicker && kickerParts.length) {
+        heroKicker.textContent = kickerParts.join(" · ");
+      }
+
+      const heroLead = root.querySelector(".hero-lead");
+      const introText = String(current.intro || "").trim();
+      if (heroLead && introText) heroLead.textContent = introText;
+
+      const heroWipeEl = root.querySelector("#hero-wipe");
+      const heroImg = safeUrl(current.heroImage);
+      if (heroWipeEl && heroImg) {
+        const bgPos = String(current.objectPosition || "center center").trim();
+        heroWipeEl.style.backgroundImage = `linear-gradient(rgba(10, 10, 10, 0.58), rgba(10, 10, 10, 0.58)), url("${heroImg.replace(/"/g, "%22")}")`;
+        heroWipeEl.style.backgroundPosition = bgPos;
+      }
+
+      const aboutArr = Array.isArray(current.about) ? current.about : [];
+      const actParas = root.querySelectorAll("#innodom .act-card > p");
+      actParas.forEach((pEl, i) => {
+        const txt = String(aboutArr[i] || "").trim();
+        if (txt) pEl.textContent = txt;
+      });
+
+      const galleryArr = Array.isArray(current.gallery) ? current.gallery : [];
+      const currFigures = root.querySelectorAll("#innodom .curriculum-thumbs figure");
+
+      const videoVariants = window.PORTFOLIO_VIDEO_VARIANTS || {};
+      const pickVideoUrl = (url) => {
+        const list = videoVariants[url];
+        if (window.matchMedia("(max-width: 809px)").matches && Array.isArray(list) && list.length && list[0].src) {
+          return safeUrl(list[0].src) || url;
+        }
+        return url;
+      };
+      const isVideoSrc = (url) => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(url || ""));
+      const mountSlotMedia = (container, rawSrc, altText) => {
+        const url = safeUrl(rawSrc);
+        if (!container || !url) return;
+        if (isVideoSrc(url)) {
+          const vid = document.createElement("video");
+          vid.src = pickVideoUrl(url);
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = "metadata";
+          vid.className = "ec-slot-media";
+          vid.setAttribute("aria-label", altText || "");
+          container.replaceChildren(vid);
+        } else {
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = altText || "";
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.className = "ec-slot-media";
+          container.replaceChildren(img);
+        }
+      };
+
+      const posterImgs = root.querySelectorAll("#recruiting .poster-frame img");
+      const rivoSlots = root.querySelectorAll("#rivopump-print .rivo-slot");
+      const rmSlots = root.querySelectorAll("#rivopump-media .rm-slot");
+      const shirtSlots = root.querySelectorAll("#apparel .shirt-slot");
+      const shirtImgs = root.querySelectorAll("#apparel .shirt-fig img");
+
+      const slots = [
+        { el: root.querySelector("#recruiting .video-slot"), type: "slot", alt: "Recruiting-Video 2026" },
+        { el: posterImgs[0], type: "img" },
+        { el: posterImgs[1], type: "img" },
+        { el: root.querySelector("#rivopump-print .rivo-poster-card img"), type: "img" },
+        { el: rivoSlots[0], type: "slot", alt: "Rivopump Plakat im Kölner Stadtbild 1" },
+        { el: rivoSlots[1], type: "slot", alt: "Rivopump Plakat im Kölner Stadtbild 2" },
+        { el: rmSlots[0], type: "slot", alt: "Rivopump Crowdfunding-Video" },
+        { el: rmSlots[1], type: "slot", alt: "Rivopump Insta Recap" },
+        { el: root.querySelector("#rivopump-media .rm-photo"), type: "img" },
+        { el: rmSlots[2], type: "slot", alt: "Rivopump Content-Ausarbeitung" },
+        { el: shirtSlots[0], type: "slot", alt: "Shirt 2026 Front" },
+        { el: shirtSlots[1], type: "slot", alt: "Shirt 2026 Back" },
+        { el: shirtImgs[0], type: "img" },
+        { el: shirtImgs[1], type: "img" },
+        { el: currFigures[0] && currFigures[0].querySelector("img"), type: "img", fig: currFigures[0] },
+        { el: currFigures[1] && currFigures[1].querySelector("img"), type: "img", fig: currFigures[1] },
+      ];
+
+      if (galleryArr.length <= 2) {
+        // Aktuelles kurzes Array (2 Einträge) bleibt sicher auf den beiden Curriculum-Bildern
+        currFigures.forEach((fig, i) => {
+          const item = galleryArr[i];
+          const rawSrc = typeof item === "string" ? item : item && item.src;
+          const imgUrl = safeUrl(rawSrc);
+          const imgEl = fig.querySelector("img");
+          if (imgEl && imgUrl) imgEl.src = imgUrl;
+          const cap = item && typeof item === "object" ? String(item.caption || "").trim() : "";
+          const capEl = fig.querySelector("figcaption");
+          if (capEl && cap) capEl.textContent = cap;
+        });
+      } else {
+        // Ab 3 Einträgen in der CMS-Galerie werden #1–#16 direkt auf alle Foto- & Video-Slots gelegt
+        slots.forEach((slot, i) => {
+          const item = galleryArr[i];
+          if (!slot.el || !item) return;
+          const rawSrc = typeof item === "string" ? item : item.src;
+          const url = safeUrl(rawSrc);
+          if (!url) return;
+          if (slot.type === "slot") {
+            mountSlotMedia(slot.el, url, slot.alt);
+          } else {
+            slot.el.src = url;
+            const cap = typeof item === "object" ? String(item.caption || "").trim() : "";
+            const capEl = slot.fig && slot.fig.querySelector("figcaption");
+            if (capEl && cap) capEl.textContent = cap;
+          }
+        });
+      }
+    }
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const heroTrack = root.querySelector("#hero-track");
+    const heroLogo = root.querySelector("#hero-logo");
+    const heroLine = root.querySelector("#hero-line");
+    const heroWipe = root.querySelector("#hero-wipe");
+    const rivoHero = root.querySelector("#rivopump");
+    const rotor = root.querySelector("#waterwheel-rotor");
+    const hudPill = root.querySelector("#hud-pill");
+    const hudDot = root.querySelector("#hud-dot");
+    const hudFill = root.querySelector("#hud-fill");
+    const hudLabel = root.querySelector("#hud-label");
+    const hudSections = [...root.querySelectorAll("[data-hud]")];
+    const footer = document.getElementById("footer");
+
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const caseRect = root.getBoundingClientRect();
+      const caseProg = Math.min(1, Math.max(0, -caseRect.top / Math.max(1, caseRect.height - vh)));
+      const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
+
+      if (hudPill) {
+        hudPill.classList.toggle("is-show", caseRect.top < -vh * 0.35 && caseRect.bottom > vh * 0.6 && footerTop > vh * 0.8);
+        hudFill.style.width = `${caseProg * 100}%`;
+        let activeEl = hudSections[0];
+        for (const el of hudSections) {
+          if (el.getBoundingClientRect().top <= vh * 0.48) activeEl = el;
+        }
+        if (activeEl) {
+          const acc = activeEl.dataset.accent || "#ffc222";
+          hudLabel.textContent = activeEl.dataset.hud;
+          hudLabel.style.color = acc;
+          hudDot.style.background = acc;
+          hudFill.style.background = acc;
+        }
+      }
+
+      if (reduce) return;
+
+      if (heroTrack) {
+        const hr = heroTrack.getBoundingClientRect();
+        const hProg = Math.min(1, Math.max(0, -hr.top / Math.max(1, hr.height - vh)));
+        if (heroLine) heroLine.style.strokeDashoffset = String(1200 * (1 - Math.min(1, hProg * 2.2)));
+        if (heroLogo) heroLogo.style.transform = `translateY(${hProg * -32}px) scale(${1 + hProg * 0.06})`;
+        const wipeProg = Math.min(1, Math.max(0, (hProg - 0.38) / 0.52));
+        if (heroWipe) heroWipe.style.clipPath = `inset(${(1 - wipeProg) * 100}% 0 0 0)`;
+      }
+
+      if (rivoHero && rotor) {
+        const rr = rivoHero.getBoundingClientRect();
+        const rProg = Math.min(1, Math.max(0, (vh - rr.top) / (rr.height + vh)));
+        rotor.style.transform = `rotate(${rProg * 360}deg)`;
+      }
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+
+    const revealEls = root.querySelectorAll(".reveal");
+    if (reduce) {
+      revealEls.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach((el) => io.observe(el));
   }
-
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-    setMenuOpen(!isOpen);
-  });
-
-  mobileLinks.forEach((link) => {
-    link.addEventListener("click", () => setMenuOpen(false));
-  });
 
   // =========================================
   // FRAMER APPEAR & SCROLL ANIMATIONS
@@ -1148,8 +1325,7 @@
   function initAppear() {
     const headerEls = [
       document.querySelector(".wordmark"),
-      ...document.querySelectorAll(".nav-center .nav-link"),
-      document.querySelector(".header-right .rect-btn")
+      ...document.querySelectorAll(".nav-center .nav-link")
     ].filter(Boolean);
 
     headerEls.forEach((el, idx) => {
@@ -1177,9 +1353,7 @@
   // LENIS-STYLE INERTIA SMOOTH SCROLL (Matches rec.framer.photos)
   // =========================================
   function initSmoothScroll() {
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReduced || isTouch) return;
+    if (prefersReducedMotion || isCoarsePointer) return;
 
     document.documentElement.classList.add("lenis", "lenis-smooth");
 
@@ -1207,34 +1381,22 @@
       if (Math.abs(targetY - currentY) < 0.35) {
         currentY = targetY;
         window.scrollTo(0, currentY);
-        if (typeof window.__updateHeroAndAtd === "function") {
-          window.__updateHeroAndAtd(currentY, dt);
-        }
+        updateHeroAndAtd?.(currentY, dt);
         rafId = null;
+        smoothScrollTicking = false;
         return;
       }
 
       window.scrollTo(0, currentY);
-      if (typeof window.__updateAboutScrollParallax === "function") {
-        window.__updateAboutScrollParallax();
-      }
-      if (typeof window.__updateNextScrollParallax === "function") {
-        window.__updateNextScrollParallax();
-      }
-      if (typeof window.__updateNudgeScrollParallax === "function") {
-        window.__updateNudgeScrollParallax();
-      }
-      if (typeof window.__updateScrollCueAndProgress === "function") {
-        window.__updateScrollCueAndProgress();
-      }
-      if (typeof window.__updateHeroAndAtd === "function") {
-        window.__updateHeroAndAtd(currentY, dt);
-      }
+      scrollParallaxUpdates.forEach((fn) => fn());
+      updateScrollCueAndProgress?.();
+      updateHeroAndAtd?.(currentY, dt);
       rafId = requestAnimationFrame(tick);
     }
 
     function startTick() {
       if (!rafId) {
+        smoothScrollTicking = true;
         lastTime = performance.now();
         rafId = requestAnimationFrame(tick);
       }
@@ -1247,7 +1409,7 @@
         if (e.ctrlKey || document.body.style.overflow === "hidden") return;
         e.preventDefault();
         const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
-        const landingY = Number(window.__heroIntroLandingY) || 0;
+        const landingY = Number(heroIntroLandingY) || 0;
 
         if (landingY > 0) {
           // Reset soft detent whenever user scrolls back into the intro zone
@@ -1322,115 +1484,21 @@
   }
 
   // =========================================
-  // FRAMER ABOUT VERTICAL SCROLL-PARALLAX
-  // Moves the slightly oversized portrait inside its fixed-height window as you scroll.
+  // UNIFIED SCROLL-PARALLAX FACTORY
+  // Moves oversized tracks inside fixed frames as the user scrolls.
   // =========================================
-  function initAboutScrollParallax() {
-    const portrait = document.querySelector(".about-portrait");
-    const track = portrait?.querySelector(".about-parallax-track");
-    if (!portrait || !track) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const maxShift =
-      site && typeof site.aboutScrollParallax === "number" ? site.aboutScrollParallax : 64;
-    if (maxShift <= 0) {
-      track.style.top = "0px";
-      track.style.bottom = "0px";
-      track.style.transform = "translate3d(0px, 0px, 0px)";
-      return;
-    }
-
-    track.style.top = `-${maxShift + 8}px`;
-    track.style.bottom = `-${maxShift + 8}px`;
-
-    let ticking = false;
-
-    function update() {
-      ticking = false;
-      const rect = portrait.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      if (rect.bottom < -200 || rect.top > vh + 200) return;
-      // Normalized progress: 0 when entering bottom, 1 when leaving top
-      const progress = (vh - rect.top) / (vh + rect.height);
-      const clamped = Math.max(0, Math.min(1, progress));
-      const y = (clamped - 0.5) * 2 * maxShift;
-      track.style.transform = `translate3d(0px, ${y.toFixed(2)}px, 0px)`;
-    }
-
-    function requestUpdate() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }
-
-    window.__updateAboutScrollParallax = update;
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate, { passive: true });
-    update();
-  }
-
-  // =========================================
-  // NEXT PROJECT LANDSCAPE SCROLL-NUDGE PARALLAX
-  // Subtle vertical nudge inside each 3:2 landscape tile on scroll.
-  // =========================================
-  function initNextProjectScrollParallax() {
-    const items = Array.from(document.querySelectorAll(".next-project-band .project-media"))
-      .map((media) => ({ media, track: media.querySelector(".next-parallax-track") }))
-      .filter((x) => x.track);
-    if (!items.length) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const maxShift = 42;
-    items.forEach(({ track }) => {
-      track.style.top = `-${maxShift + 8}px`;
-      track.style.bottom = `-${maxShift + 8}px`;
-    });
-
-    let ticking = false;
-
-    function update() {
-      ticking = false;
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      items.forEach(({ media, track }) => {
-        const rect = media.getBoundingClientRect();
-        if (rect.bottom < -200 || rect.top > vh + 200) return;
-        const progress = (vh - rect.top) / (vh + rect.height);
-        const clamped = Math.max(0, Math.min(1, progress));
-        const y = (clamped - 0.5) * 2 * maxShift;
-        track.style.transform = `translate3d(0px, ${y.toFixed(2)}px, 0px)`;
-      });
-    }
-
-    function requestUpdate() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
-    }
-
-    window.__updateNextScrollParallax = update;
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate, { passive: true });
-    update();
-  }
-
-  // =========================================
-  // SUBTLE CARD & GALLERY SCROLL-NUDGE PARALLAX (±22px)
-  // =========================================
-  function initNudgeScrollParallax() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const maxShift = 22;
+  function createScrollParallax({ selector, maxShift, margin, pad, dynamic = false }) {
+    if (prefersReducedMotion) return null;
     let items = [];
     let ticking = false;
 
     function collect() {
-      items = Array.from(document.querySelectorAll(".nudge-parallax-track"))
+      items = Array.from(document.querySelectorAll(selector))
         .map((track) => ({ media: track.parentElement, track }))
         .filter((x) => x.media);
       items.forEach(({ track }) => {
-        track.style.top = `-${maxShift + 6}px`;
-        track.style.bottom = `-${maxShift + 6}px`;
+        track.style.top = `-${maxShift + pad}px`;
+        track.style.bottom = `-${maxShift + pad}px`;
       });
       update();
     }
@@ -1440,7 +1508,7 @@
       const vh = window.innerHeight || document.documentElement.clientHeight;
       items.forEach(({ media, track }) => {
         const rect = media.getBoundingClientRect();
-        if (rect.bottom < -160 || rect.top > vh + 160) return;
+        if (rect.bottom < -margin || rect.top > vh + margin) return;
         const progress = (vh - rect.top) / (vh + rect.height);
         const clamped = Math.max(0, Math.min(1, progress));
         const y = (clamped - 0.5) * 2 * maxShift;
@@ -1449,17 +1517,39 @@
     }
 
     function requestUpdate() {
+      if (smoothScrollTicking) return;
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(update);
       }
     }
 
-    window.__updateNudgeScrollParallax = update;
-    window.__refreshNudgeParallax = collect;
+    collect();
+    if (!items.length && !dynamic) return null;
+    scrollParallaxUpdates.push(update);
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate, { passive: true });
-    collect();
+    return { collect, update };
+  }
+
+  function initScrollParallaxes() {
+    const aboutTrack = document.querySelector(".about-portrait .about-parallax-track");
+    const aboutShift =
+      site && typeof site.aboutScrollParallax === "number" ? site.aboutScrollParallax : 64;
+    if (aboutTrack && !prefersReducedMotion) {
+      if (aboutShift <= 0) {
+        aboutTrack.style.top = "0px";
+        aboutTrack.style.bottom = "0px";
+        aboutTrack.style.transform = "translate3d(0px, 0px, 0px)";
+      } else {
+        createScrollParallax({ selector: ".about-portrait .about-parallax-track", maxShift: aboutShift, margin: 200, pad: 8 });
+      }
+    }
+
+    createScrollParallax({ selector: ".next-project-band .project-media .next-parallax-track", maxShift: 42, margin: 200, pad: 8 });
+
+    const nudge = createScrollParallax({ selector: ".nudge-parallax-track", maxShift: 22, margin: 160, pad: 6, dynamic: true });
+    if (nudge) refreshNudgeParallax = nudge.collect;
   }
 
   // =========================================
@@ -1485,13 +1575,14 @@
     }
 
     function requestUpdate() {
+      if (smoothScrollTicking) return;
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(update);
       }
     }
 
-    window.__updateScrollCueAndProgress = update;
+    updateScrollCueAndProgress = update;
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate, { passive: true });
     update();
@@ -1503,7 +1594,7 @@
   function initSeparators() {
     const seps = Array.from(document.querySelectorAll("[data-separator]"));
     if (!seps.length) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion) {
       seps.forEach((el) => el.classList.add("is-visible"));
       return;
     }
@@ -1527,9 +1618,7 @@
   // =========================================
   function initFloatingNav() {
     const floatNav = document.getElementById("scroll-float-nav");
-    const siteHeader = document.getElementById("hero") || document.querySelector(".site-header");
     const navLogo = document.getElementById("nav-logo-wrap");
-    const floatContact = document.getElementById("float-contact-link");
     const menuW = document.getElementById("menu-w");
     const menuTrigger = document.getElementById("menu-trigger");
     const menuLabel = document.getElementById("menu-label");
@@ -1572,25 +1661,7 @@
       menuW?.classList.remove("is-open");
       menuTrigger?.setAttribute("aria-expanded", "false");
     }
-    window.__closeDesktopMenu = closeDesktopMenu;
-
-    // On pages without the 3-phase ATD journey, fall back to IntersectionObserver
-    if (siteHeader && !document.getElementById("floating-atd-dock") && "IntersectionObserver" in window) {
-      const hdrObs = new IntersectionObserver(
-        (entries) => {
-          const headerVisible = entries[0].isIntersecting;
-          const showFloat = !headerVisible;
-          navLogo?.classList.toggle("is-visible", showFloat);
-          if (!isMobile()) {
-            menuW?.classList.toggle("is-visible", showFloat);
-            floatContact?.classList.toggle("is-visible", !showFloat);
-            if (!showFloat) closeDesktopMenu();
-          }
-        },
-        { threshold: 0.05 }
-      );
-      hdrObs.observe(siteHeader);
-    }
+    closeDesktopMenuRef = closeDesktopMenu;
 
     if (navLogo && letterGlyphs.length) {
       navLogo.addEventListener("mouseenter", () => {
@@ -1614,6 +1685,7 @@
         if (mobileOverlay?.classList.contains("is-open")) closeOverlay();
         else openOverlay();
       } else {
+        if (!menuW) return;
         const nextOpen = !menuW.classList.contains("is-open");
         menuW.classList.toggle("is-open", nextOpen);
         menuTrigger.setAttribute("aria-expanded", String(nextOpen));
@@ -1661,11 +1733,10 @@
     const allLetters = Array.from(footer.querySelectorAll(".footer-letter"));
     const revealLetters = Array.from(footer.querySelectorAll(".footer-letter--reveal"));
     const apos = footer.querySelector(".footer-apos");
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     [...allLetters, ...(apos ? [apos] : [])].forEach((el) => {
       el.addEventListener("mouseenter", () => {
-        if (prefersReduced || el.dataset.bouncing === "1") return;
+        if (prefersReducedMotion || el.dataset.bouncing === "1") return;
         el.dataset.bouncing = "1";
         el.classList.remove("is-bouncing");
         void el.getBoundingClientRect();
@@ -1681,10 +1752,10 @@
 
     const backTop = document.getElementById("back-to-top-btn");
     backTop?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
     });
 
-    if (prefersReduced) {
+    if (prefersReducedMotion) {
       footer.classList.add("is-revealed");
       svgWrap?.classList.add("is-overflow-visible");
       return;
@@ -1736,7 +1807,7 @@
       }, maxEnd + 40);
     }
 
-    window.__triggerFooterReveal = runReveal;
+    triggerFooterReveal = runReveal;
 
     const obs = new IntersectionObserver(
       (entries) => {
@@ -1782,13 +1853,10 @@
 
     const DOCK_BASE_W = 662;
     const DOCK_BASE_H = 220;
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
 
     const clampVal = (v, min, max) => (v < min ? min : v > max ? max : v);
     const lerp = (a, b, t) => a + (b - a) * t;
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
     function parseObjPos(str) {
       const s = String(str || "center 22%").trim().toLowerCase().split(/\s+/);
@@ -1842,10 +1910,10 @@
     function isHeroIntroActive() {
       return (
         page === "home" &&
-        !prefersReduced &&
-        !isTouch &&
+        !prefersReducedMotion &&
+        !isCoarsePointer &&
         window.innerWidth >= 1200 &&
-        ((window.__homeCurrentFilter || "preview") === "preview" || window.__homeCurrentFilter === "all") &&
+        (homeCurrentFilter === "preview" || homeCurrentFilter === "all") &&
         Boolean(heroIntroMedia && heroIntroStatement && hiSeg1 && hiSeg2)
       );
     }
@@ -2050,7 +2118,7 @@
     function updateHeroIntro(scrollY) {
       const firstMedia = layout.firstMediaEl;
       if (!isHeroIntroActive() || !layout.heroIntroMediaStart || !layout.firstMediaDoc || !layout.heroIntroBox) {
-        window.__heroIntroLandingY = 0;
+        heroIntroLandingY = 0;
         if (heroIntroBackdrop) {
           heroIntroBackdrop.style.opacity = "0";
           heroIntroBackdrop.style.visibility = "hidden";
@@ -2081,7 +2149,7 @@
       }
 
       const dist = Math.max(1, layout.heroIntroDistance || 300);
-      window.__heroIntroLandingY = dist;
+      heroIntroLandingY = dist;
       const rawP = clampVal(scrollY / dist, 0, 1);
       const t = easeInOutCubic(rawP);
 
@@ -2260,12 +2328,10 @@
         if (floatContact) {
           floatContact.classList.toggle("is-visible", !showMenu);
         }
-        if (!showMenu && typeof window.__closeDesktopMenu === "function") {
-          window.__closeDesktopMenu();
-        }
+        if (!showMenu) closeDesktopMenuRef?.();
       }
 
-      if (prefersReduced) {
+      if (prefersReducedMotion) {
         if (heroAtdSvg) heroAtdSvg.style.opacity = "1";
         navLogo.classList.remove("is-docking");
         navLogo.classList.toggle("is-visible", headerGone || overlayOpen);
@@ -2295,9 +2361,7 @@
       }
 
       const dockP = state.dockP;
-      if (dockP > 0.25 && typeof window.__triggerFooterReveal === "function") {
-        window.__triggerFooterReveal();
-      }
+      if (dockP > 0.25) triggerFooterReveal?.();
 
       if (overlayOpen) {
         state.isDockingActive = false;
@@ -2394,13 +2458,19 @@
         const sRatio = t;
         const x = lerp(layout.heroStartRect.left, layout.navRect.left, t);
         const y = lerp(layout.heroStartRect.top, layout.navRect.top, t);
-        const w = layout.heroStartRect.width * Math.pow(layout.navRect.width / layout.heroStartRect.width, sRatio);
-        const h = layout.heroStartRect.height * Math.pow(layout.navRect.height / layout.heroStartRect.height, sRatio);
+        let scaleX = 1;
+        let scaleY = 1;
+        if (layout.heroStartRect.width > 0 && layout.heroStartRect.height > 0) {
+          const w = layout.heroStartRect.width * Math.pow(layout.navRect.width / layout.heroStartRect.width, sRatio);
+          const h = layout.heroStartRect.height * Math.pow(layout.navRect.height / layout.heroStartRect.height, sRatio);
+          scaleX = w / DOCK_BASE_W;
+          scaleY = h / DOCK_BASE_H;
+        }
 
         floatingAtdDock.classList.add("is-active");
         floatingAtdDock.classList.remove("is-over-footer");
         floatingAtdDock.style.opacity = "1";
-        floatingAtdDock.style.transform = `translate3d(${x.toFixed(3)}px, ${y.toFixed(3)}px, 0) scale(${(w / DOCK_BASE_W).toFixed(5)}, ${(h / DOCK_BASE_H).toFixed(5)})`;
+        floatingAtdDock.style.transform = `translate3d(${x.toFixed(3)}px, ${y.toFixed(3)}px, 0) scale(${scaleX.toFixed(5)}, ${scaleY.toFixed(5)})`;
         return Math.abs(rawDockP - dockP) < 0.0005;
       }
 
@@ -2439,7 +2509,7 @@
 
     let scrollTicking = false;
     function onNativeScroll() {
-      if (scrollTicking) return;
+      if (smoothScrollTicking || scrollTicking) return;
       scrollTicking = true;
       requestAnimationFrame(() => {
         scrollTicking = false;
@@ -2458,8 +2528,8 @@
       });
     }
 
-    window.__updateHeroAndAtd = updateAll;
-    window.__remeasureHeroAndAtd = scheduleRemeasure;
+    updateHeroAndAtd = updateAll;
+    remeasureHeroAndAtd = scheduleRemeasure;
 
     window.addEventListener("scroll", onNativeScroll, { passive: true });
     window.addEventListener("resize", scheduleRemeasure, { passive: true });
@@ -2506,9 +2576,7 @@
   initFloatingNav();
   initStatementFooter();
   initHeroIntroAndAtdJourney();
-  initAboutScrollParallax();
-  initNextProjectScrollParallax();
-  initNudgeScrollParallax();
+  initScrollParallaxes();
   initScrollCueAndProgress();
   initProgressiveBottomBlur();
   initSmoothScroll();
