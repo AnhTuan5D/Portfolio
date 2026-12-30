@@ -546,5 +546,17 @@
       "w": 1600,
       "bytes": 442786
     }
+  ],
+  "assets/images/gemini_generated_image_a7877036.jpeg": [
+    {
+      "src": "assets/images/responsive/gemini_generated_image_a7877036-800w.jpg",
+      "w": 800,
+      "bytes": 100682
+    },
+    {
+      "src": "assets/images/responsive/gemini_generated_image_a7877036-1600w.jpg",
+      "w": 1600,
+      "bytes": 320138
+    }
   ]
 }

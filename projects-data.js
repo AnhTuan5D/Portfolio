@@ -702,12 +702,12 @@ window.PORTFOLIO_PROJECTS = [
     "objectPosition": "center center",
     "gallery": [
       {
-        "src": "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg",
-        "format": "wide"
+        "src": "assets/images/paper_edit_active.png",
+        "format": "original"
       },
       {
-        "src": "assets/images/paper_edit_active.png",
-        "format": "wide"
+        "src": "assets/images/gemini_generated_image_a7877036.jpeg",
+        "format": "original"
       }
     ],
     "about": [
@@ -1359,6 +1359,18 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/202606266302-1600w.jpg",
       "w": 1600,
       "bytes": 442786
+    }
+  ],
+  "assets/images/gemini_generated_image_a7877036.jpeg": [
+    {
+      "src": "assets/images/responsive/gemini_generated_image_a7877036-800w.jpg",
+      "w": 800,
+      "bytes": 100682
+    },
+    {
+      "src": "assets/images/responsive/gemini_generated_image_a7877036-1600w.jpg",
+      "w": 1600,
+      "bytes": 320138
     }
   ]
 };

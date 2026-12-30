@@ -701,12 +701,12 @@
       "objectPosition": "center center",
       "gallery": [
         {
-          "src": "assets/images/whatsapp-image-2026-10-15-at-17-34-09.jpeg",
-          "format": "wide"
+          "src": "assets/images/paper_edit_active.png",
+          "format": "original"
         },
         {
-          "src": "assets/images/paper_edit_active.png",
-          "format": "wide"
+          "src": "assets/images/gemini_generated_image_a7877036.jpeg",
+          "format": "original"
         }
       ],
       "about": [
