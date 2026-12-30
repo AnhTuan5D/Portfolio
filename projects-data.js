@@ -80,7 +80,7 @@ window.PORTFOLIO_PROJECTS = [
     "year": "2026",
     "client": "Band WILDIVE",
     "role": "Foto, Kamera & Showreel-Schnitt",
-    "intro": "8 Shows durch Malaysia, Singapur und Indonesien. Begleitung in Foto und Video Produktion und Social-Media Output on Tour",
+    "intro": "8 Shows in Südostasien. Foto, Video und Social Media direkt auf Tour.",
     "heroImage": "assets/images/wildive-1.jpg",
     "hoverImage": "assets/images/wildive-1.jpg",
     "localVideo": "assets/videos/wildive-showreel.mp4",
@@ -138,11 +138,31 @@ window.PORTFOLIO_PROJECTS = [
       }
     ],
     "about": [
-      "Anfang 2026 habe ich die Kölner Band WILDIVE mit Foto- und Videokamera auf ihrer DIY-Tour durch Malaysia, Singapur und Indonesien begleitet. Entstanden sind Foto-Serien und Bewegtbild aus acht Clubs, Backstage-Räumen und Nächten zwischen den Spielorten.",
-      "Sowohl die eingebetteten Foto- und Video-Beiträge der Tour als auch das 31-Sekunden-Showreel stammen von mir (Schnitt des Showreels in DaVinci Resolve Studio). Die 23-minütige Langfassung auf YouTube schnitt und gradete Lars Köppl."
+      "Auf der DIY-Tour von WILDIVE durch Malaysia, Singapur und Indonesien (8 Shows) habe ich Foto, Video und den laufenden Instagram-Kanal übernommen. Neben täglichen Updates und Fotostrecken aus den Clubs entstand dort auch das Material für die Tour-Doku auf YouTube.",
+      "Insgesamt wurden 21.508 Konten erreicht (+30,7 %) und 90 Klicks auf externe Links gezählt (+60,7 %). Die meisten Aufrufe liefen über klassische Foto-Beiträge (52,1 %). Ein einzelner Live-Post erreichte das 2,6-Fache des üblichen Schnitts, davon 73,7 % Nicht-Follower."
+    ],
+    "stats": [
+      {
+        "src": "assets/images/wildive-stat-01-reach.svg",
+        "alt": "167,6K Aufrufe — 52,8% Nicht-Follower"
+      },
+      {
+        "src": "assets/images/wildive-stat-02-profile.svg",
+        "alt": "+96,6% Profilaktivitäten — 7.059 gesamt"
+      },
+      {
+        "src": "assets/images/wildive-stat-03-growth.svg",
+        "alt": "+26,9% Follower-Wachstum — +400 neue Follower"
+      },
+      {
+        "src": "assets/images/wildive-stat-04-engagement.svg",
+        "alt": "5.574 Interaktionen — 2,6× Reichweite auf Top-Live-Post"
+      }
     ],
     "url": "https://www.youtube.com/watch?v=iQ97GzYqkv0",
     "urlLabel": "Komplette Doku ↗",
+    "secondaryUrl": "https://www.instagram.com/wildive.band/",
+    "secondaryUrlLabel": "Instagram",
     "embedsCredit": "FOTO & VIDEO: ANH-TUAN DOAN",
     "instagramEmbeds": [],
     "parallax": {

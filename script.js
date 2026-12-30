@@ -803,6 +803,7 @@
       const yearEl = document.getElementById("meta-year");
       const clientEl = document.getElementById("meta-client");
       const heroEl = document.getElementById("project-hero-media");
+      const statsCol = document.getElementById("project-stats-col");
       const aboutCol = document.getElementById("project-about-col");
       const galleryEl = document.getElementById("project-gallery-band");
       const nextGrid = document.getElementById("next-projects-grid");
@@ -827,10 +828,28 @@
         : "";
 
       const paras = (current.about || []).map((t) => `<p>${t}</p>`).join("");
-      const cta = current.url
-        ? `<div style="margin-top: 8px;"><a href="${current.url}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${current.urlLabel || "Open Live Link ↗"}</a></div>`
+      const ctaButtons = [];
+      if (current.url) {
+        ctaButtons.push(`<a href="${escapeHtml(current.url)}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${escapeHtml(current.urlLabel || "Open Live Link ↗")}</a>`);
+      }
+      if (current.secondaryUrl) {
+        ctaButtons.push(`<a href="${escapeHtml(current.secondaryUrl)}" target="_blank" rel="noopener noreferrer" class="rect-btn rect-btn--dark">${escapeHtml(current.secondaryUrlLabel || "Link")}</a>`);
+      }
+      const cta = ctaButtons.length
+        ? `<div class="project-cta-group">${ctaButtons.join("")}</div>`
         : "";
       const aboutHtml = `<div class="project-about-head"><span class="mono-label">About</span>${tagsListHtml}</div>${paras}${cta}`;
+
+      if (statsCol && Array.isArray(current.stats) && current.stats.length) {
+        statsCol.hidden = false;
+        statsCol.innerHTML = `<span class="mono-label">Results · 30 Tage</span><div class="project-stats-row">${current.stats
+          .map((st) => {
+            const src = typeof st === "string" ? st : st.src;
+            const alt = typeof st === "string" ? `${current.title} Statistik` : st.alt || `${current.title} Statistik`;
+            return `<img class="project-stat-icon" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" />`;
+          })
+          .join("")}</div>`;
+      }
 
       const useAutoParallax =
         current.autoParallax === true ||

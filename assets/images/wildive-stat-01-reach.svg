@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 190" width="180" height="190" role="img" aria-labelledby="t1 d1">
+  <title id="t1">167,6K Aufrufe · 52,8% Nicht-Follower</title>
+  <desc id="d1">167.650 organische Aufrufe in 60 Tagen, davon 52,8 Prozent Nicht-Follower und 47,2 Prozent Follower.</desc>
+  <defs>
+    <style>
+      .num { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 800; letter-spacing: -0.04em; fill: #000000; }
+      .cap { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; letter-spacing: 0.01em; fill: #000000; }
+      .sub { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.01em; fill: #3a3a3a; }
+    </style>
+  </defs>
+
+  <!-- Thick Editorial Donut: r=40, C=251.33 -> 52.8% = 132.70, 47.2% = 118.63 -->
+  <g transform="translate(90, 58)">
+    <!-- Remainder: Follower 47,2% (#d6d6d6) -->
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#d6d6d6" stroke-width="25" />
+    <!-- Primary: Nicht-Follower 52,8% (#000000) -->
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#000000" stroke-width="25"
+            stroke-dasharray="132.70 118.63" transform="rotate(-90)" />
+    <!-- Crisp white dashed centerline inside ring -->
+    <circle cx="0" cy="0" r="40" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="2 3" />
+    <!-- Crisp white radial cuts at 0% (top) and 52.8% -->
+    <line x1="0" y1="-26" x2="0" y2="-54" stroke="#ffffff" stroke-width="2.5" />
+    <line x1="-4.6" y1="26" x2="-9.5" y2="53" stroke="#ffffff" stroke-width="2.5" />
+  </g>
+
+  <!-- Heavy Tight Display Number -->
+  <text class="num" x="90" y="148" text-anchor="middle" font-size="36">167,6K</text>
+
+  <!-- Compact Editorial Caption -->
+  <text class="cap" x="90" y="168" text-anchor="middle" font-size="11.5">Aufrufe (30 Tage)</text>
+  <text class="sub" x="90" y="183" text-anchor="middle" font-size="10.5">52,8% Nicht-Follower</text>
+</svg>

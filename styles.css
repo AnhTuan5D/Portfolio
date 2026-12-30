@@ -1583,6 +1583,82 @@ img-auto-parallax[data-state="ready"]::part(img) {
   color: var(--ink-strong);
 }
 
+.project-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.project-stats-col {
+  grid-column: 1;
+  align-self: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  container-type: inline-size;
+  container-name: stats-col;
+}
+
+.project-stats-col[hidden] {
+  display: none;
+}
+
+.project-stats-col .mono-label {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.project-stats-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 185px));
+  justify-content: center;
+  gap: 16px;
+}
+
+.project-stat-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Desktop/Tablet (>= 810px): seamless switch to 2x2 at 759px col width so icon size stays ~170-185px with zero jump */
+@container stats-col (max-width: 759px) {
+  .project-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 178px));
+    gap: 18px 20px;
+  }
+}
+
+@media (max-width: 809px) {
+  .project-stats-col {
+    order: 2;
+    align-items: flex-start;
+    margin-top: 8px;
+    container-type: normal;
+  }
+
+  .project-stats-col .mono-label {
+    text-align: left;
+  }
+
+  .project-stats-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 479px) {
+  .project-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .project-gallery-band {
   display: grid;
   grid-template-columns: 1fr 1fr;
