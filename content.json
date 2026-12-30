@@ -16,18 +16,17 @@
       "Videograf.",
       "Köln / Bonn."
     ],
-    "aboutPortrait": "assets/images/1798330452344.jpg",
+    "aboutPortrait": "assets/images/image_a2e6c0d2.jpeg",
     "aboutPortraitPosition": "50% 28%",
     "aboutAutoParallax": true,
     "aboutScrollParallax": 64,
-    "aboutParallaxDepthMap": "assets/images/1798330452344.depth.png",
     "aboutParallax": {
       "renderer": "auto",
       "model": "depth-anything",
       "resolution": 644,
       "strength": 0.064,
       "smoothing": 600,
-      "trigger": "hover scroll",
+      "trigger": "scroll",
       "triggerTarget": "self",
       "idle": "sway",
       "multiplierX": 0,
@@ -64,7 +63,8 @@
       }
     ],
     "footerTagline": "Design · Film · Projektmanagement",
-    "footerCopyright": "© 2026 Anh-Tuan Doan. All rights reserved."
+    "footerCopyright": "© 2026 Anh-Tuan Doan. All rights reserved.",
+    "aboutParallaxDepthMap": "assets/images/image_a2e6c0d2.depth.png"
   },
   "projects": [
     {

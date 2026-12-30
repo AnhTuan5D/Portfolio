@@ -558,5 +558,17 @@
       "w": 1600,
       "bytes": 320138
     }
+  ],
+  "assets/images/image_a2e6c0d2.jpeg": [
+    {
+      "src": "assets/images/responsive/image_a2e6c0d2-800w.jpg",
+      "w": 600,
+      "bytes": 53960
+    },
+    {
+      "src": "assets/images/responsive/image_a2e6c0d2-1600w.jpg",
+      "w": 1200,
+      "bytes": 208798
+    }
   ]
 }

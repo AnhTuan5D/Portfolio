@@ -16,18 +16,17 @@ window.PORTFOLIO_SITE = {
     "Videograf.",
     "Köln / Bonn."
   ],
-  "aboutPortrait": "assets/images/1798330452344.jpg",
+  "aboutPortrait": "assets/images/image_a2e6c0d2.jpeg",
   "aboutPortraitPosition": "50% 28%",
   "aboutAutoParallax": true,
   "aboutScrollParallax": 64,
-  "aboutParallaxDepthMap": "assets/images/1798330452344.depth.png",
   "aboutParallax": {
     "renderer": "auto",
     "model": "depth-anything",
     "resolution": 644,
     "strength": 0.064,
     "smoothing": 600,
-    "trigger": "hover scroll",
+    "trigger": "scroll",
     "triggerTarget": "self",
     "idle": "sway",
     "multiplierX": 0,
@@ -64,7 +63,8 @@ window.PORTFOLIO_SITE = {
     }
   ],
   "footerTagline": "Design · Film · Projektmanagement",
-  "footerCopyright": "© 2026 Anh-Tuan Doan. All rights reserved."
+  "footerCopyright": "© 2026 Anh-Tuan Doan. All rights reserved.",
+  "aboutParallaxDepthMap": "assets/images/image_a2e6c0d2.depth.png"
 };
 
 window.PORTFOLIO_PROJECTS = [
@@ -1371,6 +1371,18 @@ window.PORTFOLIO_MEDIA_VARIANTS = {
       "src": "assets/images/responsive/gemini_generated_image_a7877036-1600w.jpg",
       "w": 1600,
       "bytes": 320138
+    }
+  ],
+  "assets/images/image_a2e6c0d2.jpeg": [
+    {
+      "src": "assets/images/responsive/image_a2e6c0d2-800w.jpg",
+      "w": 600,
+      "bytes": 53960
+    },
+    {
+      "src": "assets/images/responsive/image_a2e6c0d2-1600w.jpg",
+      "w": 1200,
+      "bytes": 208798
     }
   ]
 };
