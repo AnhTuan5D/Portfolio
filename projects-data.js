@@ -78,7 +78,7 @@ window.PORTFOLIO_PROJECTS = [
       "Marketing"
     ],
     "year": "2026",
-    "client": "Band WILDIVE",
+    "client": "WILDIVE Band",
     "role": "Foto, Kamera & Showreel-Schnitt",
     "intro": "8 Shows in Südostasien. Foto, Video und Social Media direkt auf Tour.",
     "heroImage": "assets/images/wildive-1.jpg",
@@ -542,6 +542,100 @@ window.PORTFOLIO_PROJECTS = [
     "detailObjectPosition": "50% 41%"
   },
   {
+    "id": "rivopump-crowdfunding",
+    "title": "Rivopump Crowdfunding",
+    "category": "Marketing",
+    "filters": [
+      "Marketing"
+    ],
+    "year": "2025",
+    "client": "Rivopump",
+    "role": "Projektleitung",
+    "intro": "1.000 Plakate im Raum Köln für das Social Start-up Rivopump.",
+    "heroImage": "assets/images/rivopump-wave-gro--plakat-2.png",
+    "objectPosition": "center center",
+    "gallery": [
+      {
+        "src": "assets/images/rivopump-wave-gro--plakat-2.png",
+        "format": "original"
+      },
+      {
+        "src": "assets/images/crowedfunding-2026-final.svg",
+        "format": "original"
+      }
+    ],
+    "about": [
+      "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
+      "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
+    ],
+    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
+    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    },
+    "urlLabel": "",
+    "url": ""
+  },
+  {
+    "id": "enactus-koeln",
+    "title": "Enactus Köln",
+    "category": "Marketing · Video",
+    "filters": [
+      "Video",
+      "Foto",
+      "Marketing"
+    ],
+    "year": "2024–2026",
+    "client": "Enactus Köln",
+    "role": "Marketing & Content Lead",
+    "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
+    "heroImage": "assets/images/202606266302.jpg",
+    "objectPosition": "center center",
+    "gallery": [
+      {
+        "src": "assets/images/enactus-2.jpg",
+        "format": "default"
+      },
+      {
+        "src": "assets/images/enactus-1.jpg",
+        "format": "default"
+      }
+    ],
+    "about": [
+      "Seit 2021 engagiere ich mich bei Enactus in Bonn und seit 2024 als Marketing und Content Lead in Köln. Mit dem Team gewannen wir dreimal den Enactus Germany National Cup.",
+      "Ich plane und produziere Recruiting-Videos, Pitch-Filme und Infoscreens für die WiSo-Fakultät, begleite Messeauftritte und gestalte Team-Merchandise, darunter die ARMEDANGELS × Enactus Kollektion mit abstraktem KVB-Netzplan."
+    ],
+    "parallax": {
+      "renderer": "auto",
+      "model": "depth-anything",
+      "resolution": 518,
+      "strength": 0.02,
+      "smoothing": 650,
+      "trigger": "auto",
+      "triggerTarget": "self",
+      "idle": "sway",
+      "multiplierX": 0.7,
+      "multiplierY": 0.7,
+      "focusDepth": 0.5,
+      "zoom": "auto",
+      "focusBlur": 0.15,
+      "focusBlurOn": "hover"
+    }
+  },
+  {
     "id": "rivo_crowdfunding_26",
     "title": "Rivopump Crowdfunding",
     "category": "Video",
@@ -593,54 +687,6 @@ window.PORTFOLIO_PROJECTS = [
     }
   },
   {
-    "id": "rivopump-crowdfunding",
-    "title": "Rivopump Crowdfunding",
-    "category": "Marketing",
-    "filters": [
-      "Marketing"
-    ],
-    "year": "2025",
-    "client": "Rivopump",
-    "role": "Projektleitung",
-    "intro": "1.000 Plakate im Raum Köln für das Social Start-up Rivopump.",
-    "heroImage": "assets/images/rivopump-wave-gro--plakat-2.png",
-    "objectPosition": "center center",
-    "gallery": [
-      {
-        "src": "assets/images/rivopump-wave-gro--plakat-2.png",
-        "format": "original"
-      },
-      {
-        "src": "assets/images/crowedfunding-2026-final.svg",
-        "format": "original"
-      }
-    ],
-    "about": [
-      "In Kooperation mit Ströer hingen einen Monat lang 1.000 Plakate im Raum Köln. Ich habe die Kampagne geleitet und die Motive fotografisch begleitet.",
-      "Innerhalb dieses Monats sammelte die Crowdfunding-Kampagne über 10.000 € für die autarke Flusspumpe von Rivopump ein."
-    ],
-    "detailHeroImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
-    "hoverImage": "assets/images/fireshot-capture-004---wasser-fu-r-wachstum_-die-rivopump---die-autarke-wasserpumpe-mit-de_---www-startnext-com-1.jpg",
-    "parallax": {
-      "renderer": "auto",
-      "model": "depth-anything",
-      "resolution": 518,
-      "strength": 0.02,
-      "smoothing": 650,
-      "trigger": "auto",
-      "triggerTarget": "self",
-      "idle": "sway",
-      "multiplierX": 0.7,
-      "multiplierY": 0.7,
-      "focusDepth": 0.5,
-      "zoom": "auto",
-      "focusBlur": 0.15,
-      "focusBlurOn": "hover"
-    },
-    "urlLabel": "",
-    "url": ""
-  },
-  {
     "id": "ai-davinci-plugin",
     "title": "AI Paperedit Plugin",
     "category": "Development",
@@ -670,52 +716,6 @@ window.PORTFOLIO_PROJECTS = [
       "Im Interface lassen sich Clips per Drag & Drop sortieren, mit Refine Edit oder Ask Claude nachschärfen und als PDF exportieren. Ein Klick auf Apply baut die neue Auto-Cut-Timeline framegenau in Resolve, pegelt Clips auf −24 dBFS RMS ein und setzt blaue Kapitel-Marker."
     ],
     "detailHeroImage": "assets/images/paper_edit_active.png",
-    "parallax": {
-      "renderer": "auto",
-      "model": "depth-anything",
-      "resolution": 518,
-      "strength": 0.02,
-      "smoothing": 650,
-      "trigger": "auto",
-      "triggerTarget": "self",
-      "idle": "sway",
-      "multiplierX": 0.7,
-      "multiplierY": 0.7,
-      "focusDepth": 0.5,
-      "zoom": "auto",
-      "focusBlur": 0.15,
-      "focusBlurOn": "hover"
-    }
-  },
-  {
-    "id": "enactus-koeln",
-    "title": "Enactus Köln",
-    "category": "Marketing · Video",
-    "filters": [
-      "Video",
-      "Foto",
-      "Marketing"
-    ],
-    "year": "2024–2026",
-    "client": "Enactus Köln",
-    "role": "Marketing & Content Lead",
-    "intro": "Recruiting-Filme, Infoscreens an der WiSo-Fakultät und Team-Merch für Enactus Köln.",
-    "heroImage": "assets/images/202606266302.jpg",
-    "objectPosition": "center center",
-    "gallery": [
-      {
-        "src": "assets/images/enactus-2.jpg",
-        "format": "default"
-      },
-      {
-        "src": "assets/images/enactus-1.jpg",
-        "format": "default"
-      }
-    ],
-    "about": [
-      "Seit 2021 engagiere ich mich bei Enactus in Bonn und seit 2024 als Marketing und Content Lead in Köln. Mit dem Team gewannen wir dreimal den Enactus Germany National Cup.",
-      "Ich plane und produziere Recruiting-Videos, Pitch-Filme und Infoscreens für die WiSo-Fakultät, begleite Messeauftritte und gestalte Team-Merchandise, darunter die ARMEDANGELS × Enactus Kollektion mit abstraktem KVB-Netzplan."
-    ],
     "parallax": {
       "renderer": "auto",
       "model": "depth-anything",
