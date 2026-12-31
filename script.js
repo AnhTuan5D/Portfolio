@@ -949,7 +949,22 @@
           ? `<a href="${escapeHtml(safeUrl(videoBtnUrl))}" target="_blank" rel="noopener noreferrer" class="project-video-link" aria-label="${escapeHtml(videoBtnText)}">${videoHtml}<span class="project-video-overlay"><span class="project-video-overlay-label">${escapeHtml(videoBtnText)}</span></span></a>`
           : videoHtml;
 
-        if (current.localVideo && current.isVerticalVideo) {
+        const videoBesideAbout = current.videoBesideAbout !== undefined
+          ? Boolean(current.videoBesideAbout)
+          : Boolean(current.isVerticalVideo);
+        const rawVideoAspect = current.videoAspect || (current.isVerticalVideo ? "9/16" : "16/9");
+        const allowedVideoAspects = new Set(["original", "16/9", "4/3", "1/1", "4/5", "9/16"]);
+        const videoAspect = allowedVideoAspects.has(rawVideoAspect) ? rawVideoAspect : "16/9";
+        const videoAspectSlug = videoAspect.replace("/", "-");
+        const videoSplitClass = videoAspect === "original"
+          ? "is-original"
+          : (videoAspect === "16/9" || videoAspect === "4/3")
+            ? "is-landscape"
+            : videoAspect === "1/1"
+              ? "is-square"
+              : "is-portrait";
+
+        if (current.localVideo && videoBesideAbout) {
           heroEl.classList.add("project-hero-media--vertical");
           if (current.detailRatio) heroEl.classList.add(`ratio-${current.detailRatio}`);
           const topImgBlock = explicitDetailSrc
@@ -957,8 +972,8 @@
             : "";
           heroEl.innerHTML = `
             ${topImgBlock}
-            <div class="project-vertical-split">
-              <div class="project-vertical-player">
+            <div class="project-vertical-split ${videoSplitClass}">
+              <div class="project-vertical-player video-ratio-${videoAspectSlug}">
                 ${wrapVideoHtml(`<video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>`)}
               </div>
               <div class="project-vertical-about">
@@ -976,7 +991,7 @@
             : "";
           heroEl.innerHTML = `
             ${topImgBlock}
-            <div class="project-hero-video">
+            <div class="project-hero-video video-ratio-${videoAspectSlug}">
               ${wrapVideoHtml(`<video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>`)}
             </div>
           `;

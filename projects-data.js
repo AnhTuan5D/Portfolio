@@ -412,7 +412,12 @@ window.PORTFOLIO_PROJECTS = [
       "focusBlurOn": "hover"
     },
     "detailObjectPosition": "50% 24%",
-    "detailHeroImage": "assets/videos/title-hauptbild-portfolio.mp4"
+    "detailHeroImage": "assets/videos/title-hauptbild-portfolio.mp4",
+    "url": "https://www.instagram.com/reel/Dd_wAh6iN0G/",
+    "urlLabel": "ZUM REEL",
+    "videoButtonEnabled": true,
+    "videoButtonText": "zum Reel",
+    "videoButtonUrl": "https://www.instagram.com/reel/Dd_wAh6iN0G/"
   },
   {
     "id": "green-juice",
@@ -1133,13 +1138,21 @@ window.PORTFOLIO_PROJECTS = [
     "url": "https://www.youtube.com/watch?v=l95RNsnlfVI",
     "urlLabel": "Zum aktuellen Video",
     "heroRatio": "original",
-    "detailHeroImage": "assets/videos/rivopump_cf_2026_119mb.mp4",
     "detailObjectPosition": "50% 50%",
     "detailRatio": "original",
     "autoParallax": true,
     "parallaxDepthMaps": {
-      "assets/images/water-3.png": "assets/images/water-3.depth.png"
-    }
+      "assets/images/water-3.png": "assets/images/water-3.depth.png",
+      "assets/images/water-2.png": "assets/images/water-2.depth.png"
+    },
+    "videoButtonEnabled": true,
+    "videoButtonUrl": "https://www.youtube.com/watch?v=l95RNsnlfVI",
+    "videoButtonText": "zum Video",
+    "localVideo": "assets/videos/rivopump_cf_2026_119mb.mp4",
+    "videoBesideAbout": true,
+    "videoAspect": "16/9",
+    "isVerticalVideo": false,
+    "detailHeroImage": "assets/images/water-2.png"
   },
   {
     "id": "ai-davinci-plugin",
