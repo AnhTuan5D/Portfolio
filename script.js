@@ -8,7 +8,6 @@
   let videoObserver = null;
   let parallaxObserver = null;
   let parallaxRuntimeLoaded = false;
-  let gateUnlocked = !document.getElementById("password-gate") || sessionStorage.getItem("atd_portfolio_unlocked") === "1";
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
@@ -162,7 +161,7 @@
       (entries) => {
         entries.forEach((entry) => {
           const vid = entry.target;
-          if (entry.isIntersecting && gateUnlocked) {
+          if (entry.isIntersecting) {
             startLazyVideo(vid);
           } else {
             if (!vid.paused) vid.pause();
@@ -176,11 +175,9 @@
       enforceSilentVideo(v);
       videoObserver.observe(v);
       // Immediately start videos already near/in the viewport after filter swaps
-      if (gateUnlocked) {
-        const rect = v.getBoundingClientRect();
-        if (rect.top < vh + 220 && rect.bottom > -220) {
-          startLazyVideo(v);
-        }
+      const rect = v.getBoundingClientRect();
+      if (rect.top < vh + 220 && rect.bottom > -220) {
+        startLazyVideo(v);
       }
     });
   }
@@ -330,88 +327,6 @@
       </a>
     `;
   }
-
-  // =========================================
-  // FULLSCREEN PASSWORD GATE (Empty password = Enter opens immediately)
-  // =========================================
-  function initPasswordGate() {
-    const gate = document.getElementById("password-gate");
-    if (!gate) return;
-
-    const requiredPassword = (site && typeof site.gatePassword === "string") ? site.gatePassword.trim() : "";
-    const storageKey = "atd_portfolio_unlocked";
-    const bgVideo = document.getElementById("gate-bg-video");
-    const form = document.getElementById("gate-form");
-    const input = document.getElementById("gate-input");
-    const errorEl = document.getElementById("gate-error");
-
-    function unlock(immediate = false) {
-      sessionStorage.setItem(storageKey, "1");
-      gateUnlocked = true;
-      if (immediate) {
-        gate.style.display = "none";
-      } else {
-        gate.classList.add("is-unlocked");
-        setTimeout(() => {
-          gate.style.display = "none";
-        }, 560);
-      }
-      document.body.style.overflow = "";
-      if (bgVideo) bgVideo.pause();
-      const introVid = document.getElementById("hero-intro-video");
-      if (introVid && introVid.dataset.src) {
-        if (!introVid.getAttribute("src")) {
-          introVid.src = introVid.dataset.src;
-        }
-        introVid.play().catch(() => {});
-      }
-      observeLazyVideos();
-      if (remeasureHeroAndAtd) {
-        requestAnimationFrame(() => remeasureHeroAndAtd());
-      }
-    }
-
-    if (sessionStorage.getItem(storageKey) === "1") {
-      unlock(true);
-      return;
-    }
-
-    // Only load gate background video when gate is actually shown
-    if (bgVideo && !bgVideo.getAttribute("src") && bgVideo.dataset.src) {
-      bgVideo.src = bgVideo.dataset.src;
-      bgVideo.play().catch(() => {});
-      // Warm up hero-intro-video from cache once gate video has data so unlock is instant
-      bgVideo.addEventListener("loadeddata", () => {
-        const introVid = document.getElementById("hero-intro-video");
-        if (introVid && introVid.dataset.src && !introVid.getAttribute("src")) {
-          introVid.src = introVid.dataset.src;
-          introVid.load();
-        }
-      }, { once: true });
-    }
-
-    document.body.style.overflow = "hidden";
-    if (input) {
-      input.placeholder = requiredPassword
-        ? "Passwort eingeben"
-        : "Passwort (aktuell offen — Enter)";
-      setTimeout(() => input.focus(), 50);
-    }
-
-    form?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = (input?.value || "").trim();
-      if (!requiredPassword || val === requiredPassword) {
-        if (errorEl) errorEl.hidden = true;
-        unlock(false);
-      } else {
-        if (errorEl) errorEl.hidden = false;
-        input?.select();
-      }
-    });
-  }
-
-  initPasswordGate();
 
   // =========================================
   // HOME PAGE LOGIC
@@ -2451,7 +2366,7 @@
 
         if (heroIntroVideo && heroIntroVideo.dataset.src) {
           heroIntroVideo.hidden = false;
-          if (gateUnlocked && !heroIntroVideo.getAttribute("src")) {
+          if (!heroIntroVideo.getAttribute("src")) {
             heroIntroVideo.src = heroIntroVideo.dataset.src;
           }
           if (heroIntroVideo.videoWidth > 0 && heroIntroVideo.videoHeight > 0) {
@@ -2639,13 +2554,11 @@
         }
 
         if (hasIntroVideo) {
-          if (gateUnlocked) {
-            if (!heroIntroVideo.getAttribute("src")) {
-              heroIntroVideo.src = heroIntroVideo.dataset.src;
-            }
-            if (heroIntroVideo.paused) {
-              heroIntroVideo.play().catch(() => {});
-            }
+          if (!heroIntroVideo.getAttribute("src")) {
+            heroIntroVideo.src = heroIntroVideo.dataset.src;
+          }
+          if (heroIntroVideo.paused) {
+            heroIntroVideo.play().catch(() => {});
           }
           if (layout.vidReady && layout.vidNatW > 0 && layout.vidNatH > 0) {
             const vNatW = layout.vidNatW;
