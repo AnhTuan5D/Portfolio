@@ -694,5 +694,86 @@
       "w": 1600,
       "bytes": 499767
     }
+  ],
+  "assets/images/enactus/enactus-koeln-logo.png": [
+    {
+      "src": "assets/images/responsive/enactus-koeln-logo-png-800w.jpg",
+      "w": 800,
+      "bytes": 6477
+    },
+    {
+      "src": "assets/images/responsive/enactus-koeln-logo-png-1600w.jpg",
+      "w": 1600,
+      "bytes": 22985
+    }
+  ],
+  "assets/images/enactus/national-champion-2026.jpg": [
+    {
+      "src": "assets/images/responsive/national-champion-2026-800w.jpg",
+      "w": 800,
+      "bytes": 138783
+    },
+    {
+      "src": "assets/images/responsive/national-champion-2026-1600w.jpg",
+      "w": 1600,
+      "bytes": 459322
+    }
+  ],
+  "assets/images/enactus/recruiting-poster-1.png": [
+    {
+      "src": "assets/images/responsive/recruiting-poster-1-png-800w.jpg",
+      "w": 566,
+      "bytes": 90125
+    }
+  ],
+  "assets/images/enactus/recruiting-poster-2.png": [
+    {
+      "src": "assets/images/responsive/recruiting-poster-2-png-800w.jpg",
+      "w": 566,
+      "bytes": 80277
+    }
+  ],
+  "assets/images/enactus/rivopump-signet.png": [
+    {
+      "src": "assets/images/responsive/rivopump-signet-png-800w.jpg",
+      "w": 800,
+      "bytes": 7001
+    },
+    {
+      "src": "assets/images/responsive/rivopump-signet-png-1600w.jpg",
+      "w": 1600,
+      "bytes": 24906
+    }
+  ],
+  "assets/images/rivopump-1.png": [
+    {
+      "src": "assets/images/responsive/rivopump-1-png-800w.jpg",
+      "w": 800,
+      "bytes": 102892
+    }
+  ],
+  "assets/images/enactus/shirt-2025-tragefoto.jpg": [
+    {
+      "src": "assets/images/responsive/shirt-2025-tragefoto-800w.jpg",
+      "w": 800,
+      "bytes": 82320
+    },
+    {
+      "src": "assets/images/responsive/shirt-2025-tragefoto-1600w.jpg",
+      "w": 1600,
+      "bytes": 307737
+    }
+  ],
+  "assets/images/enactus/shirt-2025-illustration.png": [
+    {
+      "src": "assets/images/responsive/shirt-2025-illustration-png-800w.jpg",
+      "w": 555,
+      "bytes": 119089
+    },
+    {
+      "src": "assets/images/responsive/shirt-2025-illustration-png-1600w.jpg",
+      "w": 1111,
+      "bytes": 323656
+    }
   ]
 }

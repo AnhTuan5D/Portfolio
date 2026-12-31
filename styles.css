@@ -1333,6 +1333,7 @@ img-auto-parallax[data-state="ready"]::part(img) {
 }
 
 .project-vertical-player {
+  position: relative;
   width: 100%;
   max-width: 440px;
   aspect-ratio: 9 / 16;
@@ -1347,6 +1348,45 @@ img-auto-parallax[data-state="ready"]::part(img) {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.project-video-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.project-video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.58);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.project-video-overlay-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.project-video-link:hover .project-video-overlay,
+.project-video-link:focus-visible .project-video-overlay {
+  opacity: 1;
 }
 
 .project-vertical-about {
@@ -3536,6 +3576,117 @@ body.is-enactus-case .project-embeds-band {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+.enactus-case .ec-media-anchor {
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+.enactus-case .ec-signet-anchor {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 24px;
+}
+.enactus-case .ec-signet-anchor .rivo-signet {
+  margin-bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+.enactus-case .ec-rm-photo-anchor {
+  width: 100%;
+}
+.enactus-case .ec-media-anchor img,
+.enactus-case .ec-media-anchor video,
+.enactus-case .ec-media-anchor img-auto-parallax,
+.enactus-case .rivo-poster-card img,
+.enactus-case .rivo-poster-card video,
+.enactus-case .rivo-poster-card img-auto-parallax,
+.enactus-case .poster-frame img,
+.enactus-case .poster-frame video,
+.enactus-case .poster-frame img-auto-parallax {
+  width: 100%;
+  display: block;
+  transition: transform 0.35s var(--ec-ease-out);
+}
+.enactus-case .ec-media-anchor img-auto-parallax,
+.enactus-case .poster-frame img-auto-parallax,
+.enactus-case .rivo-poster-card img-auto-parallax,
+.enactus-case .video-slot img-auto-parallax,
+.enactus-case .shirt-slot img-auto-parallax,
+.enactus-case .rivo-slot img-auto-parallax,
+.enactus-case .rm-slot img-auto-parallax {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.enactus-case .ec-has-zoom:hover .ec-zoomable {
+  transform: scale(var(--ec-hover-scale, 1.04)) !important;
+  transform-origin: var(--ec-zoom-origin, 50% 50%) !important;
+}
+.enactus-case .ec-media-anchor[data-ec-media="heroLogo"] {
+  overflow: visible;
+  display: inline-block;
+  max-width: 100%;
+}
+.enactus-case .hero-logo-main.is-no-invert {
+  filter: none;
+}
+.enactus-case .ec-video-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.enactus-case .ec-video-link-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.56);
+  color: var(--ec-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s var(--ec-ease-out);
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 12px;
+  text-align: center;
+}
+.enactus-case .ec-video-link:hover .ec-video-link-overlay {
+  opacity: 1;
+}
+.enactus-case .one-thumb:has(.ec-slot-media) {
+  padding: 0;
+  width: 156px;
+  aspect-ratio: 4 / 5;
+  border-style: solid;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.enactus-case .hero-dark-wipe-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+.enactus-case .hero-dark-wipe-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.58);
+  z-index: 1;
+  pointer-events: none;
+}
+.enactus-case .hero-dark-wipe > :not(.hero-dark-wipe-bg):not(.hero-dark-wipe-scrim) {
+  position: relative;
+  z-index: 2;
 }
 
 .enactus-case .video-slot {

@@ -942,6 +942,12 @@
         const explicitDetailSrc = (current.detailHeroImage || "").trim();
         const detailSrc = explicitDetailSrc || current.heroImage;
         const detailPos = current.detailObjectPosition || current.objectPosition || "center center";
+        const videoBtnUrl = (current.videoButtonUrl || "").trim();
+        const videoBtnText = (current.videoButtonText || "").trim() || "Jetzt zum Video";
+        const videoBtnActive = Boolean(current.videoButtonEnabled && videoBtnUrl);
+        const wrapVideoHtml = (videoHtml) => videoBtnActive
+          ? `<a href="${escapeHtml(safeUrl(videoBtnUrl))}" target="_blank" rel="noopener noreferrer" class="project-video-link" aria-label="${escapeHtml(videoBtnText)}">${videoHtml}<span class="project-video-overlay"><span class="project-video-overlay-label">${escapeHtml(videoBtnText)}</span></span></a>`
+          : videoHtml;
 
         if (current.localVideo && current.isVerticalVideo) {
           heroEl.classList.add("project-hero-media--vertical");
@@ -953,7 +959,7 @@
             ${topImgBlock}
             <div class="project-vertical-split">
               <div class="project-vertical-player">
-                <video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+                ${wrapVideoHtml(`<video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>`)}
               </div>
               <div class="project-vertical-about">
                 ${aboutHtml}
@@ -971,7 +977,7 @@
           heroEl.innerHTML = `
             ${topImgBlock}
             <div class="project-hero-video">
-              <video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+              ${wrapVideoHtml(`<video src="${escapeHtml(current.localVideo)}" poster="${escapeHtml(detailSrc || "")}" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>`)}
             </div>
           `;
           if (explicitDetailSrc) {
@@ -1280,8 +1286,289 @@
     document.body.classList.add("is-enactus-case");
     root.hidden = false;
 
-    // Bestehende CMS-Felder von enactus-koeln in #enactus-case spiegeln (keine neuen CMS-Kacheln nötig)
-    if (current) {
+    const ep = current && current.enactusPage && typeof current.enactusPage === "object"
+      ? current.enactusPage
+      : null;
+
+    const setMultiline = (el, text) => {
+      const lines = String(text ?? "").split(/\r?\n/);
+      el.textContent = "";
+      lines.forEach((line, idx) => {
+        if (idx > 0) el.appendChild(document.createElement("br"));
+        el.appendChild(document.createTextNode(line));
+      });
+    };
+
+    const isVideoSrc = (url) => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(url || ""));
+    const videoVariants = window.PORTFOLIO_VIDEO_VARIANTS || {};
+    const pickVideoUrl = (url) => {
+      const list = videoVariants[url];
+      if (window.matchMedia("(max-width: 809px)").matches && Array.isArray(list) && list.length && list[0].src) {
+        return safeUrl(list[0].src) || url;
+      }
+      return url;
+    };
+
+    const mergedDepthMaps = Object.assign(
+      {},
+      current && typeof current.parallaxDepthMaps === "object" ? current.parallaxDepthMaps : {},
+      ep && typeof ep.parallaxDepthMaps === "object" ? ep.parallaxDepthMaps : {}
+    );
+    const defaultParallaxCfg = Object.assign(
+      {
+        renderer: "auto",
+        strength: 0.02,
+        smoothing: 650,
+        trigger: "auto",
+        triggerTarget: "self",
+        idle: "sway",
+        multiplierX: 0.7,
+        multiplierY: 0.7,
+        focusDepth: 0.5,
+        zoom: "auto",
+        focusBlur: 0.15,
+        focusBlurOn: "hover"
+      },
+      current && current.parallax ? current.parallax : {},
+      ep && ep.parallax ? ep.parallax : {}
+    );
+
+    const buildMediaElement = (slotCfg, fallbackAlt, baseClass, sizesHint, slotKey) => {
+      const rawSrc = String(slotCfg.src || "").trim();
+      const url = safeUrl(rawSrc);
+      if (!url) return null;
+
+      const altText = slotCfg.alt !== undefined && slotCfg.alt !== "" ? String(slotCfg.alt) : String(fallbackAlt || "");
+      const fit = slotCfg.fit === "contain" ? "contain" : slotCfg.fit === "cover" ? "cover" : "";
+      const pos = String(slotCfg.objectPosition || "").trim();
+      const stdScale = Math.max(1, Number(slotCfg.scale) || 1);
+      const zoomScale = Number(slotCfg.zoomScale) > 1 ? Number(slotCfg.zoomScale) : 0;
+      const zoomPos = String(slotCfg.zoomPosition || pos || "50% 50%").trim();
+      const ratio = String(slotCfg.aspectRatio || "").trim();
+
+      const styleParts = [];
+      if (fit) styleParts.push(`object-fit: ${fit};`);
+      if (pos) styleParts.push(`object-position: ${pos};`);
+      if (ratio && ratio !== "original") styleParts.push(`aspect-ratio: ${ratio};`);
+      else if (ratio === "original") styleParts.push(`aspect-ratio: auto; height: auto;`);
+      if (stdScale > 1.005) {
+        styleParts.push(`transform: scale(${stdScale.toFixed(2)});`);
+        styleParts.push(`transform-origin: ${pos || "50% 50%"};`);
+      }
+
+      if (isVideoSrc(url)) {
+        const vid = document.createElement("video");
+        vid.src = pickVideoUrl(url);
+        vid.className = `${baseClass} ec-zoomable`.trim();
+        vid.playsInline = true;
+        vid.preload = "metadata";
+        vid.controls = slotCfg.controls !== false;
+        vid.autoplay = Boolean(slotCfg.autoplay);
+        vid.muted = Boolean(slotCfg.muted || slotCfg.autoplay);
+        vid.loop = Boolean(slotCfg.loop);
+        if (slotCfg.poster) {
+          const posterUrl = safeUrl(slotCfg.poster);
+          if (posterUrl) vid.poster = posterUrl;
+        }
+        vid.setAttribute("aria-label", altText);
+        if (styleParts.length) vid.style.cssText = styleParts.join(" ");
+
+        if (slotCfg.videoButtonEnabled && slotCfg.videoButtonUrl) {
+          const btnUrl = safeUrl(slotCfg.videoButtonUrl);
+          if (btnUrl) {
+            const link = document.createElement("a");
+            link.className = "ec-video-link";
+            link.href = btnUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const ov = document.createElement("span");
+            ov.className = "ec-video-link-overlay";
+            ov.textContent = String(slotCfg.videoButtonText || "Jetzt zum Video");
+            link.appendChild(vid);
+            link.appendChild(ov);
+            return link;
+          }
+        }
+        return vid;
+      }
+
+      const depthSrc = slotCfg.autoParallax && mergedDepthMaps[rawSrc] ? safeUrl(mergedDepthMaps[rawSrc]) : "";
+      const pCfg = Object.assign({}, defaultParallaxCfg, slotCfg.parallax && typeof slotCfg.parallax === "object" ? slotCfg.parallax : {});
+      const cls = `${baseClass} ec-zoomable`.trim();
+
+      if (depthSrc && window.location.protocol !== "file:") {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = altText;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.className = cls;
+        if (styleParts.length) img.style.cssText = styleParts.join(" ");
+        img.dataset.parallaxSrc = rawSrc;
+        img.dataset.parallaxDepth = mergedDepthMaps[rawSrc];
+        img.dataset.parallaxClass = cls;
+        img.dataset.parallaxStyle = styleParts.join(" ");
+        img.dataset.pRenderer = String(pCfg.renderer || "auto");
+        img.dataset.pStrength = String(pCfg.strength ?? 0.02);
+        img.dataset.pSmoothing = String(pCfg.smoothing ?? 650);
+        img.dataset.pTrigger = String(pCfg.trigger || "auto");
+        img.dataset.pTriggerTarget = String(pCfg.triggerTarget || "self");
+        img.dataset.pIdle = String(pCfg.idle || "sway");
+        img.dataset.pMultiplier = `${pCfg.multiplierX ?? 0.7} ${pCfg.multiplierY ?? 0.7}`;
+        img.dataset.pFocusDepth = String(pCfg.focusDepth ?? 0.5);
+        img.dataset.pZoom = String(pCfg.zoom || "auto");
+        img.dataset.pFocusBlur = String(pCfg.focusBlur ?? 0.15);
+        img.dataset.pFocusBlurOn = String(pCfg.focusBlurOn || "hover");
+        return img;
+      }
+
+      const img = document.createElement("img");
+      img.src = url;
+      const vlist = mediaVariants[rawSrc];
+      if (!/\.png(\?.*)?$/i.test(rawSrc) && Array.isArray(vlist) && vlist.length && sizesHint) {
+        img.srcset = vlist.map((v) => `${v.src} ${v.w}w`).join(", ");
+        img.sizes = sizesHint;
+      }
+      img.alt = altText;
+      img.loading = slotKey === "heroLogo" || slotKey === "heroWipeBg" ? "eager" : "lazy";
+      img.decoding = "async";
+      img.className = cls;
+      if (slotKey === "heroLogo" && slotCfg.invert === false) {
+        img.classList.add("is-no-invert");
+      }
+      if (styleParts.length) img.style.cssText = styleParts.join(" ");
+      return img;
+    };
+
+    if (ep) {
+      // 1) Alle Texte anwenden
+      const texts = ep.texts && typeof ep.texts === "object" ? ep.texts : {};
+      root.querySelectorAll("[data-ec-field]").forEach((el) => {
+        const key = el.dataset.ecField;
+        if (!(key in texts)) return;
+        const val = texts[key];
+        if (el.dataset.ecMultiline === "1") {
+          setMultiline(el, val);
+        } else {
+          el.textContent = String(val ?? "");
+        }
+      });
+
+      // 2) Alle Links anwenden
+      const links = ep.links && typeof ep.links === "object" ? ep.links : {};
+      root.querySelectorAll("[data-ec-link]").forEach((el) => {
+        const key = el.dataset.ecLink;
+        if (key in links && links[key]) {
+          const href = safeUrl(links[key]);
+          if (href) el.setAttribute("href", href);
+        }
+      });
+
+      // 3) HUD Labels & Akzentfarben anwenden
+      const hudCfg = ep.hud && typeof ep.hud === "object" ? ep.hud : {};
+      if (hudCfg.sections && typeof hudCfg.sections === "object") {
+        root.querySelectorAll("[data-ec-section]").forEach((sec) => {
+          const sKey = sec.dataset.ecSection;
+          const sc = hudCfg.sections[sKey];
+          if (!sc || typeof sc !== "object") return;
+          if (sc.label) sec.dataset.hud = String(sc.label);
+          if (sc.accent) sec.dataset.accent = String(sc.accent);
+        });
+      }
+
+      // 4) Alle Medien-Slots anwenden
+      const mediaCfg = ep.media && typeof ep.media === "object" ? ep.media : {};
+      root.querySelectorAll("[data-ec-media]").forEach((slotEl) => {
+        const key = slotEl.dataset.ecMedia;
+        const cfg = mediaCfg[key];
+        if (!cfg || typeof cfg !== "object") return;
+        const src = String(cfg.src || "").trim();
+
+        // Sonderfall Hero-Wipe Hintergrundbild
+        if (key === "heroWipeBg") {
+          const op = typeof cfg.overlayOpacity === "number" ? Math.max(0, Math.min(0.95, cfg.overlayOpacity)) : 0.58;
+          if (src) {
+            const url = safeUrl(src);
+            if (url) {
+              const bgPos = String(cfg.objectPosition || "50% 50%").trim();
+              const bgFit = cfg.fit === "contain" ? "contain" : "cover";
+              const bgScale = Math.max(1, Number(cfg.scale) || 1);
+              slotEl.style.backgroundImage = "none";
+              let bgImg = slotEl.querySelector(".hero-dark-wipe-bg");
+              if (!bgImg) {
+                bgImg = document.createElement("img");
+                bgImg.className = "hero-dark-wipe-bg";
+                slotEl.prepend(bgImg);
+              }
+              bgImg.src = url;
+              bgImg.alt = String(cfg.alt || "");
+              bgImg.style.objectFit = bgFit;
+              bgImg.style.objectPosition = bgPos;
+              bgImg.style.transform = bgScale > 1.005 ? `scale(${bgScale.toFixed(2)})` : "";
+              bgImg.style.transformOrigin = bgPos;
+              let scrim = slotEl.querySelector(".hero-dark-wipe-scrim");
+              if (!scrim) {
+                scrim = document.createElement("div");
+                scrim.className = "hero-dark-wipe-scrim";
+                bgImg.after(scrim);
+              }
+              scrim.style.background = `rgba(10, 10, 10, ${op})`;
+            }
+          }
+          return;
+        }
+
+        // Sonderfall Hero-Logo
+        if (key === "heroLogo") {
+          if (!src) return;
+          const img = slotEl.querySelector("#hero-logo");
+          if (img) {
+            const url = safeUrl(src);
+            if (url) img.src = url;
+            if (cfg.alt !== undefined) img.alt = String(cfg.alt);
+            img.classList.toggle("is-no-invert", cfg.invert === false);
+            if (cfg.fit) img.style.objectFit = cfg.fit;
+            if (cfg.objectPosition) img.style.objectPosition = cfg.objectPosition;
+          }
+          return;
+        }
+
+        // Leerer Slot (Platzhalter stehen lassen, Text oben bereits synchronisiert)
+        if (!src) return;
+
+        // Zoom-Hover CSS Variablen auf dem Container setzen
+        const zScale = Number(cfg.zoomScale) > 1 ? Number(cfg.zoomScale) : 0;
+        if (zScale > 1.005) {
+          slotEl.classList.add("ec-has-zoom");
+          slotEl.style.setProperty("--ec-hover-scale", zScale.toFixed(2));
+          slotEl.style.setProperty("--ec-zoom-origin", String(cfg.zoomPosition || cfg.objectPosition || "50% 50%"));
+        }
+
+        const isPlaceholderSlot =
+          slotEl.classList.contains("video-slot") ||
+          slotEl.classList.contains("rivo-slot") ||
+          slotEl.classList.contains("rm-slot") ||
+          slotEl.classList.contains("shirt-slot") ||
+          slotEl.classList.contains("one-thumb");
+
+        const baseCls = key === "rivopumpSignet"
+          ? "rivo-signet"
+          : key === "rivopumpRiverPhoto"
+            ? "rm-photo"
+            : isPlaceholderSlot
+              ? "ec-slot-media"
+              : "";
+
+        const built = buildMediaElement(cfg, cfg.alt || "", baseCls, "(max-width: 920px) 100vw, 50vw", key);
+        if (!built) return;
+        slotEl.replaceChildren(built);
+
+        if (cfg.aspectRatio && cfg.aspectRatio !== "original" && isPlaceholderSlot) {
+          slotEl.style.aspectRatio = cfg.aspectRatio;
+        }
+      });
+    } else if (current) {
+      // Fallback für ältere Einträge ohne enactusPage
       const kickerParts = [current.role, current.year]
         .map((v) => String(v || "").trim())
         .filter(Boolean);
@@ -1311,94 +1598,16 @@
 
       const galleryArr = Array.isArray(current.gallery) ? current.gallery : [];
       const currFigures = root.querySelectorAll("#innodom .curriculum-thumbs figure");
-
-      const videoVariants = window.PORTFOLIO_VIDEO_VARIANTS || {};
-      const pickVideoUrl = (url) => {
-        const list = videoVariants[url];
-        if (window.matchMedia("(max-width: 809px)").matches && Array.isArray(list) && list.length && list[0].src) {
-          return safeUrl(list[0].src) || url;
-        }
-        return url;
-      };
-      const isVideoSrc = (url) => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(String(url || ""));
-      const mountSlotMedia = (container, rawSrc, altText) => {
-        const url = safeUrl(rawSrc);
-        if (!container || !url) return;
-        if (isVideoSrc(url)) {
-          const vid = document.createElement("video");
-          vid.src = pickVideoUrl(url);
-          vid.controls = true;
-          vid.playsInline = true;
-          vid.preload = "metadata";
-          vid.className = "ec-slot-media";
-          vid.setAttribute("aria-label", altText || "");
-          container.replaceChildren(vid);
-        } else {
-          const img = document.createElement("img");
-          img.src = url;
-          img.alt = altText || "";
-          img.loading = "lazy";
-          img.decoding = "async";
-          img.className = "ec-slot-media";
-          container.replaceChildren(img);
-        }
-      };
-
-      const posterImgs = root.querySelectorAll("#recruiting .poster-frame img");
-      const rivoSlots = root.querySelectorAll("#rivopump-print .rivo-slot");
-      const rmSlots = root.querySelectorAll("#rivopump-media .rm-slot");
-      const shirtSlots = root.querySelectorAll("#apparel .shirt-slot");
-      const shirtImgs = root.querySelectorAll("#apparel .shirt-fig img");
-
-      const slots = [
-        { el: root.querySelector("#recruiting .video-slot"), type: "slot", alt: "Recruiting-Video 2026" },
-        { el: posterImgs[0], type: "img" },
-        { el: posterImgs[1], type: "img" },
-        { el: root.querySelector("#rivopump-print .rivo-poster-card img"), type: "img" },
-        { el: rivoSlots[0], type: "slot", alt: "Rivopump Plakat im Kölner Stadtbild 1" },
-        { el: rivoSlots[1], type: "slot", alt: "Rivopump Plakat im Kölner Stadtbild 2" },
-        { el: rmSlots[0], type: "slot", alt: "Rivopump Crowdfunding-Video" },
-        { el: rmSlots[1], type: "slot", alt: "Rivopump Insta Recap" },
-        { el: root.querySelector("#rivopump-media .rm-photo"), type: "img" },
-        { el: rmSlots[2], type: "slot", alt: "Rivopump Content-Ausarbeitung" },
-        { el: shirtSlots[0], type: "slot", alt: "Shirt 2026 Front" },
-        { el: shirtSlots[1], type: "slot", alt: "Shirt 2026 Back" },
-        { el: shirtImgs[0], type: "img" },
-        { el: shirtImgs[1], type: "img" },
-        { el: currFigures[0] && currFigures[0].querySelector("img"), type: "img", fig: currFigures[0] },
-        { el: currFigures[1] && currFigures[1].querySelector("img"), type: "img", fig: currFigures[1] },
-      ];
-
-      if (galleryArr.length <= 2) {
-        // Aktuelles kurzes Array (2 Einträge) bleibt sicher auf den beiden Curriculum-Bildern
-        currFigures.forEach((fig, i) => {
-          const item = galleryArr[i];
-          const rawSrc = typeof item === "string" ? item : item && item.src;
-          const imgUrl = safeUrl(rawSrc);
-          const imgEl = fig.querySelector("img");
-          if (imgEl && imgUrl) imgEl.src = imgUrl;
-          const cap = item && typeof item === "object" ? String(item.caption || "").trim() : "";
-          const capEl = fig.querySelector("figcaption");
-          if (capEl && cap) capEl.textContent = cap;
-        });
-      } else {
-        // Ab 3 Einträgen in der CMS-Galerie werden #1–#16 direkt auf alle Foto- & Video-Slots gelegt
-        slots.forEach((slot, i) => {
-          const item = galleryArr[i];
-          if (!slot.el || !item) return;
-          const rawSrc = typeof item === "string" ? item : item.src;
-          const url = safeUrl(rawSrc);
-          if (!url) return;
-          if (slot.type === "slot") {
-            mountSlotMedia(slot.el, url, slot.alt);
-          } else {
-            slot.el.src = url;
-            const cap = typeof item === "object" ? String(item.caption || "").trim() : "";
-            const capEl = slot.fig && slot.fig.querySelector("figcaption");
-            if (capEl && cap) capEl.textContent = cap;
-          }
-        });
-      }
+      currFigures.forEach((fig, i) => {
+        const item = galleryArr[i];
+        const rawSrc = typeof item === "string" ? item : item && item.src;
+        const imgUrl = safeUrl(rawSrc);
+        const imgEl = fig.querySelector("img");
+        if (imgEl && imgUrl) imgEl.src = imgUrl;
+        const cap = item && typeof item === "object" ? String(item.caption || "").trim() : "";
+        const capEl = fig.querySelector("figcaption");
+        if (capEl && cap) capEl.textContent = cap;
+      });
     }
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

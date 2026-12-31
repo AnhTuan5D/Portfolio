@@ -5,5 +5,19 @@
       "w": 720,
       "bytes": 592894
     }
+  ],
+  "assets/videos/rivopump_cf_2026_119mb.mp4": [
+    {
+      "src": "assets/videos/responsive/rivopump_cf_2026_119mb-720w.mp4",
+      "w": 720,
+      "bytes": 6481346
+    }
+  ],
+  "assets/videos/enactuskoeln-2026-recruiting-full-end-_119mb.mp4": [
+    {
+      "src": "assets/videos/responsive/enactuskoeln-2026-recruiting-full-end-_119mb-720w.mp4",
+      "w": 720,
+      "bytes": 15149022
+    }
   ]
 }
